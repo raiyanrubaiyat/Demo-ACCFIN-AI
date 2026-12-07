@@ -181,9 +181,9 @@ function apprAll(){if(!ROLE()[3])return toast('Your role cannot approve entries.
 function sideH(){const b=(m,t,x='')=>`<button class="nav${V.m===m?' on':''}" onclick="go('${m}')">${t}${x}</button>`;let h=`<div class="brand">ACCFIN AI<small>Your accounting department in one place</small></div><div class="role">Viewing as<select aria-label="Role" onchange="V.role=+this.value;render()">${R.map((r,i)=>`<option value="${i}"${i===V.role?' selected':''}>${r[0]}</option>`).join('')}</select></div>`;
  const p=pend(DB);h+=b('dash','Dashboard')+b('work','AI Workspace')+b('appr','Approvals',p?`<i>${p}</i>`:'')+`<div class="grp">Accounting modules</div>`;
  Object.keys(MODS).forEach(k=>{const ok=ROLE()[1].includes(k);h+=`<button class="nav${V.m===k?' on':''}${ok?'':' lock'}" onclick="go('${k}')"><span>${k}. ${MODS[k].t}</span>${ok?'':'<span>🔒</span>'}</button>`});
- return h+`<div class="grp">Platform</div>`+b('agents','Internal agents')+b('sec','Security and audit trail')}
+ return h+`<div class="grp">Platform</div>`+b('agents','Internal agents')+b('sec','Security and audit trail')+b('about','About and founders')}
 function go(m,s){V.m=m;V.s=s||null;render();$('view').parentNode.scrollTop=0}
-function render(){$('side').innerHTML=sideH();const m=V.m;$('view').innerHTML=m==='dash'?dash():m==='work'?work():m==='appr'?appr():m==='agents'?agents():m==='sec'?sec():modv(m)}
+function render(){$('side').innerHTML=sideH();const m=V.m;$('view').innerHTML=m==='dash'?dash():m==='work'?work():m==='appr'?appr():m==='agents'?agents():m==='about'?about()::m==='sec'?sec():modv(m)}
 function modv(k){const M=MODS[k],ok=ROLE()[1].includes(k),cur=M.s.find(x=>x[0]===V.s)||M.s[0];
  return `<header><div><h1>${k}. ${M.t}</h1><div class="sub">Agents: ${M.a}</div></div></header><div class="pad grid">${ok?'':N(`<b>Restricted for ${ROLE()[0]}.</b> Role-based access hides this module. Switch role in the sidebar.`,'w')}${N(`<b>${ROLE()[0]}:</b> ${ROLE()[2]}`)}<div class="chips">${M.s.map(x=>`<button class="chip${x[0]===cur[0]?' on':''}" onclick="go('${k}','${x[0]}')">${x[1]}</button>`).join('')}</div>${ok?cur[2]():''}${Cd('Everything in this module. Click a feature to run it through the AI',`<div class="chips">${M.f.split('|').map(f=>`<button class="chip" ${ok?'':'disabled'} onclick="ask(this.textContent)">${f}</button>`).join('')}</div>`)}</div>`}
 function ask(f){X.q='Run: '+f;go('work');runTask(X.q)}
@@ -255,7 +255,28 @@ function appr(){const d=DB.journals.filter(j=>j.status==='draft'),h=DB.journals.
  ${Cd('Recently decided',T(['ID','Description','Status'],h.map(j=>[j.id,esc(j.desc),stTag(j.status)])))}
  ${N('Never automatic, always a person: payments, money transfers, tax and VAT submissions, audit opinions, certification, irreversible changes.')}</div>`}
 // ===== agents =====
-function agents(){return `<header><div><h1>Internal agents</h1><div class="sub">16 specialised agents share one accounting database, one document repository and one workflow engine. You never pick them manually.</div></div></header><div class="pad grid c3">${AGENTS.map((a,i)=>{const l=DB.alog.filter(x=>x[0]===a);return Cd(`${i+1}. ${a} Agent`,`<div class="agent">Least-privilege access. Every action is logged.</div><div class="row"><span class="tag ca">Ready</span><span class="agent">${l.length} actions this session</span></div><div class="agent" style="margin-top:6px">${l.length?'Last: '+esc(l[l.length-1][1]):'No activity yet'}</div>`)}).join('')}</div>`}
+function agents()const FOUNDERS=[
+ {role:'Founder and Chief Executive Officer (CEO)',name:'Your Name Here',bio:'Leads the vision, product direction and partnerships of ACCFIN AI.',tag:'Founder 01'},
+ {role:'Co-Founder and Chief Technology Officer (CTO)',name:'Co-Founder Name',bio:'Leads the platform architecture, AI models and security.',tag:'Founder 02'},
+ {role:'Co-Founder and Chief Operating Officer (COO)',name:'Co-Founder Name',bio:'Leads operations, customer onboarding and delivery.',tag:'Founder 03'}];
+const PARTNERS=[['Partner name 1','Accounting firm partner'],['Partner name 2','Audit firm partner'],['Partner name 3','Technology partner']];
+function about(){
+ const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+ return `<header><div><h1>About ACCFIN AI</h1><div class="sub">One platform. One central AI. The complete accounting workflow.</div></div></header>
+ <div class="pad grid">
+ <div class="card cmd"><h3>Our mission</h3><p style="line-height:1.6">Accountants should spend their time on judgment, not on switching between tools. ACCFIN AI brings bookkeeping, reconciliation, tax, audit support and reporting into one place, so a document or an instruction becomes a checked, traceable result that a person approves.</p></div>
+ <div class="grid c3">
+  ${Cd('The problem','<p style="line-height:1.6">Accounting teams juggle spreadsheets, accounting software, separate tax tools and AI chatbots. Work is repeated, data is retyped and errors creep in.</p>')}
+  ${Cd('Our solution','<p style="line-height:1.6">A digital accounting workforce with specialised internal agents that share one ledger and one document store. You give an instruction, the system does the steps, and you review and approve.</p>')}
+  ${Cd('Our principles','<ul class="pl"><li><span>Confidentiality first</span></li><li><span>Financial accuracy</span></li><li><span>Human approval on every entry</span></li><li><span>No data sharing without consent</span></li></ul>')}</div>
+ ${Cd('Who it is for','<div class="chips">'+['Accounting interns','Junior executives','Accounts officers','Senior accountants','Chartered accountants','ACCA and CMA professionals','Internal and external auditors','Tax and VAT professionals','Financial analysts','Finance managers','CFOs','Business owners'].map(x=>'<span class="chip">'+x+'</span>').join('')+'</div>')}
+ <h2 style="font-size:18px;margin-top:6px">Founding team</h2>
+ <div class="grid c3">${FOUNDERS.map(f=>`<div class="card" style="text-align:center"><div style="width:84px;height:84px;border-radius:50%;background:#0f2547;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;margin:4px auto 10px">${ini(f.name)}</div><span class="tag ex">${f.tag}</span><h3 style="margin-top:8px;font-size:16px">${f.name}</h3><div class="sub" style="font-weight:500">${f.role}</div><p style="margin-top:8px;font-size:13px;line-height:1.5">${f.bio}</p></div>`).join('')}</div>
+ <h2 style="font-size:18px;margin-top:6px">Partners</h2>
+ <div class="grid c3">${PARTNERS.map(p=>`<div class="card"><h3>${p[0]}</h3><div class="sub">${p[1]}</div></div>`).join('')}</div>
+ ${Cd('Contact',`<ul class="pl"><li><span>Email</span><b>hello@yourdomain.com</b></li><li><span>Location</span><b>Dhaka, Bangladesh</b></li></ul>`)}
+ </div>`}
+ {return `<header><div><h1>Internal agents</h1><div class="sub">16 specialised agents share one accounting database, one document repository and one workflow engine. You never pick them manually.</div></div></header><div class="pad grid c3">${AGENTS.map((a,i)=>{const l=DB.alog.filter(x=>x[0]===a);return Cd(`${i+1}. ${a} Agent`,`<div class="agent">Least-privilege access. Every action is logged.</div><div class="row"><span class="tag ca">Ready</span><span class="agent">${l.length} actions this session</span></div><div class="agent" style="margin-top:6px">${l.length?'Last: '+esc(l[l.length-1][1]):'No activity yet'}</div>`)}).join('')}</div>`}
 // ===== security =====
 function sec(){const s=DB.settings;return `<header><div><h1>Security, privacy and audit trail</h1><div class="sub">Controls marked Working run in this demo. Marked Planned need the real backend.</div></div></header><div class="pad grid c2">
  ${Cd('Privacy controls',`<ul class="pl"><li><span>Local processing, nothing uploaded anywhere</span>${tg('okt','Working')}</li><li><span>Never train models on company data</span>${tg('ca','Policy')}</li><li><span>External AI provider (off by default). Turning on would send your instruction text and extracted fields to the provider you choose. None is connected here.</span><input type="checkbox" aria-label="External AI" ${s.ext?'checked':''} onchange="toggleExt(this)"></li><li><span>Prompt-injection scan of uploaded files</span>${tg('okt','Working')}</li><li><span>Encryption, MFA, auto logout, password policy</span>${tg('ai','Planned')}</li></ul>`)}
