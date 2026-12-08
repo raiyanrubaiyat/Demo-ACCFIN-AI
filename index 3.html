@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACCFIN AI — Document Upload</title>
+
+<!-- Your own styling -->
+<link rel="stylesheet" href="style.css">
+
+<!-- Libraries that do the REAL file reading (CDN, free, no install needed) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/papaparse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>ACCFIN AI</h1>
+    <p class="muted">Upload invoices, receipts, bank statements (PDF / Excel / CSV / image)</p>
+  </header>
+
+  <main class="wrap">
+
+    <section class="card">
+      <h2>1. Upload a file</h2>
+      <input type="file" id="fileInput" accept=".pdf,.xlsx,.xls,.csv,.txt,.png,.jpg,.jpeg" multiple>
+
+      <!-- the "file box": shows what's currently selected, each with a remove button -->
+      <ul id="fileBox" class="file-box"></ul>
+
+      <div class="row">
+        <button id="uploadBtn" class="btn">Upload &amp; Read</button>
+        <button id="clearBtn" class="btn btn-secondary">Clear all</button>
+      </div>
+      <p id="status" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>2. What was found in the file</h2>
+      <div id="result" class="result">No file processed yet.</div>
+    </section>
+
+    <section class="card">
+      <h2>3. Saved documents (kept in this browser)</h2>
+      <table id="docsTable">
+        <thead>
+          <tr><th>File name</th><th>Type</th><th>Guessed date</th><th>Guessed total</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- Your own logic -->
+  <script src="script.js"></script>
+</body>
+</html>
