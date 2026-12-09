@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ACCFIN AI – Concept Demo</title>
+<title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b82f6'/%3E%3Cpath d='M8 24 16 8l8 16M12 19h8' fill='none' stroke='%230b1220' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"></title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0f2547;--navy2:#183767;--ink:#14213a;--mute:#5d6b82;--line:#dfe4ec;--bg:#f2f4f8;--blue:#2d6cdf;--green:#1f8f5f;--amber:#b7791f;--red:#c0392b}
@@ -41,7 +41,23 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font
 .agent{color:var(--mute);font-size:12px}.bar{height:8px;background:#e9edf4;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
 ul.pl{list-style:none;padding:0;display:grid;gap:8px}ul.pl li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eef1f6;padding-bottom:7px}
 .note{background:#eef3fc;border:1px solid #cfdcf5;border-radius:6px;padding:9px 12px;font-size:13px}.note.w{background:#fff7e0;border-color:#ecd9a0}.note.e{background:#fbe7e4;border-color:#efc3bd}.note.g{background:#e6f4ee;border-color:#bfe2d2}
-.toast{position:fixed;bottom:18px;right:18px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:6px;font-size:13px;max-width:360px;z-index:9}.hide{display:none}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:6px;font-size:13px;max-width:360px;z-index:9}.hide{display:none}:root{--navy:#070d1c;--navy2:#13203d;--ink:#e6ecf8;--mute:#93a1bd;--line:#1f2d4a;--bg:#0b1324;--blue:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#f87171}
+body{background:var(--bg);color:var(--ink)}
+aside{background:#070d1c;border-right:1px solid var(--line)}
+.nav.on{background:var(--blue);color:#fff}
+.card{background:#101a30;border-color:var(--line)}
+.cmd{background:linear-gradient(135deg,#0f2a5c,#12356e 55%,#0e4a6b);border:0}
+input,select,textarea{background:#0b1324;color:var(--ink);border-color:var(--line)}
+.btn.l{background:#16223d;color:var(--ink);border-color:var(--line)}
+.chip{background:#16223d;color:var(--ink);border-color:var(--line)}
+.chip:hover{background:#1d2d52}
+td{border-bottom-color:#18243f}
+.banner{background:#2a220c;color:#f3d98b;border-color:#4a3b12}
+.note{background:#12203d;border-color:#22345c;color:var(--ink)}
+.note.w{background:#2a220c;border-color:#4a3b12}.note.g{background:#0f2e22;border-color:#1b5a41}.note.e{background:#3a1519;border-color:#6b2830}
+.tag.ex{background:#16294f;color:#9cc0ff}.tag.ca{background:#0f3a2a;color:#6ee7a8}.tag.ai{background:#3b2d0c;color:#fbbf24}.tag.rv{background:#45161a;color:#fca5a5}
+.bar{background:#1b2a4a}
+svg rect[fill="#183767"]{fill:#3b82f6}
 </style></head><body>
 <aside id="side"></aside>
 <main><div class="banner">Concept demo with a working in-browser accounting engine on fictional data. AI steps use simple rules, not a real model. Files are not uploaded anywhere. Tax rates are never assumed: you configure them and verify them against current official sources.</div><div id="view"></div></main>
@@ -178,7 +194,7 @@ function doAppr(id){if(!ROLE()[3])return toast('Your role cannot approve entries
 function doRej(id){if(!ROLE()[3])return toast('Your role cannot reject entries. Switch role to try it.');const j=DB.journals.find(x=>x.id===id);if(j&&j.status==='draft'){j.status='rejected';lg(DB,ROLE()[0],'Rejected '+id)}save();render()}
 function apprAll(){if(!ROLE()[3])return toast('Your role cannot approve entries.');let n=0;DB.journals.filter(j=>j.status==='draft').forEach(j=>{if(!approve(DB,j.id,ROLE()[0]))n++});toast('Approved '+n+' balanced drafts');save();render()}
 // ===== sidebar and routing =====
-function sideH(){const b=(m,t,x='')=>`<button class="nav${V.m===m?' on':''}" onclick="go('${m}')">${t}${x}</button>`;let h=`<div class="brand">ACCFIN AI<small>Your accounting department in one place</small></div><div class="role">Viewing as<select aria-label="Role" onchange="V.role=+this.value;render()">${R.map((r,i)=>`<option value="${i}"${i===V.role?' selected':''}>${r[0]}</option>`).join('')}</select></div>`;
+function sideH()const LOGO=`<span style="display:flex;align-items:center;gap:9px"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M8 24 16 8l8 16M12 19h8" fill="none" stroke="#0b1220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ACCFIN <span style="color:#22d3ee">AI</span></span></span>`;{const b=(m,t,x='')=>`<button class="nav${V.m===m?' on':''}" onclick="go('${m}')">${t}${x}</button>`;let h=`<div class="brand">${LOGO}<small>Your accounting department in one place</small></div><div class="role">Viewing as<select aria-label="Role" onchange="V.role=+this.value;render()">${R.map((r,i)=>`<option value="${i}"${i===V.role?' selected':''}>${r[0]}</option>`).join('')}</select></div>`;
  const p=pend(DB);h+=b('dash','Dashboard')+b('work','AI Workspace')+b('appr','Approvals',p?`<i>${p}</i>`:'')+`<div class="grp">Accounting modules</div>`;
  Object.keys(MODS).forEach(k=>{const ok=ROLE()[1].includes(k);h+=`<button class="nav${V.m===k?' on':''}${ok?'':' lock'}" onclick="go('${k}')"><span>${k}. ${MODS[k].t}</span>${ok?'':'<span>🔒</span>'}</button>`});
  return h+`<div class="grp">Platform</div>`+b('agents','Internal agents')+b('sec','Security and audit trail')}
