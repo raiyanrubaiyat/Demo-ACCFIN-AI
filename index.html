@@ -146,7 +146,33 @@ html[data-theme=dark] .bar{background:#12302d}html[data-theme=dark] a{color:#54e
 html[data-theme=dark] svg rect[fill="#183767"]{fill:#54e399}html[data-theme=dark] svg rect[fill="#9db7e6"]{fill:#2f8f6a}
 html[data-theme=dark] svg text{fill:#8fa9a2}html[data-theme=dark] svg line[stroke="#b9c3d4"]{stroke:#1c3a36}
 html[data-theme=dark] .logo:hover{color:#54e399}html[data-theme=dark] .si:hover{color:#54e399}
-</style></head><body>
+/* ===== Chatbot ===== */
+#chat{position:fixed;right:20px;bottom:20px;z-index:8000;font-size:14px}
+.cb-fab{width:58px;height:58px;border-radius:50%;border:0;background:#54e399;color:#052b22;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(7,35,35,.35);animation:cbpulse 3s infinite;margin-left:auto}
+@keyframes cbpulse{0%{box-shadow:0 0 0 0 rgba(84,227,153,.55),0 8px 24px rgba(7,35,35,.35)}70%{box-shadow:0 0 0 16px rgba(84,227,153,0),0 8px 24px rgba(7,35,35,.35)}100%{box-shadow:0 0 0 0 rgba(84,227,153,0),0 8px 24px rgba(7,35,35,.35)}}
+@keyframes cbopen{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cbdot{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+.cb-panel{position:absolute;right:0;bottom:72px;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 110px));background:#fff;color:#0f2a26;border:1px solid #dfe9e5;border-radius:16px;box-shadow:0 20px 60px rgba(7,35,35,.3);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation:cbopen .25s ease both}
+.cb-panel.hide{display:none}
+.cb-head{background:linear-gradient(135deg,#072323,#0e352e);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.cb-av{width:34px;height:34px;border-radius:50%;background:#54e399;color:#052b22;display:flex;align-items:center;justify-content:center;font-weight:700}
+.cb-sub{font-size:11.5px;color:#a9cfc3}.cb-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#54e399;margin-right:4px}
+.cb-x{background:transparent;border:0;color:#cfe8df;font-size:16px;padding:4px 8px;border-radius:6px}.cb-x:hover{background:rgba(255,255,255,.12)}
+.cb-msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:#f8faf9}
+.cb-m{max-width:86%;padding:9px 12px;border-radius:14px;line-height:1.45;font-size:13.5px;white-space:pre-wrap;animation:rise .25s ease both}
+.cb-m.b{background:#fff;border:1px solid #dfe9e5;align-self:flex-start;border-bottom-left-radius:4px}
+.cb-m.u{background:#54e399;color:#052b22;align-self:flex-end;border-bottom-right-radius:4px}
+.cb-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;white-space:normal}.cb-ai{font-size:11px;color:#6b857e;margin-top:6px}
+.cb-q{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid #dfe9e5;background:#fff}
+.cb-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #dfe9e5;background:#fff}.cb-in input{flex:1;min-width:0}
+.cb-note{font-size:11px;color:#6b857e;padding:0 12px 8px;background:#fff}
+.cb-typing{display:flex;gap:4px;align-items:center}.cb-typing span{width:6px;height:6px;border-radius:50%;background:#8aa;display:inline-block;animation:cbdot 1s infinite}.cb-typing span:nth-child(2){animation-delay:.15s}.cb-typing span:nth-child(3){animation-delay:.3s}
+.cb-nudge{position:absolute;right:68px;bottom:12px;background:#fff;color:#0f2a26;border:1px solid #dfe9e5;border-radius:12px;padding:8px 12px;box-shadow:0 8px 20px rgba(7,35,35,.18);white-space:nowrap;animation:rise .3s ease both}.cb-nudge.hide{display:none}
+html[data-theme=dark] .cb-panel{background:#0a2220;color:#e4f1ed;border-color:#1c3a36}
+html[data-theme=dark] .cb-msgs{background:#071a19}html[data-theme=dark] .cb-m.b{background:#0d2a28;border-color:#1c3a36;color:#e4f1ed}
+html[data-theme=dark] .cb-q,html[data-theme=dark] .cb-in,html[data-theme=dark] .cb-note{background:#0a2220;border-color:#1c3a36}
+html[data-theme=dark] .cb-nudge{background:#0a2220;color:#e4f1ed;border-color:#1c3a36}
+@media(max-width:480px){#chat{right:12px;bottom:12px}}</style></head><body>
 <aside id="side"></aside>
 <main><div class="banner">Concept demo with a working in-browser accounting engine on fictional data. AI steps use simple rules, not a real model. Files are read inside your browser and are never uploaded (except bills you choose to send to your own n8n workflow). Tax rates are never assumed: you configure them and verify them against current official sources.</div><div id="top"></div><div id="view"></div><div id="foot"></div></main>
 <input type="file" id="fi" multiple hidden onchange="onFiles(this.files);this.value=''"><input type="file" id="fr" accept=".json" hidden onchange="restore(this.files)">
