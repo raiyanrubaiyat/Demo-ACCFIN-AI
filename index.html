@@ -63,11 +63,51 @@ aside{background:linear-gradient(180deg,#072323,#0e352e 60%,#051f21);color:#b8c9
 .note{background:#eefaf4;border-color:#cdeedd;color:var(--ink)}
 svg rect[fill="#183767"]{fill:#0e352e}
 svg rect[fill="#9db7e6"]{fill:#54e399}
+/* ===== Motion and custom cursor ===== */
+html.cc,html.cc *{cursor:none!important}
+html.cc.cur-text input,html.cc.cur-text textarea{cursor:text!important}
+#cur-dot,#cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:99999;opacity:0;transition:opacity .2s}
+#cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#54e399;border:1.5px solid #072323}
+#cur-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid #54e399;box-shadow:0 0 0 1px rgba(7,35,35,.45),inset 0 0 0 1px rgba(7,35,35,.25);transition:width .2s,height .2s,margin .2s,background .2s,opacity .2s}
+#cur-ring.hot{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(84,227,153,.18)}
+#cur-ring.down{width:26px;height:26px;margin:-13px 0 0 -13px;background:rgba(84,227,153,.35)}
+html.cur-text #cur-dot,html.cur-text #cur-ring{opacity:0!important}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes aurora{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes toastin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+aside,main{position:relative;z-index:1}
+.card{position:relative;overflow:hidden;background:rgba(255,255,255,.92);backdrop-filter:blur(4px);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(7,35,35,.10);border-color:#bfe9d4}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(84,227,153,.16),transparent 70%)}
+.card:hover::before{opacity:1}
+.cmd{background:linear-gradient(120deg,#072323,#0e352e,#0a3a35,#072323);background-size:300% 300%;animation:aurora 14s ease infinite}
+.cmd::before{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(84,227,153,.22),transparent 70%)}
+.btn{position:relative;overflow:hidden;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 16px rgba(84,227,153,.35)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+.nav{transition:transform .15s,background .15s}.nav:hover:not(.on){transform:translateX(4px)}
+.chip{transition:transform .15s,background .15s}.chip:hover{transform:translateY(-1px)}
+.brand svg{animation:floaty 4s ease-in-out infinite}
+.toast{animation:toastin .3s ease both}
+.steps li:last-child .dot{animation:pop .35s ease both}
+.bar i{transition:width .5s ease}
+code{background:#e6f8ef;color:#126a45;padding:1px 5px;border-radius:4px;font-size:12px}
+.enter header,.enter .pad>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.enter .pad>*:nth-child(2){animation-delay:.06s}.enter .pad>*:nth-child(3){animation-delay:.12s}.enter .pad>*:nth-child(4){animation-delay:.18s}.enter .pad>*:nth-child(5){animation-delay:.24s}.enter .pad>*:nth-child(6){animation-delay:.3s}.enter .pad>*:nth-child(n+7){animation-delay:.36s}
+.enter svg rect{transform-box:fill-box;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.7,.2,1) .25s both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <aside id="side"></aside>
-<main><div class="banner">Concept demo with a working in-browser accounting engine on fictional data. AI steps use simple rules, not a real model. Files are read inside your browser and are never uploaded. Tax rates are never assumed: you configure them and verify them against current official sources.</div><div id="view"></div></main>
+<main><div class="banner">Concept demo with a working in-browser accounting engine on fictional data. AI steps use simple rules, not a real model. Files are read inside your browser and are never uploaded (except bills you choose to send to your own n8n workflow). Tax rates are never assumed: you configure them and verify them against current official sources.</div><div id="view"></div></main>
 <input type="file" id="fi" multiple hidden onchange="onFiles(this.files);this.value=''"><input type="file" id="fr" accept=".json" hidden onchange="restore(this.files)">
 <div id="toast" class="toast hide" role="status"></div>
+<canvas id="bgfx" aria-hidden="true"></canvas><div id="cur-dot"></div><div id="cur-ring"></div>
 <script>
 'use strict';
 const C=n=>Math.round(n*100),F=c=>(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),F0=c=>(c/100).toLocaleString('en-US',{maximumFractionDigits:0}),P=(a,b)=>b?Math.round(a/b*1000)/10:0;
@@ -230,9 +270,10 @@ const LOGO=`<span style="display:flex;align-items:center;gap:9px"><svg width="30
 function sideH(){const b=(m,t,x='')=>`<button class="nav${V.m===m?' on':''}" onclick="go('${m}')">${t}${x}</button>`;let h=`<div class="brand">${LOGO}<small>Your accounting department in one place</small></div><div class="role">Viewing as<select aria-label="Role" onchange="V.role=+this.value;render()">${R.map((r,i)=>`<option value="${i}"${i===V.role?' selected':''}>${r[0]}</option>`).join('')}</select></div>`;
  const p=pend(DB);h+=b('dash','Dashboard')+b('work','AI Workspace')+b('appr','Approvals',p?`<i>${p}</i>`:'')+`<div class="grp">Accounting modules</div>`;
  Object.keys(MODS).forEach(k=>{const ok=ROLE()[1].includes(k);h+=`<button class="nav${V.m===k?' on':''}${ok?'':' lock'}" onclick="go('${k}')"><span>${k}. ${MODS[k].t}</span>${ok?'':'<span>🔒</span>'}</button>`});
- return h+`<div class="grp">Platform</div>`+b('agents','Internal agents')+b('sec','Security and audit trail')+b('about','About and founders')}
-function go(m,s){V.m=m;V.s=s||null;render();$('view').parentNode.scrollTop=0}
-function render(){$('side').innerHTML=sideH();const m=V.m;$('view').innerHTML=m==='dash'?dash():m==='work'?work():m==='appr'?appr():m==='agents'?agents():m==='sec'?sec():m==='about'?about():modv(m)}
+ return h+`<div class="grp">AI agents</div>`+b('bk','AI Bookkeeper Agent')+`<div class="grp">Platform</div>`+b('agents','Internal agents')+b('sec','Security and audit trail')+b('about','About and founders')}
+let ENTER=true;
+function go(m,s){V.m=m;V.s=s||null;ENTER=true;render();$('view').parentNode.scrollTop=0}
+function render(){const en=ENTER;ENTER=false;$('view').classList.toggle('enter',en);$('side').innerHTML=sideH();const m=V.m;$('view').innerHTML=m==='dash'?dash():m==='work'?work():m==='appr'?appr():m==='agents'?agents():m==='sec'?sec():m==='about'?about():m==='bk'?bookkeeper():modv(m);if(en&&m==='dash')countUp()}
 function modv(k){const M=MODS[k],ok=ROLE()[1].includes(k),cur=M.s.find(x=>x[0]===V.s)||M.s[0];
  return `<header><div><h1>${k}. ${M.t}</h1><div class="sub">Agents: ${M.a}</div></div></header><div class="pad grid">${ok?'':N(`<b>Restricted for ${ROLE()[0]}.</b> Role-based access hides this module. Switch role in the sidebar.`,'w')}${N(`<b>${ROLE()[0]}:</b> ${ROLE()[2]}`)}<div class="chips">${M.s.map(x=>`<button class="chip${x[0]===cur[0]?' on':''}" onclick="go('${k}','${x[0]}')">${x[1]}</button>`).join('')}</div>${ok?cur[2]():''}${Cd('Everything in this module. Click a feature to run it through the AI',`<div class="chips">${M.f.split('|').map(f=>`<button class="chip" ${ok?'':'disabled'} onclick="ask(this.textContent)">${f}</button>`).join('')}</div>`)}</div>`}
 function ask(f){X.q='Run: '+f;go('work');runTask(X.q)}
@@ -470,13 +511,12 @@ H:{t:'Financial analysis',a:'Financial Analysis, Financial Modelling',f:'Financi
 I:{t:'Payroll',a:'Payroll',f:'Payroll calculations|Salary sheets|Allowances and deductions|Employee expense management|Payroll journals|Payroll reconciliation|Employee advances|Payroll reporting',s:[['sal','Salary sheet',()=>sal()],['adv','Advances and expenses',()=>advS()],['payj','Payroll journal',()=>payj()]]},
 J:{t:'Documents and records',a:'Document Intelligence',f:'Central document repository|Document classification|OCR and data extraction|Intelligent search|Document tagging|Version history|Document-to-transaction linking|Secure document storage|Automated document organization|Missing document detection',s:[['repo','Repository and search',()=>repo()],['miss','Missing documents',()=>miss()],['cls','Classification',()=>cls()]]},
 K:{t:'Workflow and tasks',a:'Central workflow engine, Compliance Monitoring',f:'Recurring accounting tasks|Approval management|Month-end closing checklists|Year-end closing checklists|Task assignment|Deadline tracking|Workflow automation|Notifications|Exception management|Work progress monitoring',s:[['chk','Closing checklists',()=>chkS()],['board','Tasks and assignment',()=>board()],['notif','Notifications',()=>notif()],['recur','Recurring tasks',()=>recur()]]}};
-DB=load();render();
 
 // ===== About and founders (edit the names and text below) =====
 const FOUNDERS=[
- {tag:'Founder 01',name:'Md.Raiyan Rubaiyat',role:'Founder and Chief Executive Officer (CEO)',bio:'Leads the vision, product direction and partnerships of ACCFIN AI.'},
- {tag:'Founder 02',name:'Jibon Hawlader',role:'Co-Founder and Chief Technology Officer (CTO)',bio:'Leads the platform architecture, AI models and security.'},
- {tag:'Founder 03',name:'Emon Saha',role:'Co-Founder and Chief Operating Officer (COO)',bio:'Leads operations, customer onboarding and delivery.'}];
+ {tag:'Founder 01',name:'Md. Raiyan Rubaiyat',role:'Founder and Chief Executive Officer (CEO)',bio:'Leads the vision, product direction and partnerships of ACCFIN AI.'},
+ {tag:'Founder 02',name:'Co-Founder Name',role:'Co-Founder and Chief Technology Officer (CTO)',bio:'Leads the platform architecture, AI models and security.'},
+ {tag:'Founder 03',name:'Co-Founder Name',role:'Co-Founder and Chief Operating Officer (COO)',bio:'Leads operations, customer onboarding and delivery.'}];
 const PARTNERS=[['Partner name 1','Accounting firm partner'],['Partner name 2','Audit firm partner'],['Partner name 3','Technology partner']];
 function about(){const ini=n=>n.split(' ').filter(w=>/[A-Za-z]/.test(w[0])&&!/\./.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'A';
  return `<header><div><h1>About ACCFIN AI</h1><div class="sub">One platform. One central AI. The complete accounting workflow.</div></div></header><div class="pad grid">
@@ -487,4 +527,57 @@ function about(){const ini=n=>n.split(' ').filter(w=>/[A-Za-z]/.test(w[0])&&!/\.
  <div class="grid c3">${FOUNDERS.map(f=>`<div class="card" style="text-align:center"><div style="width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#54e399,#2dd4bf);color:#072323;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;margin:4px auto 10px">${esc(ini(f.name))}</div><span class="tag ex">${f.tag}</span><h3 style="margin-top:8px;font-size:16px">${esc(f.name)}</h3><div class="sub" style="font-weight:500">${esc(f.role)}</div><p style="margin-top:8px;font-size:13px;line-height:1.5">${esc(f.bio)}</p></div>`).join('')}</div>
  <h2 style="font-size:18px;margin-top:6px">Partners</h2><div class="grid c3">${PARTNERS.map(p=>`<div class="card"><h3>${esc(p[0])}</h3><div class="sub">${esc(p[1])}</div></div>`).join('')}</div>
  ${Cd('Contact',`<ul class="pl"><li><span>Email</span><b>hello@yourdomain.com</b></li><li><span>Location</span><b>Dhaka, Bangladesh</b></li></ul>`)}</div>`}
+// ===== AI Bookkeeper Agent (connects to an n8n workflow) =====
+const BK_KEY='accfin_bk_url';
+const bkUrl=()=>{try{return localStorage.getItem(BK_KEY)||''}catch(e){return ''}};
+V.bk=[];
+const BK_STEPS=[['Bill arrives','Gmail is checked every 5 minutes for emails with attachments about bills, invoices or statements. Or you upload files.'],['Find the files','PDFs and images (PNG, JPG, WEBP) become one bill each. Other attachments are ignored.'],['Load your settings','Company ID, review email, limits and currency come from the Settings node.'],['One bill at a time','Each bill is processed on its own so one bad file cannot block the rest.'],['Get your expense accounts','Your chart of expense accounts is fetched from QuickBooks Online.'],['AI reads the bill','An OpenAI model reads vendor, number, date, lines and totals. The AI only reads. It does no maths.'],['Code checks everything','Fixed rules check the bill (list below). Any doubt sends it to review.'],['Vendor and duplicate check','The vendor is found or created in QuickBooks. A bill already posted is stopped.'],['Create the bill','Only a bill that passed every check is created in QuickBooks Online.'],['Email you','You get a "Bill posted" email, or a "Needs review" email that says why.']];
+const BK_CHECKS=['Document looks like a supplier bill','Vendor name, bill number and a valid date are present','Total is a positive number','Currency matches your home currency','Your expense accounts exist in QuickBooks','Every line has an amount and a known account (or your default account)','Discount or credit lines go to a person','Lines plus tax equal the total, within your tolerance','Tax shown separately needs a tax account set in Settings','Total is not above your auto-post limit','Bill is not already in QuickBooks (duplicate check)'];
+const BK_SET=[['qboBaseUrl','Live or sandbox QuickBooks address','Use sandbox first'],['realmId','Your QuickBooks Company ID','Required'],['aiModel','OpenAI model that reads the bill','Default gpt-4.1-mini'],['reviewEmail','Who gets the emails','Required'],['homeCurrency','Other currencies go to review','e.g. BDT or USD'],['autoPostLimit','Bills above this go to review','Set 0 to review every bill'],['tolerance','Allowed rounding difference','Default 0.02'],['defaultExpenseAccount','Used if the AI picks an unknown account','Must exist in QuickBooks'],['taxAccountName','Account for separate tax or VAT','Blank sends such bills to review']];
+function bkSave(){const u=gv('bku').trim();if(u&&!/^https:\/\/\S+$/i.test(u))return toast('The address must start with https://');try{if(u)localStorage.setItem(BK_KEY,u);else localStorage.removeItem(BK_KEY)}catch(e){}toast(u?'Saved in this browser only':'Removed');render()}
+async function bkSend(){const u=bkUrl();if(!u)return toast('Add your n8n webhook address first.');if(!$('bkc').checked)return toast('Please tick the consent box first.');const fl=[...$('bkf').files];if(!fl.length)return toast('Choose at least one file.');
+ V.bk=fl.map(f=>({n:f.name,s:'waiting',c:'ai'}));render();
+ for(let i=0;i<fl.length;i++){const f=fl[i],ok=/\.(pdf|png|jpe?g|webp)$/i.test(f.name),set=(s,c)=>{V.bk[i].s=s;V.bk[i].c=c;render()};
+  if(!ok){set('Skipped: use PDF, PNG, JPG or WEBP','rv');continue}if(f.size>10*1048576){set('Skipped: over 10 MB','rv');continue}
+  set('Sending…','ai');try{const fd=new FormData();fd.append('data',f,f.name);const r=await fetch(u,{method:'POST',body:fd});if(!r.ok)throw new Error('HTTP '+r.status);set('Sent. You will get an email.','ca');lg(DB,ROLE()[0],'Sent '+f.name+' to the bookkeeper workflow');save()}
+  catch(e){set('Failed: '+(/HTTP/.test(e.message)?e.message+'. Is the workflow active?':'could not reach n8n. Check the address and the CORS setting.'),'rv')}}}
+function bookkeeper(){const u=bkUrl();
+ return `<header><div><h1>AI Bookkeeper Agent</h1><div class="sub">Supplier bills in, checked entries out. Runs as an n8n workflow connected to Gmail, OpenAI and QuickBooks Online.</div></div></header><div class="pad grid">
+ <div class="card cmd"><h3>What it does</h3><p style="line-height:1.6">It picks up supplier bills from Gmail or an upload, an AI reads them, fixed code checks the maths, accounts, currency, limits and duplicates, and a Bill is created in QuickBooks Online. Anything doubtful is never posted. It is emailed to you for review.</p></div>
+ <div class="grid c21"><div class="grid" style="align-content:start">
+ ${Cd('How a bill moves through it',`<ul class="steps">${BK_STEPS.map((s,i)=>`<li class="done"><span class="dot"></span><span><b>${i+1}. ${s[0]}</b><br><span class="agent">${s[1]}</span></span><span></span></li>`).join('')}</ul>`)}
+ ${Cd('Checks that run before anything is posted',`<ul class="pl">${BK_CHECKS.map(c=>`<li><span>${c}</span>${tg('ca','Rule')}</li>`).join('')}</ul>`)}
+ ${Cd('Settings you fill in (the Settings node in n8n)',T(['Setting','What it does','Note'],BK_SET.map(x=>['<code>'+x[0]+'</code>',x[1],x[2]])))}</div>
+ <div class="grid" style="align-content:start">
+ ${Cd('Send bills to the workflow',`${u?N('Connected in this browser.','g'):N('Not connected. Add your n8n webhook address below. It is saved only in this browser, never in the website code.','w')}
+  <div class="fr">${I('bku',u,'text','100%','https://your-n8n.example.com/webhook/...')}</div><div class="row" style="margin-top:4px">${B('Save address','bkSave()','l')}</div>
+  <div class="fr" style="margin-top:12px"><input id="bkf" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp" aria-label="Bill files"></div>
+  <label class="agent" style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"><input id="bkc" type="checkbox"> <span>I understand the workflow sends these bills to OpenAI and QuickBooks, and that they may contain confidential data.</span></label>
+  <div class="row">${B('Send bills','bkSend()','',u?'':1)}</div>
+  <ul class="pl" style="margin-top:10px">${V.bk.map(x=>`<li><span>${esc(x.n)}</span>${tg(x.c,esc(x.s))}</li>`).join('')}</ul>`)}
+ ${Cd('Keep ACCFIN’s own rules',`<ul class="pl"><li><span>Set <code>autoPostLimit</code> to 0 so every bill waits for a person.</span>${tg('rv','Recommended')}</li><li><span>New vendors are created in QuickBooks automatically.</span>${tg('ai','Know this')}</li><li><span>Bills are sent to OpenAI. Do not use it for data you cannot share.</span>${tg('ai','Know this')}</li><li><span>Gmail trigger reads any matching email. Turn it off if you only want uploads.</span>${tg('ai','Optional')}</li></ul>`)}
+ </div></div></div>`}
+// ===== motion and custom cursor =====
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+let mx=-100,my=-100;
+function countUp(){if(RM)return;document.querySelectorAll('.kpi b').forEach(el=>{const m=el.textContent.match(/^(\D*)([\d,]+)(.*)$/);if(!m)return;const to=+m[2].replace(/,/g,''),t0=performance.now();(function s(t){const k=Math.min(1,(t-t0)/800),e=1-Math.pow(1-k,3);el.textContent=m[1]+Math.round(to*e).toLocaleString('en-US')+m[3];if(k<1)requestAnimationFrame(s)})(t0)})}
+(function(){
+ const dot=$('cur-dot'),ring=$('cur-ring'),root=document.documentElement;let rx=-100,ry=-100,on=false;
+ if(FINE){root.classList.add('cc');
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(!on){on=true;rx=mx;ry=my;dot.style.opacity=1;ring.style.opacity=1}dot.style.transform='translate('+mx+'px,'+my+'px)';
+   const t=e.target;if(t&&t.closest){const card=t.closest('.card');if(card){const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')}
+    root.classList.toggle('cur-text',!!t.closest('input:not([type=checkbox]):not([type=file]),textarea'));ring.classList.toggle('hot',!!t.closest('a,button,.chip,select,label,input[type=checkbox],input[type=file],.nav'))}});
+  addEventListener('mousedown',()=>ring.classList.add('down'));addEventListener('mouseup',()=>ring.classList.remove('down'));
+  root.addEventListener('mouseleave',()=>{dot.style.opacity=0;ring.style.opacity=0;on=false});
+  (function loop(){rx+=(mx-rx)*(RM?1:.18);ry+=(my-ry)*(RM?1:.18);ring.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop)})()}
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.btn');if(!b||b.disabled||RM)return;const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height)*2;s.className='rip';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(()=>s.remove(),650)});
+ const cv=$('bgfx');
+ if(cv&&cv.getContext&&!RM){const cx=cv.getContext('2d');let W,H,P=[];
+  const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(60,Math.round(W*H/26000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.2+Math.random()*1.8}))};rs();addEventListener('resize',rs);
+  (function f(){if(!document.hidden){cx.clearRect(0,0,W,H);
+   P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=mx-p.x,dy=my-p.y,d=Math.hypot(dx,dy);if(d<140&&d>0){p.x-=dx/d*.6;p.y-=dy/d*.6}cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fillStyle='rgba(84,227,153,.55)';cx.fill()});
+   for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<130){cx.strokeStyle='rgba(31,157,107,'+(.18*(1-d/130))+')';cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}}
+   requestAnimationFrame(f)})()}
+})();
+DB=load();render();
 </script></body></html>
