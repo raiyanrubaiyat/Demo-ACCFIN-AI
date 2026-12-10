@@ -102,11 +102,56 @@ code{background:#e6f8ef;color:#126a45;padding:1px 5px;border-radius:4px;font-siz
 .enter .pad>*:nth-child(2){animation-delay:.06s}.enter .pad>*:nth-child(3){animation-delay:.12s}.enter .pad>*:nth-child(4){animation-delay:.18s}.enter .pad>*:nth-child(5){animation-delay:.24s}.enter .pad>*:nth-child(6){animation-delay:.3s}.enter .pad>*:nth-child(n+7){animation-delay:.36s}
 .enter svg rect{transform-box:fill-box;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.7,.2,1) .25s both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== Themes, top bar, pricing, FAQ, footer, modal ===== */
+.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:8px 24px;background:rgba(248,250,249,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:transparent}
+.seg button{border:0;background:transparent;padding:4px 13px;font-size:12.5px;color:var(--ink)}
+.seg button.on{background:#54e399;color:#052b22;font-weight:600}
+.ov{position:fixed;inset:0;background:rgba(3,15,15,.55);display:flex;align-items:center;justify-content:center;z-index:9000;backdrop-filter:blur(3px);padding:16px}
+.mbox{background:#fff;color:#0f2a26;border-radius:12px;padding:22px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:rise .3s ease both}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.plan{display:flex;flex-direction:column}.plan.pop{border:2px solid #54e399}
+.plan .badge{position:absolute;top:12px;right:12px;background:#54e399;color:#052b22;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px}
+.price{font-size:34px;font-weight:600;margin-top:6px}.price small{font-size:14px;font-weight:400;color:var(--mute)}
+ul.chk{list-style:none;padding:0;display:grid;gap:7px;font-size:13px;flex:1}ul.chk li:before{content:"✓ ";color:#1f9d6b;font-weight:700}
+.faq details{border-bottom:1px solid var(--line);padding:10px 0}.faq summary{cursor:pointer;font-weight:500}.faq p{margin-top:8px;color:var(--mute);line-height:1.55}
+.foot{margin:6px 24px 28px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:14px}
+.logos,.apps{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px;align-items:center}
+.logo{display:inline-flex;align-items:center;gap:7px;color:var(--mute);font-weight:600;font-size:13.5px;opacity:.85;transition:opacity .2s,color .2s}.logo:hover{opacity:1;color:#1f9d6b}
+.app{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 5px;font-size:12.5px}
+.app i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#54e399;color:#052b22;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.app small{color:var(--mute);font-size:11.5px}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.flinks{display:flex;gap:16px;font-size:13px}.flinks a{text-decoration:none}
+.soc{display:flex;gap:8px}.si{color:var(--mute);display:inline-flex;transition:transform .2s,color .2s}.si:hover{color:#1f9d6b;transform:translateY(-3px) rotate(-6deg)}
+html[data-theme=light]{--bg:#ffffff;--line:#e3ece8}
+html[data-theme=light] aside{background:#fff;color:#33504a;border-right:1px solid var(--line)}
+html[data-theme=light] .brand{color:#072323}html[data-theme=light] .brand small{color:#6b857e}html[data-theme=light] .grp{color:#7a948c}
+html[data-theme=light] .nav:hover{background:#f0f7f4}html[data-theme=light] .nav.on{background:#e3f8ee;color:#0b5a3f}
+html[data-theme=light] .role{background:#f2f7f5;color:#33504a}html[data-theme=light] .role select{background:#fff;border:1px solid var(--line)}
+html[data-theme=light] .card{background:#fff}html[data-theme=light] .topbar{background:rgba(255,255,255,.9)}
+html[data-theme=dark]{--ink:#e4f1ed;--mute:#8fa9a2;--line:#1c3a36;--bg:#051515}
+html[data-theme=dark] .topbar{background:rgba(5,21,21,.88)}
+html[data-theme=dark] .mbox{background:#0a2220;color:#e4f1ed}
+html[data-theme=dark] .card{background:rgba(10,32,31,.92);border-color:var(--line)}
+html[data-theme=dark] .card:hover{border-color:#2c6b5a;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:#071d1c;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .btn.l,html[data-theme=dark] .btn.no{background:#0d2a28;border-color:var(--line)}html[data-theme=dark] .btn.l{color:var(--ink)}
+html[data-theme=dark] .chip{background:#0d2a28;color:var(--ink);border-color:var(--line)}html[data-theme=dark] .chip:hover{background:#12403b}html[data-theme=dark] .chip.on{background:#54e399;color:#052b22;border-color:#54e399}
+html[data-theme=dark] td,html[data-theme=dark] ul.pl li,html[data-theme=dark] .steps li{border-bottom-color:#12302d}html[data-theme=dark] th{border-bottom-color:var(--line)}html[data-theme=dark] tr.tot td{border-top-color:var(--line)}
+html[data-theme=dark] .banner{background:#2a220c;color:#f3d98b;border-color:#4a3b12}
+html[data-theme=dark] .note{background:#0d2a28;border-color:#1c4a43;color:var(--ink)}html[data-theme=dark] .note.w{background:#2a220c;border-color:#4a3b12}html[data-theme=dark] .note.g{background:#0f2e22;border-color:#1b5a41}html[data-theme=dark] .note.e{background:#3a1519;border-color:#6b2830}
+html[data-theme=dark] .tag.ex{background:#0f3340;color:#8fd3e6}html[data-theme=dark] .tag.ca{background:#0f3a2a;color:#6ee7a8}html[data-theme=dark] .tag.ai{background:#3b2d0c;color:#fbbf24}html[data-theme=dark] .tag.rv{background:#45161a;color:#fca5a5}
+html[data-theme=dark] .bar{background:#12302d}html[data-theme=dark] a{color:#54e399}html[data-theme=dark] code{background:#12403b;color:#9ff0c6}
+html[data-theme=dark] svg rect[fill="#183767"]{fill:#54e399}html[data-theme=dark] svg rect[fill="#9db7e6"]{fill:#2f8f6a}
+html[data-theme=dark] svg text{fill:#8fa9a2}html[data-theme=dark] svg line[stroke="#b9c3d4"]{stroke:#1c3a36}
+html[data-theme=dark] .logo:hover{color:#54e399}html[data-theme=dark] .si:hover{color:#54e399}
 </style></head><body>
 <aside id="side"></aside>
-<main><div class="banner">Concept demo with a working in-browser accounting engine on fictional data. AI steps use simple rules, not a real model. Files are read inside your browser and are never uploaded (except bills you choose to send to your own n8n workflow). Tax rates are never assumed: you configure them and verify them against current official sources.</div><div id="view"></div></main>
+<main><div class="banner">Concept demo with a working in-browser accounting engine on fictional data. AI steps use simple rules, not a real model. Files are read inside your browser and are never uploaded (except bills you choose to send to your own n8n workflow). Tax rates are never assumed: you configure them and verify them against current official sources.</div><div id="top"></div><div id="view"></div><div id="foot"></div></main>
 <input type="file" id="fi" multiple hidden onchange="onFiles(this.files);this.value=''"><input type="file" id="fr" accept=".json" hidden onchange="restore(this.files)">
 <div id="toast" class="toast hide" role="status"></div>
+<div id="modal"></div>
 <canvas id="bgfx" aria-hidden="true"></canvas><div id="cur-dot"></div><div id="cur-ring"></div>
 <script>
 'use strict';
@@ -270,10 +315,10 @@ const LOGO=`<span style="display:flex;align-items:center;gap:9px"><svg width="30
 function sideH(){const b=(m,t,x='')=>`<button class="nav${V.m===m?' on':''}" onclick="go('${m}')">${t}${x}</button>`;let h=`<div class="brand">${LOGO}<small>Your accounting department in one place</small></div><div class="role">Viewing as<select aria-label="Role" onchange="V.role=+this.value;render()">${R.map((r,i)=>`<option value="${i}"${i===V.role?' selected':''}>${r[0]}</option>`).join('')}</select></div>`;
  const p=pend(DB);h+=b('dash','Dashboard')+b('work','AI Workspace')+b('appr','Approvals',p?`<i>${p}</i>`:'')+`<div class="grp">Accounting modules</div>`;
  Object.keys(MODS).forEach(k=>{const ok=ROLE()[1].includes(k);h+=`<button class="nav${V.m===k?' on':''}${ok?'':' lock'}" onclick="go('${k}')"><span>${k}. ${MODS[k].t}</span>${ok?'':'<span>🔒</span>'}</button>`});
- return h+`<div class="grp">AI agents</div>`+b('bk','AI Bookkeeper Agent')+`<div class="grp">Platform</div>`+b('agents','Internal agents')+b('sec','Security and audit trail')+b('about','About and founders')}
+ return h+`<div class="grp">AI agents</div>`+b('bk','AI Bookkeeper Agent')+`<div class="grp">Platform</div>`+b('agents','Internal agents')+b('sec','Security and audit trail')+b('about','About and founders')+b('price','Pricing and plans')+b('faq','FAQ')}
 let ENTER=true;
 function go(m,s){V.m=m;V.s=s||null;ENTER=true;render();$('view').parentNode.scrollTop=0}
-function render(){const en=ENTER;ENTER=false;$('view').classList.toggle('enter',en);$('side').innerHTML=sideH();const m=V.m;$('view').innerHTML=m==='dash'?dash():m==='work'?work():m==='appr'?appr():m==='agents'?agents():m==='sec'?sec():m==='about'?about():m==='bk'?bookkeeper():modv(m);if(en&&m==='dash')countUp()}
+function render(){const en=ENTER;ENTER=false;$('view').classList.toggle('enter',en);$('side').innerHTML=sideH();const m=V.m;$('view').innerHTML=m==='dash'?dash():m==='work'?work():m==='appr'?appr():m==='agents'?agents():m==='sec'?sec():m==='about'?about():m==='bk'?bookkeeper():m==='price'?pricing():m==='faq'?faqPage():modv(m);$('top').innerHTML=topH();$('foot').innerHTML=footH();$('modal').innerHTML=modalH();if(en&&m==='dash')countUp()}
 function modv(k){const M=MODS[k],ok=ROLE()[1].includes(k),cur=M.s.find(x=>x[0]===V.s)||M.s[0];
  return `<header><div><h1>${k}. ${M.t}</h1><div class="sub">Agents: ${M.a}</div></div></header><div class="pad grid">${ok?'':N(`<b>Restricted for ${ROLE()[0]}.</b> Role-based access hides this module. Switch role in the sidebar.`,'w')}${N(`<b>${ROLE()[0]}:</b> ${ROLE()[2]}`)}<div class="chips">${M.s.map(x=>`<button class="chip${x[0]===cur[0]?' on':''}" onclick="go('${k}','${x[0]}')">${x[1]}</button>`).join('')}</div>${ok?cur[2]():''}${Cd('Everything in this module. Click a feature to run it through the AI',`<div class="chips">${M.f.split('|').map(f=>`<button class="chip" ${ok?'':'disabled'} onclick="ask(this.textContent)">${f}</button>`).join('')}</div>`)}</div>`}
 function ask(f){X.q='Run: '+f;go('work');runTask(X.q)}
@@ -283,7 +328,7 @@ function dash(){const mo=monthly(DB),p=mo[5],b=bal(DB),cash=net(b,'1000')+net(b,
  let big=null;DB.coa.filter(a=>a.type==='X').forEach(a=>{const n=net(bal(DB,inM('2026-11')),a.code),o=net(bal(DB,inM('2026-10')),a.code);if(o>0&&(!big||(n-o)/o>big.c))big={a:a.name,c:(n-o)/o}});
  const exc=missing(DB).length+(mt?mt.ub.length:0),unp=DB.docs.filter(d=>d.status==='new'||/OCR|review|check/.test(d.status)).length;
  const kp=(t,v,s,c='')=>`<div class="card kpi"><span>${t}</span><b>৳ ${v}</b><span class="${c}">${s}</span></div>`;
- return `<header><div><h1>Good morning, Md. Raiyan Rubaiyat</h1><div class="sub">${esc(DB.settings.company)} · November 2026 · all figures computed live from approved entries</div></div></header><div class="pad grid">
+ return `<header><div><h1>Good morning, ${esc(curName())}</h1><div class="sub">${esc(DB.settings.company)} · November 2026 · all figures computed live from approved entries</div></div></header><div class="pad grid">
  <div class="card cmd"><h3>What should ACCFIN AI do today?</h3><textarea id="q1" aria-label="Task" oninput="X.q=this.value">${esc(X.q)}</textarea><div class="row"><button class="btn" onclick="X.q=gv('q1');go('work');runTask(X.q)">Start task</button>${['Process these supplier invoices','Reconcile the bank statement with the ledger','Prepare the monthly profit and loss statement','Draft depreciation for November','Prepare the VAT schedule','Run month-end closing checks'].map(x=>`<button class="btn g s" onclick="X.q='${x}';go('work');runTask(X.q)">${x}</button>`).join('')}</div></div>
  <div class="grid k">${kp('Total income, Nov',F0(p.inc),(ci>=0?'+':'')+ci+'% vs October',ci>=0?'up':'dn')}${kp('Total expenses, Nov',F0(p.exp),(ce>=0?'+':'')+ce+'% vs October','dn')}${kp('Cash and bank',F0(cash),'ledger balance')}${kp('Receivables',F0(ar.tot),F0(ov)+' overdue',ov?'dn':'')}${kp('Payables',F0(ap.tot),ap.rows.filter(x=>x.d>-7&&x.d<=0).length+' bills due within 7 days')}</div>
  <div class="grid c21">${Cd('Monthly financial performance',bars(MN,[mo.map(x=>x.inc),mo.map(x=>x.exp)],['#183767','#9db7e6'])+'<div class="sub">■ Income ■ Expenses (light)</div>')}${Cd('Pending and outstanding',`<ul class="pl"><li><span>Pending approvals</span><a href="#" onclick="go('appr');return false"><b>${pd}</b> drafts</a></li><li><span>Outstanding reconciliations</span><b>${mt?mt.ub.length+mt.ul.length+' items':'Not started'}</b></li><li><span>Unprocessed documents</span><b>${unp}</b></li><li><span>Accounting exceptions</span><b>${exc}</b></li><li><span>Ledger check</span>${bs(DB).chk===0?tg('ca','Balanced'):tg('rv','Out of balance')}</li></ul>`)}</div>
@@ -579,5 +624,74 @@ function countUp(){if(RM)return;document.querySelectorAll('.kpi b').forEach(el=>
    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<130){cx.strokeStyle='rgba(31,157,107,'+(.18*(1-d/130))+')';cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}}
    requestAnimationFrame(f)})()}
 })();
+// ===== themes, top bar, pricing, FAQ, footer, login and sign up =====
+const THEMES=[['light','Light'],['normal','Normal'],['dark','Dark']];
+function curTheme(){try{return localStorage.getItem('accfin_theme')||'normal'}catch(e){return 'normal'}}
+function applyTheme(){document.documentElement.setAttribute('data-theme',curTheme())}
+function setTheme(t){try{localStorage.setItem('accfin_theme',t)}catch(e){}applyTheme();$('top').innerHTML=topH()}
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const USERS_KEY='accfin_demo_users',SESS_KEY='accfin_demo_session';
+function curUser(){const e=lsGet(SESS_KEY,null),u=e?lsGet(USERS_KEY,{})[e]:null;return u?{email:e,name:u.name,plan:u.plan}:null}
+function curName(){const u=curUser();return u?u.name:'Md. Raiyan Rubaiyat'}
+const hx=b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+async function pwHash(pw,saltHex){const salt=saltHex?Uint8Array.from(saltHex.match(/../g).map(h=>parseInt(h,16))):crypto.getRandomValues(new Uint8Array(16)),key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']),bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:100000},key,256);return{salt:hx(salt),hash:hx(bits)}}
+function authOpen(mode,plan){V.auth=mode;V.authPlan=plan||'';V.authErr='';$('modal').innerHTML=modalH();setTimeout(()=>{const e=$(mode==='signup'?'au_name':'au_email');if(e&&e.focus)e.focus()},30)}
+function authClose(){V.auth=null;$('modal').innerHTML=''}
+function logout(){try{localStorage.removeItem(SESS_KEY)}catch(e){}lg(DB,'Demo user','Logged out');save();render();toast('Logged out')}
+async function authSubmit(){const mode=V.auth,em=gv('au_email').trim().toLowerCase(),pw=gv('au_pw'),nm=mode==='signup'?gv('au_name').trim():'',err=m=>{V.authErr=m;$('modal').innerHTML=modalH()};
+ if(!/^\S+@\S+\.\S+$/.test(em))return err('Enter a valid email address.');
+ if(mode==='signup'){if(!nm)return err('Enter your name.');if(pw.length<8)return err('Use a password of 8 characters or more.')}else if(!pw)return err('Enter your password.');
+ if(!(globalThis.crypto&&crypto.subtle))return err('This needs a secure (https) connection.');
+ const users=lsGet(USERS_KEY,{});
+ try{if(mode==='signup'){if(users[em])return err('An account with this email already exists. Log in instead.');const h=await pwHash(pw);users[em]={name:nm,salt:h.salt,hash:h.hash,plan:V.authPlan||''};lsSet(USERS_KEY,users)}
+  else{const u=users[em];if(!u)return err('Email or password is not correct.');const h=await pwHash(pw,u.salt);if(h.hash!==u.hash)return err('Email or password is not correct.')}
+  lsSet(SESS_KEY,em);V.auth=null;$('modal').innerHTML='';lg(DB,'Demo user',mode==='signup'?'Signed up (demo account)':'Logged in (demo account)');save();render();toast(mode==='signup'?'Demo account created. You are logged in.':'Logged in.')}
+ catch(e){err('Something went wrong. Please try again.')}}
+function modalH(){if(!V.auth)return '';const su=V.auth==='signup';
+ return `<div class="ov" onclick="if(event.target===this)authClose()"><div class="mbox" role="dialog" aria-modal="true" aria-label="${su?'Sign up':'Log in'}"><div class="seg" style="margin-bottom:12px"><button class="${su?'':'on'}" onclick="authOpen('login')">Log in</button><button class="${su?'on':''}" onclick="authOpen('signup',V.authPlan)">Sign up</button></div><h3 style="font-size:18px;margin-bottom:4px">${su?'Create your demo account':'Welcome back'}</h3>${V.authPlan?`<div class="sub" style="margin-bottom:8px">Plan: ${esc(V.authPlan)} (demo)</div>`:''}${su?`<div class="fr">${I('au_name','','text','100%','Full name')}</div>`:''}<div class="fr">${I('au_email','','email','100%','Email')}</div><div class="fr">${I('au_pw','','password','100%',su?'Password (8 characters or more)':'Password')}</div>${V.authErr?`<div class="note e" style="margin:6px 0">${esc(V.authErr)}</div>`:''}<div class="row"><button class="btn" onclick="authSubmit()" style="flex:1">${su?'Create account':'Log in'}</button><button class="btn l" onclick="authClose()">Cancel</button></div><div class="agent" style="margin-top:12px">Demo only. Accounts are saved in this browser, not on a server, and no email is sent. Do not use a real password.</div></div></div>`}
+function topH(){const t=curTheme(),u=curUser();return `<div class="topbar"><div class="seg" role="group" aria-label="Theme">${THEMES.map(x=>`<button class="${t===x[0]?'on':''}" onclick="setTheme('${x[0]}')">${x[1]}</button>`).join('')}</div>${u?`<span class="agent">${esc(u.name)}${u.plan?' · '+esc(u.plan)+' plan (demo)':''}</span><button class="btn l s" onclick="logout()">Log out</button>`:`<button class="btn l s" onclick="authOpen('login')">Log in</button><button class="btn s" onclick="authOpen('signup')">Sign up</button>`}</div>`}
+// ----- pricing (demo numbers in US dollars) -----
+V.bill='m';
+const PLANS=[{n:'Simple Start',p:19,u:'1 user',c:'1 company',d:'50 documents a month',f:['Invoice and bill drafting','Journals, ledger and trial balance','Basic bank reconciliation','Profit and loss, balance sheet','Email support']},
+{n:'Essentials',p:39,u:'3 users',c:'1 company',d:'250 documents a month',f:['Everything in Simple Start','Payables and receivables ageing','VAT and tax schedules','Role-based approvals','Budget versus actual']},
+{n:'Plus',p:79,pop:1,u:'5 users',c:'3 companies',d:'1,000 documents a month',f:['Everything in Essentials','AI Bookkeeper connector','Audit sampling and working papers','Management accounting, forecasts','Chat support']},
+{n:'Advanced',p:149,u:'25 users',c:'10 companies',d:'5,000 documents a month',f:['Everything in Plus','Custom roles and permissions','Local AI model option','API and export access','Priority support and onboarding']}];
+const CMP=[['Users','1','3','5','25'],['Companies','1','1','3','10'],['Documents a month','50','250','1,000','5,000'],['Journals, ledger, trial balance','✓','✓','✓','✓'],['Bank reconciliation','Basic','✓','✓','✓'],['Financial statements','✓','✓','✓','✓'],['Ageing, VAT and tax schedules','—','✓','✓','✓'],['Role-based approvals','—','✓','✓','✓'],['AI Bookkeeper connector','—','—','✓','✓'],['Audit and management accounting','—','—','✓','✓'],['Custom roles','—','—','—','✓'],['Local AI model option','—','—','—','✓'],['API and export access','—','—','—','✓'],['Support','Email','Email','Chat','Priority']];
+const FAQS=[['What is ACCFIN AI?','A concept for one platform that brings bookkeeping, reconciliation, tax schedules, audit support and reporting together. This site is a working demo on fictional data.'],
+['Does it post entries by itself?','No. Everything the AI prepares stays a draft until a person with approval rights approves it. It never makes payments, files tax or VAT returns, or gives audit opinions.'],
+['Which files can I upload?','CSV, Excel, PDF, Word and images. They are read inside your browser. Fields read from PDFs, Word files and photos are best guesses, so check them against the original.'],
+['Is my data sent anywhere?','In this demo, no. Your files stay in your browser. The optional AI Bookkeeper workflow sends bills to OpenAI and QuickBooks only after you connect your own n8n workflow and tick the consent box.'],
+['Which tax rules does it use?','None are assumed. You enter the rates and the date you checked them from an official source. The tool prepares schedules and you submit returns yourself.'],
+['Can it connect to QuickBooks?','Yes, through the AI Bookkeeper workflow in n8n. Try it in a QuickBooks sandbox first.'],
+['Do I still need an accountant?','Yes. The tool prepares and checks work faster, but professional judgment and approval stay with people.'],
+['How accurate is the AI reading?','The AI only reads documents. Fixed rules do the maths and the checks, and anything doubtful is sent for review instead of being posted.'],
+['Are the prices real?','No. The plans and dollar prices are concept numbers for this demo, not an offer.'],
+['How do login and sign up work?','Demo only. An account is saved in your own browser with a hashed password. There is no server and no email, so do not use a real password.'],
+['Can I change how the site looks?','Yes. Use Light, Normal or Dark in the bar at the top.']];
+const faqH=()=>`<div class="faq">${FAQS.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>`;
+const planPrice=p=>V.bill==='y'?Math.round(p*.8):p;
+function pricing(){const y=V.bill==='y';
+ return `<header><div><h1>Pricing and plans</h1><div class="sub">Pick a plan to start your demo. All prices are in US dollars.</div></div></header><div class="pad grid">${N('<b>Concept pricing.</b> These are demo numbers to show the idea, not an offer. Taxes are not included.','w')}
+ <div class="row" style="justify-content:center;margin-top:0"><div class="seg"><button class="${y?'':'on'}" onclick="V.bill='m';render()">Monthly</button><button class="${y?'on':''}" onclick="V.bill='y';render()">Yearly, save 20%</button></div></div>
+ <div class="plans">${PLANS.map(p=>`<div class="card plan${p.pop?' pop':''}">${p.pop?'<span class="badge">Most popular</span>':''}<h3>${p.n}</h3><div class="price">$${planPrice(p.p)}<small>/month</small></div><div class="agent">${y?'Billed $'+Math.round(p.p*12*.8)+' a year':'Billed monthly'}</div><ul class="pl" style="margin:12px 0"><li><span>${p.u}</span></li><li><span>${p.c}</span></li><li><span>${p.d}</span></li></ul><ul class="chk">${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row">${B('Start free demo',`authOpen('signup','${p.n}')`,p.pop?'':'l')}</div></div>`).join('')}</div>
+ ${Cd('Compare plans',T(['Feature',...PLANS.map(p=>p.n)],CMP))}
+ ${Cd('Frequently asked questions',faqH())}</div>`}
+function faqPage(){return `<header><div><h1>Frequently asked questions</h1><div class="sub">Quick answers about the demo, the data and the plans.</div></div></header><div class="pad grid">${Cd('FAQ',faqH())}</div>`}
+// ----- footer: demo company logos, connected apps, social icons -----
+const COS=[['Northwind','<path d="M12 2l4 10-4 10-4-10z"/>'],['Orion Retail','<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2.5"/>'],['Sunrise Ltd','<path d="M3 18a9 9 0 0118 0z"/>'],['Greenfield','<path d="M4 20C4 9 11 4 20 4c0 9-5 16-16 16z"/>'],['Delta Packaging','<path d="M12 3l10 18H2z"/>'],['Harbor Stationery','<rect x="4" y="4" width="16" height="16" rx="5"/>']];
+const APPS=[['QuickBooks Online','Via the Bookkeeper workflow'],['Gmail','Via the Bookkeeper workflow'],['OpenAI','Optional, off by default'],['n8n','Workflow engine'],['Excel and CSV','Import and export'],['Google Sheets','Planned']];
+// Put your real links between the quotes below, for example 'https://www.facebook.com/yourpage'
+const SOCIAL=[['Facebook','','f'],['LinkedIn','','in'],['X','','X'],['Instagram','','ig'],['YouTube','','yt']];
+function socIcon(g){const base='<circle cx="17" cy="17" r="15.5" fill="none" stroke="currentColor" stroke-width="1.5"/>';
+ if(g==='ig')return `<svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">${base}<rect x="9.5" y="9.5" width="15" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="17" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="21.4" cy="12.6" r="1" fill="currentColor"/></svg>`;
+ if(g==='yt')return `<svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">${base}<rect x="8" y="11" width="18" height="12" rx="4" fill="currentColor"/><path d="M15 14.4v5.2l4.6-2.6z" style="fill:var(--bg)"/></svg>`;
+ return `<svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">${base}<text x="17" y="22" text-anchor="middle" font-size="${g==='in'?13:15}" font-weight="700" fill="currentColor" font-family="Arial,sans-serif">${g}</text></svg>`}
+function footH(){return `<footer class="foot"><div class="trust"><div class="agent">Trusted by demo companies (fictional)</div><div class="logos">${COS.map(c=>`<span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">${c[1]}</svg>${esc(c[0])}</span>`).join('')}</div></div>
+ <div class="trust"><div class="agent">Connected apps</div><div class="apps">${APPS.map(a=>`<span class="app" title="${esc(a[1])}"><i>${esc(a[0][0])}</i>${esc(a[0])}<small>${esc(a[1])}</small></span>`).join('')}</div></div>
+ <div class="frow"><div><b>ACCFIN AI</b><div class="agent">One platform. The complete accounting workflow.</div></div><div class="flinks"><a href="#" onclick="go('price');return false">Pricing</a><a href="#" onclick="go('faq');return false">FAQ</a><a href="#" onclick="go('about');return false">About</a><a href="#" onclick="go('sec');return false">Security</a></div><div class="soc">${SOCIAL.map(s=>`<a class="si" aria-label="${s[0]}" title="${s[0]}" ${s[1]?`href="${esc(s[1])}" target="_blank" rel="noopener noreferrer"`:`href="#" onclick="toast('Add your ${s[0]} link in the SOCIAL list in the code.');return false"`}>${socIcon(s[2])}</a>`).join('')}</div></div>
+ <div class="agent" style="margin-top:10px">© 2026 ACCFIN AI. Concept demo. Company names and logos shown are fictional. Product names belong to their owners.</div></footer>`}
+addEventListener('keydown',e=>{if(!V.auth)return;if(e.key==='Escape')authClose();else if(e.key==='Enter'&&e.target&&/^au_/.test(e.target.id))authSubmit()});
+applyTheme();
+
 DB=load();render();
 </script></body></html>
