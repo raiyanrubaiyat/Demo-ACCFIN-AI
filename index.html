@@ -588,8 +588,8 @@ K:{t:'Workflow and tasks',a:'Central workflow engine, Compliance Monitoring',f:'
 // ===== About and founders (edit the names and text below) =====
 const FOUNDERS=[
  {tag:'Founder 01',name:'Md. Raiyan Rubaiyat',role:'Founder and Chief Executive Officer (CEO)',bio:'Leads the vision, product direction and partnerships of ACCFIN AI.'},
- {tag:'Founder 02',name:'Co-Founder Name',role:'Co-Founder and Chief Technology Officer (CTO)',bio:'Leads the platform architecture, AI models and security.'},
- {tag:'Founder 03',name:'Co-Founder Name',role:'Co-Founder and Chief Operating Officer (COO)',bio:'Leads operations, customer onboarding and delivery.'}];
+ {tag:'Founder 02',name:'Jibon Hawlader',role:'Co-Founder and Chief Technology Officer (CTO)',bio:'Leads the platform architecture, AI models and security.'},
+ {tag:'Founder 03',name:'Abiseak Saha Emon',role:'Co-Founder and Chief Operating Officer (COO)',bio:'Leads operations, customer onboarding and delivery.'}];
 const PARTNERS=[['Partner name 1','Accounting firm partner'],['Partner name 2','Audit firm partner'],['Partner name 3','Technology partner']];
 function about(){const ini=n=>n.split(' ').filter(w=>/[A-Za-z]/.test(w[0])&&!/\./.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'A';
  return `<header><div><h1>About ACCFIN AI</h1><div class="sub">One platform. One central AI. The complete accounting workflow.</div></div></header><div class="pad grid">
@@ -599,7 +599,7 @@ function about(){const ini=n=>n.split(' ').filter(w=>/[A-Za-z]/.test(w[0])&&!/\.
  <h2 style="font-size:18px;margin-top:6px">Founding team</h2>
  <div class="grid c3">${FOUNDERS.map(f=>`<div class="card" style="text-align:center"><div style="width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#54e399,#2dd4bf);color:#072323;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;margin:4px auto 10px">${esc(ini(f.name))}</div><span class="tag ex">${f.tag}</span><h3 style="margin-top:8px;font-size:16px">${esc(f.name)}</h3><div class="sub" style="font-weight:500">${esc(f.role)}</div><p style="margin-top:8px;font-size:13px;line-height:1.5">${esc(f.bio)}</p></div>`).join('')}</div>
  <h2 style="font-size:18px;margin-top:6px">Partners</h2><div class="grid c3">${PARTNERS.map(p=>`<div class="card"><h3>${esc(p[0])}</h3><div class="sub">${esc(p[1])}</div></div>`).join('')}</div>
- ${Cd('Contact',`<ul class="pl"><li><span>Email</span><b>hello@yourdomain.com</b></li><li><span>Location</span><b>Dhaka, Bangladesh</b></li></ul>`)}</div>`}
+ ${Cd('Contact',`<ul class="pl"><li><span>Email</span><b>accfinai.official@gmail.com</b></li><li><span>Location</span><b>Dhaka, Bangladesh</b></li></ul>`)}</div>`}
 // ===== AI Bookkeeper Agent (connects to an n8n workflow) =====
 const BK_KEY='accfin_bk_url';
 const bkUrl=()=>{try{return localStorage.getItem(BK_KEY)||''}catch(e){return ''}};
