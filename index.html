@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0f2547;--navy2:#183767;--ink:#14213a;--mute:#5d6b82;--line:#dfe4ec;--bg:#f2f4f8;--blue:#2d6cdf;--green:#1f8f5f;--amber:#b7791f;--red:#c0392b}
-*{box-sizing:border-box;margiFn:0}html,body{height:100%}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
 body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;display:flex}
 button,select,input,textarea{font:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 aside{width:252px;background:var(--navy);color:#cdd7ea;padding:14px 10px;display:flex;flex-direction:column;gap:1px;flex-shrink:0;overflow:auto;height:100vh}
@@ -172,12 +172,14 @@ html[data-theme=dark] .cb-panel{background:#0a2220;color:#e4f1ed;border-color:#1
 html[data-theme=dark] .cb-msgs{background:#071a19}html[data-theme=dark] .cb-m.b{background:#0d2a28;border-color:#1c3a36;color:#e4f1ed}
 html[data-theme=dark] .cb-q,html[data-theme=dark] .cb-in,html[data-theme=dark] .cb-note{background:#0a2220;border-color:#1c3a36}
 html[data-theme=dark] .cb-nudge{background:#0a2220;color:#e4f1ed;border-color:#1c3a36}
-@media(max-width:480px){#chat{right:12px;bottom:12px}}</style></head><body>
+@media(max-width:480px){#chat{right:12px;bottom:12px}}
+</style></head><body>
 <aside id="side"></aside>
 <main><div class="banner">Concept demo with a working in-browser accounting engine on fictional data. AI steps use simple rules, not a real model. Files are read inside your browser and are never uploaded (except bills you choose to send to your own n8n workflow). Tax rates are never assumed: you configure them and verify them against current official sources.</div><div id="top"></div><div id="view"></div><div id="foot"></div></main>
 <input type="file" id="fi" multiple hidden onchange="onFiles(this.files);this.value=''"><input type="file" id="fr" accept=".json" hidden onchange="restore(this.files)">
 <div id="toast" class="toast hide" role="status"></div>
 <div id="modal"></div>
+<div id="chat"></div>
 <canvas id="bgfx" aria-hidden="true"></canvas><div id="cur-dot"></div><div id="cur-ring"></div>
 <script>
 'use strict';
@@ -586,8 +588,8 @@ K:{t:'Workflow and tasks',a:'Central workflow engine, Compliance Monitoring',f:'
 // ===== About and founders (edit the names and text below) =====
 const FOUNDERS=[
  {tag:'Founder 01',name:'Md. Raiyan Rubaiyat',role:'Founder and Chief Executive Officer (CEO)',bio:'Leads the vision, product direction and partnerships of ACCFIN AI.'},
- {tag:'Founder 02',name:'Jibon Hawlader',role:'Co-Founder and Chief Technology Officer (CTO)',bio:'Leads the platform architecture, AI models and security.'},
- {tag:'Founder 03',name:'Avisheak Saha Emon',role:'Co-Founder and Chief Operating Officer (COO)',bio:'Leads operations, customer onboarding and delivery.'}];
+ {tag:'Founder 02',name:'Co-Founder Name',role:'Co-Founder and Chief Technology Officer (CTO)',bio:'Leads the platform architecture, AI models and security.'},
+ {tag:'Founder 03',name:'Co-Founder Name',role:'Co-Founder and Chief Operating Officer (COO)',bio:'Leads operations, customer onboarding and delivery.'}];
 const PARTNERS=[['Partner name 1','Accounting firm partner'],['Partner name 2','Audit firm partner'],['Partner name 3','Technology partner']];
 function about(){const ini=n=>n.split(' ').filter(w=>/[A-Za-z]/.test(w[0])&&!/\./.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'A';
  return `<header><div><h1>About ACCFIN AI</h1><div class="sub">One platform. One central AI. The complete accounting workflow.</div></div></header><div class="pad grid">
@@ -597,7 +599,7 @@ function about(){const ini=n=>n.split(' ').filter(w=>/[A-Za-z]/.test(w[0])&&!/\.
  <h2 style="font-size:18px;margin-top:6px">Founding team</h2>
  <div class="grid c3">${FOUNDERS.map(f=>`<div class="card" style="text-align:center"><div style="width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#54e399,#2dd4bf);color:#072323;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;margin:4px auto 10px">${esc(ini(f.name))}</div><span class="tag ex">${f.tag}</span><h3 style="margin-top:8px;font-size:16px">${esc(f.name)}</h3><div class="sub" style="font-weight:500">${esc(f.role)}</div><p style="margin-top:8px;font-size:13px;line-height:1.5">${esc(f.bio)}</p></div>`).join('')}</div>
  <h2 style="font-size:18px;margin-top:6px">Partners</h2><div class="grid c3">${PARTNERS.map(p=>`<div class="card"><h3>${esc(p[0])}</h3><div class="sub">${esc(p[1])}</div></div>`).join('')}</div>
- ${Cd('Contact',`<ul class="pl"><li><span>Email</span><b>accfinai.official@gmail.com</b></li><li><span>Location</span><b>Dhaka, Bangladesh</b></li></ul>`)}</div>`}
+ ${Cd('Contact',`<ul class="pl"><li><span>Email</span><b>hello@yourdomain.com</b></li><li><span>Location</span><b>Dhaka, Bangladesh</b></li></ul>`)}</div>`}
 // ===== AI Bookkeeper Agent (connects to an n8n workflow) =====
 const BK_KEY='accfin_bk_url';
 const bkUrl=()=>{try{return localStorage.getItem(BK_KEY)||''}catch(e){return ''}};
@@ -707,8 +709,7 @@ function faqPage(){return `<header><div><h1>Frequently asked questions</h1><div 
 const COS=[['Northwind','<path d="M12 2l4 10-4 10-4-10z"/>'],['Orion Retail','<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2.5"/>'],['Sunrise Ltd','<path d="M3 18a9 9 0 0118 0z"/>'],['Greenfield','<path d="M4 20C4 9 11 4 20 4c0 9-5 16-16 16z"/>'],['Delta Packaging','<path d="M12 3l10 18H2z"/>'],['Harbor Stationery','<rect x="4" y="4" width="16" height="16" rx="5"/>']];
 const APPS=[['QuickBooks Online','Via the Bookkeeper workflow'],['Gmail','Via the Bookkeeper workflow'],['OpenAI','Optional, off by default'],['n8n','Workflow engine'],['Excel and CSV','Import and export'],['Google Sheets','Planned']];
 // Put your real links between the quotes below, for example 'https://www.facebook.com/yourpage'
-const SOCIAL=[['Facebook', 'https://www.facebook.com/profile.php?id=61597072634805', 'f'],['LinkedIn', 'https://www.linkedin.com/company/accfin-ai/', 'in'],['Instagram', 'https://www.instagram.com/accfinai.official/', 'ig'],
-['YouTube', 'https://www.youtube.com/@AccFinAI', 'yt']];
+const SOCIAL=[['Facebook','','f'],['LinkedIn','','in'],['X','','X'],['Instagram','','ig'],['YouTube','','yt']];
 function socIcon(g){const base='<circle cx="17" cy="17" r="15.5" fill="none" stroke="currentColor" stroke-width="1.5"/>';
  if(g==='ig')return `<svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">${base}<rect x="9.5" y="9.5" width="15" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="17" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="21.4" cy="12.6" r="1" fill="currentColor"/></svg>`;
  if(g==='yt')return `<svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">${base}<rect x="8" y="11" width="18" height="12" rx="4" fill="currentColor"/><path d="M15 14.4v5.2l4.6-2.6z" style="fill:var(--bg)"/></svg>`;
@@ -720,7 +721,7 @@ function footH(){return `<footer class="foot"><div class="trust"><div class="age
 addEventListener('keydown',e=>{if(!V.auth)return;if(e.key==='Escape')authClose();else if(e.key==='Enter'&&e.target&&/^au_/.test(e.target.id))authSubmit()});
 applyTheme();
 
-DB=load();render(); // ===== Chatbot (answers from this site's information; optional AI endpoint) =====
+// ===== Chatbot (answers from this site's information; optional AI endpoint) =====
 const CHAT_EMAIL='';   // Put your support email here, for example 'hello@yourdomain.com'
 let CHAT_AI_URL='';    // Optional: address of your own n8n/webhook that returns {"reply":"..."}. Never put API keys here.
 const CB_KEY='accfin_chat';
@@ -786,7 +787,9 @@ function cbClear(){CB.msgs=[cbWelcome()];cbSave();cbRender()}
 function cbRender(){const m=$('cb_msgs');if(!m)return;m.innerHTML=CB.msgs.map((x,i)=>`<div class="cb-m ${x.r}">${esc(x.t)}${x.ai?'<div class="cb-ai">AI answer</div>':''}${x.acts&&x.acts.length?`<div class="cb-acts">${x.acts.map((a,j)=>`<button class="chip" onclick="cbAct(${i},${j})">${esc(a[0])}</button>`).join('')}</div>`:''}</div>`).join('')+(CB.busy?'<div class="cb-m b cb-typing" aria-label="Typing"><span></span><span></span><span></span></div>':'');m.scrollTop=m.scrollHeight}
 function chatInit(){const c=$('chat');if(!c)return;const old=ssGet();CB.msgs=Array.isArray(old)&&old.length?old:[cbWelcome()];
  c.innerHTML=`<div id="cb_nudge" class="cb-nudge hide">Need help? Ask me</div><div id="cb_panel" class="cb-panel hide" role="dialog" aria-label="ACCFIN assistant"><div class="cb-head"><div class="cb-av">A</div><div style="flex:1"><b>ACCFIN assistant</b><div class="cb-sub"><span class="cb-dot"></span> Answers instantly</div></div><button class="cb-x" onclick="cbClear()" aria-label="Clear chat" title="Clear chat">↺</button><button class="cb-x" onclick="cbToggle(false)" aria-label="Close chat">✕</button></div><div id="cb_msgs" class="cb-msgs" aria-live="polite"></div><div class="cb-q">${[['Pricing','pricing'],['Features','what features do you have'],['Upload files','how do I upload files'],['Security','is my data safe'],['Talk to a human','talk to a human']].map(x=>`<button class="chip" onclick="cbSend('${x[1]}')">${x[0]}</button>`).join('')}</div><div class="cb-in"><input id="cb_in" type="text" maxlength="500" placeholder="Type your question…" aria-label="Your question" onkeydown="if(event.key==='Enter'){cbSend();return false}"><button class="btn" onclick="cbSend()" aria-label="Send">Send</button></div><div class="cb-note">${CHAT_AI_URL?'Some answers come from an AI service. ':''}Please do not share passwords or financial details.</div></div><button id="cb_fab" class="cb-fab" onclick="cbToggle()" aria-label="Open chat" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.3A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></button>`;
- cbRender();setTimeout(()=>{const n=$('cb_nudge');if(n&&!CB.open&&!CB.nudged){CB.nudged=true;n.classList.remove('hide');setTimeout(()=>n.classList.add('hide'),7000)}},5000);
+ cbRender();if(!ssGet()){}setTimeout(()=>{const n=$('cb_nudge');if(n&&!CB.open&&!CB.nudged){CB.nudged=true;n.classList.remove('hide');setTimeout(()=>n.classList.add('hide'),7000)}},5000);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&CB.open&&!V.auth)cbToggle(false)})}
 chatInit();
+
+DB=load();render();
 </script></body></html>
