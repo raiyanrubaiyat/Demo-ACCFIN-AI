@@ -173,7 +173,22 @@ html[data-theme=dark] .cb-msgs{background:#071a19}html[data-theme=dark] .cb-m.b{
 html[data-theme=dark] .cb-q,html[data-theme=dark] .cb-in,html[data-theme=dark] .cb-note{background:#0a2220;border-color:#1c3a36}
 html[data-theme=dark] .cb-nudge{background:#0a2220;color:#e4f1ed;border-color:#1c3a36}
 @media(max-width:480px){#chat{right:12px;bottom:12px}}
-</style></head><body>
+/* ===== Settings ===== */
+html.no-anim *,html.no-anim *::before,html.no-anim *::after{animation:none!important;transition:none!important}
+html.no-cursor.cc,html.no-cursor.cc *{cursor:auto!important}
+html.no-cursor #cur-dot,html.no-cursor #cur-ring{display:none!important}
+html.no-fx #bgfx{display:none}
+.st-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.st-row:last-child{border-bottom:0}
+.st-row small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.tgl{position:relative;width:44px;height:24px;flex-shrink:0}
+.tgl input{opacity:0;width:100%;height:100%;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
+.tgl span{position:absolute;inset:0;background:#c9d6d1;border-radius:999px;transition:background .2s}
+.tgl span:before{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.tgl input:checked+span{background:#54e399}
+.tgl input:checked+span:before{transform:translateX(20px)}
+.tgl input:focus-visible+span{outline:2px solid #1f9d6b;outline-offset:2px}
+html[data-theme=dark] .tgl span{background:#24433e}</style></head><body>
 <aside id="side"></aside>
 <main><div class="banner">Concept demo with a working in-browser accounting engine on fictional data. AI steps use simple rules, not a real model. Files are read inside your browser and are never uploaded (except bills you choose to send to your own n8n workflow). Tax rates are never assumed: you configure them and verify them against current official sources.</div><div id="top"></div><div id="view"></div><div id="foot"></div></main>
 <input type="file" id="fi" multiple hidden onchange="onFiles(this.files);this.value=''"><input type="file" id="fr" accept=".json" hidden onchange="restore(this.files)">
@@ -343,10 +358,10 @@ const LOGO=`<span style="display:flex;align-items:center;gap:9px"><svg width="30
 function sideH(){const b=(m,t,x='')=>`<button class="nav${V.m===m?' on':''}" onclick="go('${m}')">${t}${x}</button>`;let h=`<div class="brand">${LOGO}<small>Your accounting department in one place</small></div><div class="role">Viewing as<select aria-label="Role" onchange="V.role=+this.value;render()">${R.map((r,i)=>`<option value="${i}"${i===V.role?' selected':''}>${r[0]}</option>`).join('')}</select></div>`;
  const p=pend(DB);h+=b('dash','Dashboard')+b('work','AI Workspace')+b('appr','Approvals',p?`<i>${p}</i>`:'')+`<div class="grp">Accounting modules</div>`;
  Object.keys(MODS).forEach(k=>{const ok=ROLE()[1].includes(k);h+=`<button class="nav${V.m===k?' on':''}${ok?'':' lock'}" onclick="go('${k}')"><span>${k}. ${MODS[k].t}</span>${ok?'':'<span>🔒</span>'}</button>`});
- return h+`<div class="grp">AI agents</div>`+b('bk','AI Bookkeeper Agent')+`<div class="grp">Platform</div>`+b('agents','Internal agents')+b('sec','Security and audit trail')+b('about','About and founders')+b('price','Pricing and plans')+b('faq','FAQ')}
+ return h+`<div class="grp">AI agents</div>`+b('bk','AI Bookkeeper Agent')+`<div class="grp">Platform</div>`+b('agents','Internal agents')+b('sec','Security and audit trail')+b('about','About and founders')+b('price','Pricing and plans')+b('faq','FAQ')+b('settings','Settings')}
 let ENTER=true;
 function go(m,s){V.m=m;V.s=s||null;ENTER=true;render();$('view').parentNode.scrollTop=0}
-function render(){const en=ENTER;ENTER=false;$('view').classList.toggle('enter',en);$('side').innerHTML=sideH();const m=V.m;$('view').innerHTML=m==='dash'?dash():m==='work'?work():m==='appr'?appr():m==='agents'?agents():m==='sec'?sec():m==='about'?about():m==='bk'?bookkeeper():m==='price'?pricing():m==='faq'?faqPage():modv(m);$('top').innerHTML=topH();$('foot').innerHTML=footH();$('modal').innerHTML=modalH();if(en&&m==='dash')countUp()}
+function render(){const en=ENTER;ENTER=false;$('view').classList.toggle('enter',en);$('side').innerHTML=sideH();const m=V.m;$('view').innerHTML=m==='dash'?dash():m==='work'?work():m==='appr'?appr():m==='agents'?agents():m==='sec'?sec():m==='about'?about():m==='bk'?bookkeeper():m==='price'?pricing():m==='faq'?faqPage():m==='settings'?settingsPage():modv(m);$('top').innerHTML=topH();$('foot').innerHTML=footH();$('modal').innerHTML=modalH();if(en&&m==='dash')countUp()}
 function modv(k){const M=MODS[k],ok=ROLE()[1].includes(k),cur=M.s.find(x=>x[0]===V.s)||M.s[0];
  return `<header><div><h1>${k}. ${M.t}</h1><div class="sub">Agents: ${M.a}</div></div></header><div class="pad grid">${ok?'':N(`<b>Restricted for ${ROLE()[0]}.</b> Role-based access hides this module. Switch role in the sidebar.`,'w')}${N(`<b>${ROLE()[0]}:</b> ${ROLE()[2]}`)}<div class="chips">${M.s.map(x=>`<button class="chip${x[0]===cur[0]?' on':''}" onclick="go('${k}','${x[0]}')">${x[1]}</button>`).join('')}</div>${ok?cur[2]():''}${Cd('Everything in this module. Click a feature to run it through the AI',`<div class="chips">${M.f.split('|').map(f=>`<button class="chip" ${ok?'':'disabled'} onclick="ask(this.textContent)">${f}</button>`).join('')}</div>`)}</div>`}
 function ask(f){X.q='Run: '+f;go('work');runTask(X.q)}
@@ -660,7 +675,7 @@ function setTheme(t){try{localStorage.setItem('accfin_theme',t)}catch(e){}applyT
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const USERS_KEY='accfin_demo_users',SESS_KEY='accfin_demo_session';
 function curUser(){const e=lsGet(SESS_KEY,null),u=e?lsGet(USERS_KEY,{})[e]:null;return u?{email:e,name:u.name,plan:u.plan}:null}
-function curName(){const u=curUser();return u?u.name:'Md. Raiyan Rubaiyat'}
+function curName(){const u=curUser();return u?u.name:(ST.name||'Md. Raiyan Rubaiyat')}
 const hx=b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
 async function pwHash(pw,saltHex){const salt=saltHex?Uint8Array.from(saltHex.match(/../g).map(h=>parseInt(h,16))):crypto.getRandomValues(new Uint8Array(16)),key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']),bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:100000},key,256);return{salt:hx(salt),hash:hx(bits)}}
 function authOpen(mode,plan){V.auth=mode;V.authPlan=plan||'';V.authErr='';$('modal').innerHTML=modalH();setTimeout(()=>{const e=$(mode==='signup'?'au_name':'au_email');if(e&&e.focus)e.focus()},30)}
@@ -677,7 +692,7 @@ async function authSubmit(){const mode=V.auth,em=gv('au_email').trim().toLowerCa
  catch(e){err('Something went wrong. Please try again.')}}
 function modalH(){if(!V.auth)return '';const su=V.auth==='signup';
  return `<div class="ov" onclick="if(event.target===this)authClose()"><div class="mbox" role="dialog" aria-modal="true" aria-label="${su?'Sign up':'Log in'}"><div class="seg" style="margin-bottom:12px"><button class="${su?'':'on'}" onclick="authOpen('login')">Log in</button><button class="${su?'on':''}" onclick="authOpen('signup',V.authPlan)">Sign up</button></div><h3 style="font-size:18px;margin-bottom:4px">${su?'Create your demo account':'Welcome back'}</h3>${V.authPlan?`<div class="sub" style="margin-bottom:8px">Plan: ${esc(V.authPlan)} (demo)</div>`:''}${su?`<div class="fr">${I('au_name','','text','100%','Full name')}</div>`:''}<div class="fr">${I('au_email','','email','100%','Email')}</div><div class="fr">${I('au_pw','','password','100%',su?'Password (8 characters or more)':'Password')}</div>${V.authErr?`<div class="note e" style="margin:6px 0">${esc(V.authErr)}</div>`:''}<div class="row"><button class="btn" onclick="authSubmit()" style="flex:1">${su?'Create account':'Log in'}</button><button class="btn l" onclick="authClose()">Cancel</button></div><div class="agent" style="margin-top:12px">Demo only. Accounts are saved in this browser, not on a server, and no email is sent. Do not use a real password.</div></div></div>`}
-function topH(){const t=curTheme(),u=curUser();return `<div class="topbar"><div class="seg" role="group" aria-label="Theme">${THEMES.map(x=>`<button class="${t===x[0]?'on':''}" onclick="setTheme('${x[0]}')">${x[1]}</button>`).join('')}</div>${u?`<span class="agent">${esc(u.name)}${u.plan?' · '+esc(u.plan)+' plan (demo)':''}</span><button class="btn l s" onclick="logout()">Log out</button>`:`<button class="btn l s" onclick="authOpen('login')">Log in</button><button class="btn s" onclick="authOpen('signup')">Sign up</button>`}</div>`}
+function topH(){const t=curTheme(),u=curUser();return `<div class="topbar"><button class="btn l s" onclick="go('settings')" aria-label="Settings">⚙ Settings</button><div class="seg" role="group" aria-label="Theme">${THEMES.map(x=>`<button class="${t===x[0]?'on':''}" onclick="setTheme('${x[0]}')">${x[1]}</button>`).join('')}</div>${u?`<span class="agent">${esc(u.name)}${u.plan?' · '+esc(u.plan)+' plan (demo)':''}</span><button class="btn l s" onclick="logout()">Log out</button>`:`<button class="btn l s" onclick="authOpen('login')">Log in</button><button class="btn s" onclick="authOpen('signup')">Sign up</button>`}</div>`}
 // ----- pricing (demo numbers in US dollars) -----
 V.bill='m';
 const PLANS=[{n:'Simple Start',p:19,u:'1 user',c:'1 company',d:'50 documents a month',f:['Invoice and bill drafting','Journals, ledger and trial balance','Basic bank reconciliation','Profit and loss, balance sheet','Email support']},
@@ -722,7 +737,7 @@ addEventListener('keydown',e=>{if(!V.auth)return;if(e.key==='Escape')authClose()
 applyTheme();
 
 // ===== Chatbot (answers from this site's information; optional AI endpoint) =====
-const CHAT_EMAIL='';   // Put your support email here, for example 'hello@yourdomain.com'
+let  CHAT_EMAIL='';   // Put your support email here, for example 'hello@yourdomain.com'
 let CHAT_AI_URL='';    // Optional: address of your own n8n/webhook that returns {"reply":"..."}. Never put API keys here.
 const CB_KEY='accfin_chat';
 let CB={open:false,msgs:[],busy:false,last:0,nudged:false};
@@ -790,6 +805,42 @@ function chatInit(){const c=$('chat');if(!c)return;const old=ssGet();CB.msgs=Arr
  cbRender();if(!ssGet()){}setTimeout(()=>{const n=$('cb_nudge');if(n&&!CB.open&&!CB.nudged){CB.nudged=true;n.classList.remove('hide');setTimeout(()=>n.classList.add('hide'),7000)}},5000);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&CB.open&&!V.auth)cbToggle(false)})}
 chatInit();
+ // ===== Settings (saved in this browser only) =====
+const SET_KEY='accfin_settings';
+const SET_DEF={name:'',anim:true,cursor:true,particles:true,chat:true,email:'',aiurl:'',idle:0,social:{}};
+let ST=Object.assign({},SET_DEF,lsGet(SET_KEY,{}));if(!ST.social||typeof ST.social!=='object')ST.social={};
+const stSave=()=>lsSet(SET_KEY,ST);
+function stApply(){const r=document.documentElement;r.classList.toggle('no-anim',!ST.anim);r.classList.toggle('no-cursor',!ST.cursor);r.classList.toggle('no-fx',!ST.particles);
+ const c=$('chat');if(c)c.style.display=ST.chat?'':'none';
+ try{if(ST.email)CHAT_EMAIL=ST.email;if(ST.aiurl)CHAT_AI_URL=ST.aiurl;_KB=null}catch(e){}
+ try{SOCIAL.forEach(s=>{if(ST.social[s[0]])s[1]=ST.social[s[0]]})}catch(e){}}
+function stToggle(k,el){ST[k]=el.checked;stSave();stApply();toast('Saved')}
+function stText(k,id,check){const v=gv(id).trim();if(check){const e=check(v);if(e)return toast(e)}ST[k]=v;stSave();stApply();toast(v?'Saved':'Cleared');render()}
+const stName=()=>stText('name','st_name');
+const stEmail=()=>stText('email','st_email',v=>v&&!/^\S+@\S+\.\S+$/.test(v)?'Enter a valid email address.':'');
+const stAi=()=>stText('aiurl','st_ai',v=>v&&!/^https:\/\/\S+$/i.test(v)?'The address must start with https://':'');
+function stCompany(){const v=gv('st_co').trim();if(!v)return toast('Enter a company name.');DB.settings.company=v;lg(DB,ROLE()[0],'Changed company name');save();toast('Saved');render()}
+function stSocial(){const o={};for(let i=0;i<SOCIAL.length;i++){const v=gv('st_s'+i).trim();if(v&&!/^https:\/\/\S+$/i.test(v))return toast(SOCIAL[i][0]+' link must start with https://');o[SOCIAL[i][0]]=v}
+ SOCIAL.forEach(s=>{s[1]=o[s[0]]||''});ST.social=o;stSave();toast('Social links saved');render()}
+function stIdle(v){ST.idle=+v;stSave();toast(ST.idle?'Auto logout after '+ST.idle+' minutes':'Auto logout is off')}
+function stReset(){if(!confirm('Reset all settings on this device?'))return;try{localStorage.removeItem(SET_KEY)}catch(e){}ST=Object.assign({},SET_DEF);ST.social={};stApply();toast('Settings reset');render()}
+function stDelAccounts(){if(!confirm('Delete all demo accounts saved in this browser?'))return;try{localStorage.removeItem(USERS_KEY);localStorage.removeItem(SESS_KEY)}catch(e){}toast('Demo accounts deleted');render()}
+let lastAct=Date.now();
+['mousemove','keydown','click','touchstart'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
+function stIdleCheck(){if(ST.idle>0&&curUser()&&Date.now()-lastAct>ST.idle*60000){logout();toast('You were logged out after '+ST.idle+' minutes of inactivity.')}}
+setInterval(stIdleCheck,15000);
+const _cu=countUp;countUp=function(){if(ST.anim)_cu()};
+const tgl=(k,label,hint)=>`<div class="st-row"><div>${label}<small>${hint}</small></div><label class="tgl"><input type="checkbox" ${ST[k]?'checked':''} onchange="stToggle('${k}',this)" aria-label="${esc(label)}"><span></span></label></div>`;
+function settingsPage(){const u=curUser();
+ return `<header><div><h1>Settings</h1><div class="sub">Saved in this browser only. Other visitors keep their own settings.</div></div></header><div class="pad grid c2">
+ ${Cd('Appearance',`<div class="st-row"><div>Theme<small>Light, Normal or Dark</small></div><div class="seg">${THEMES.map(x=>`<button class="${curTheme()===x[0]?'on':''}" onclick="setTheme('${x[0]}');render()">${x[1]}</button>`).join('')}</div></div>${tgl('anim','Animations','Fade-ins, hover effects and counting numbers')}${tgl('cursor','Custom mouse cursor','The green dot and ring')}${tgl('particles','Moving background dots','Decorative. Turn off on older computers')}`)}
+ ${Cd('Profile and company',`<div class="fr">${FR('Your display name',I('st_name',ST.name,'text','220px','Shown in the dashboard greeting'))}${B('Save','stName()','l s')}</div>${u?N('You are logged in, so your account name is shown instead.'):''}<div class="fr">${FR('Company name',I('st_co',DB.settings.company,'text','220px'))}${B('Save','stCompany()','l s')}</div>`)}
+ ${Cd('Chatbot',`${tgl('chat','Show the chat button','Turn the assistant on or off')}<div class="fr">${FR('Support email',I('st_email',ST.email,'email','240px','hello@yourdomain.com'))}${B('Save','stEmail()','l s')}</div><div class="fr">${FR('AI answer address (optional)',I('st_ai',ST.aiurl,'text','240px','https://...'))}${B('Save','stAi()','l s')}</div><div class="agent">Never paste an API key here. The address should be your own workflow that returns {"reply":"..."}. Reload the page after changing these.</div>`)}
+ ${Cd('Security',`<div class="st-row"><div>Auto logout<small>Logs a demo account out after no activity</small></div>${SEL('st_idle',[['0','Off'],['5','5 minutes'],['15','15 minutes'],['30','30 minutes']],String(ST.idle),'onchange="stIdle(this.value)"')}</div><div class="row">${B('Delete demo accounts','stDelAccounts()','no s')}</div>`)}
+ ${Cd('Social media links',SOCIAL.map((s,i)=>`<div class="fr">${FR(s[0],I('st_s'+i,s[1],'text','260px','https://...'))}</div>`).join('')+`<div class="row">${B('Save links','stSocial()','l s')}</div>`)}
+ ${Cd('Your data',`<div class="row" style="margin-top:0">${B('Export backup (JSON)',"dl('accfin_backup.json',JSON.stringify(DB),'application/json');lg(DB,ROLE()[0],'Exported backup');save()",'l s')}${B('Restore backup',"$('fr').click()",'l s')}${B('Clear chat history',"if(typeof cbClear==='function')cbClear();toast('Chat cleared')",'l s')}${B('Reset demo data','resetDemo()','no s')}${B('Reset settings','stReset()','no s')}</div><div class="agent" style="margin-top:8px">Demo data and settings live only in this browser.</div>`)}
+ </div>`}
+stApply();
 
 DB=load();render();
 </script></body></html>
