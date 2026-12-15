@@ -276,6 +276,171 @@ html.no-fx #bgfx{display:none}
 .tgl input:checked+span{background:#54e399}.tgl input:checked+span:before{transform:translateX(20px)}
 .tgl input:focus-visible+span{outline:2px solid #1f9d6b;outline-offset:2px}
 html[data-theme=dark] .tgl span{background:#24433e}
+/* =========================================
+   ACCFIN AI - FULL SCREEN SIDEBAR SYSTEM
+========================================= */
+
+body {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Smooth sidebar animation */
+#side {
+    width: 252px;
+    min-width: 252px;
+    flex: 0 0 252px;
+    transition:
+        width .3s ease,
+        min-width .3s ease,
+        flex-basis .3s ease,
+        padding .3s ease,
+        transform .3s ease;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 100;
+}
+
+/* Main board automatically fills available space */
+body > main {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Toggle arrow */
+#sidebarToggle {
+    position: fixed;
+    top: 14px;
+    left: 234px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid #54e399;
+    background: #072323;
+    color: #54e399;
+    font-size: 23px;
+    line-height: 1;
+    z-index: 500;
+    cursor: pointer;
+    transition: left .3s ease, background .2s;
+}
+
+#sidebarToggle:hover {
+    background: #0e4939;
+}
+
+#sidebarToggle span {
+    transition: transform .3s ease;
+}
+
+/* COMPACT SIDEBAR */
+body.sidebar-compact #side {
+    width: 76px;
+    min-width: 76px;
+    flex-basis: 76px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+body.sidebar-compact #sidebarToggle {
+    left: 58px;
+}
+
+body.sidebar-compact #side .brand {
+    padding-left: 12px;
+}
+
+body.sidebar-compact #side .brand > span > span,
+body.sidebar-compact #side .brand small,
+body.sidebar-compact #side .role,
+body.sidebar-compact #side .grp,
+body.sidebar-compact #side .nav-label,
+body.sidebar-compact #side .nav i {
+    display: none !important;
+}
+
+body.sidebar-compact #side .brand {
+    display: flex;
+    justify-content: center;
+}
+
+body.sidebar-compact #side .nav {
+    justify-content: center;
+    align-items: center;
+    padding: 9px 0;
+    min-height: 38px;
+}
+
+body.sidebar-compact #side .nav-ico {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    min-width: 24px;
+}
+
+body.sidebar-compact #side .ng > summary {
+    display: none;
+}
+
+/* HIDDEN SIDEBAR */
+body.sidebar-hidden #side {
+    width: 0;
+    min-width: 0;
+    flex-basis: 0;
+    padding: 0;
+    border: 0;
+}
+
+body.sidebar-hidden #sidebarToggle {
+    left: 10px;
+}
+
+/* FULL SCREEN MAIN BOARD */
+body.sidebar-hidden > main {
+    width: 100%;
+    flex: 1 1 100%;
+}
+
+/* MOBILE SUPPORT */
+@media (max-width: 760px) {
+
+    #side {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 252px;
+        min-width: 252px;
+        flex-basis: 252px;
+        box-shadow: 8px 0 30px rgba(0,0,0,.2);
+    }
+
+    body.sidebar-compact #side {
+        width: 76px;
+        min-width: 76px;
+        flex-basis: 76px;
+    }
+
+    body.sidebar-hidden #side {
+        width: 252px;
+        min-width: 252px;
+        flex-basis: 252px;
+        transform: translateX(-100%);
+        padding: 14px 10px;
+    }
+
+    body > main {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+}
+
 </style>
 </head><body>
 <aside id="side"></aside>
