@@ -276,9 +276,137 @@ html.no-fx #bgfx{display:none}
 .tgl input:checked+span{background:#54e399}.tgl input:checked+span:before{transform:translateX(20px)}
 .tgl input:focus-visible+span{outline:2px solid #1f9d6b;outline-offset:2px}
 html[data-theme=dark] .tgl span{background:#24433e}
+
+
+/* =========================================================
+   ACCFIN AI — FULL-SCREEN RESPONSIVE SIDEBAR
+   Expanded / compact / hidden states
+========================================================= */
+:root{--accfin-sidebar-wide:252px;--accfin-sidebar-narrow:76px}
+body{overflow:hidden}
+#side{
+  display:flex!important;
+  width:var(--accfin-sidebar-wide);min-width:var(--accfin-sidebar-wide);
+  flex:0 0 var(--accfin-sidebar-wide);height:100vh;min-height:0;
+  overflow-x:hidden;overflow-y:auto;position:relative;z-index:30;
+  padding:14px 10px;gap:1px;border-right:1px solid rgba(255,255,255,.08);
+  transition:width .26s ease,min-width .26s ease,flex-basis .26s ease,padding .26s ease,transform .26s ease;
+  scrollbar-width:thin;scrollbar-color:rgba(160,190,180,.35) transparent;
+}
+body>main{flex:1 1 0%;width:0;min-width:0;height:100vh;overflow:auto;overscroll-behavior:contain}
+#sidebarToggle{
+  position:fixed;top:101px;left:calc(var(--accfin-sidebar-wide) - 17px);
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  padding:0;background:#072323;color:#54e399;border:1px solid #54e399;
+  box-shadow:0 2px 9px rgba(0,0,0,.2);z-index:1000;cursor:pointer;
+  transition:left .26s ease,background .2s ease,transform .2s ease;
+}
+#sidebarToggle:hover{background:#124638;transform:scale(1.05)}
+#sidebarToggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .26s ease}
+#side .brand{flex:0 0 auto;line-height:1.35}
+#side .brand>span{min-width:0}
+#side .brand>span>svg{width:32px;height:32px;flex:0 0 32px}
+#side .role{flex:0 0 auto}
+#side .ng{flex:0 0 auto;min-width:0}
+#side .ng>summary{user-select:none}
+#side .nav{justify-content:flex-start;gap:10px;min-height:36px;white-space:normal;line-height:1.3;padding:7px 9px;font-size:13.5px}
+#side .nav-label{display:block;flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:normal}
+#side .nav-icon{width:19px;height:19px;flex:0 0 19px;display:inline-grid;place-items:center;color:currentColor;opacity:.9}
+#side .nav-icon svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#side .nav i{margin-left:auto;flex:0 0 auto}
+#side .nav-lock{margin-left:auto;font-size:11px;flex:0 0 auto}
+
+/* Compact: keep recognizable icons, hide text and role selector. */
+body.sidebar-compact #side{width:var(--accfin-sidebar-narrow);min-width:var(--accfin-sidebar-narrow);flex-basis:var(--accfin-sidebar-narrow);padding:14px 8px}
+body.sidebar-compact #sidebarToggle{left:calc(var(--accfin-sidebar-narrow) - 17px)}
+body.sidebar-compact #sidebarToggle svg{transform:rotate(180deg)}
+body.sidebar-compact #side .brand{padding:2px 0 12px;display:flex;justify-content:center}
+body.sidebar-compact #side .brand small,
+body.sidebar-compact #side .brand>span>span,
+body.sidebar-compact #side .role,
+body.sidebar-compact #side .ng>summary,
+body.sidebar-compact #side .nav-label{display:none!important}
+body.sidebar-compact #side .brand>span{gap:0!important}
+body.sidebar-compact #side .brand>span>svg{width:36px;height:36px}
+body.sidebar-compact #side .nav{justify-content:center;padding:8px 0;min-height:40px;gap:0}
+body.sidebar-compact #side .nav-icon{width:22px;height:22px;flex-basis:22px}
+body.sidebar-compact #side .nav-icon svg{width:19px;height:19px}
+body.sidebar-compact #side .nav i,
+body.sidebar-compact #side .nav-lock{display:none}
+body.sidebar-compact #side .ng{margin:3px 0}
+
+/* Hidden: main workspace expands to the full browser width. */
+body.sidebar-hidden #side{width:0;min-width:0;flex-basis:0;padding-left:0;padding-right:0;border:0;overflow:hidden}
+body.sidebar-hidden #sidebarToggle{left:10px}
+body.sidebar-hidden #sidebarToggle svg{transform:none}
+body.sidebar-hidden>main{width:100%;flex:1 1 100%}
+
+/* Keep existing desktop dashboard behavior, but use an off-canvas sidebar on mobile. */
+@media(max-width:760px){
+  #side{position:fixed;inset:0 auto 0 0;width:var(--accfin-sidebar-wide);min-width:var(--accfin-sidebar-wide);height:100dvh;transform:translateX(0);box-shadow:8px 0 28px rgba(0,0,0,.22)}
+  body.sidebar-compact #side{width:var(--accfin-sidebar-narrow);min-width:var(--accfin-sidebar-narrow)}
+  body.sidebar-hidden #side{width:var(--accfin-sidebar-wide);min-width:var(--accfin-sidebar-wide);flex-basis:var(--accfin-sidebar-wide);padding:14px 10px;transform:translateX(-105%)}
+  body>main{width:100%;flex:1 1 100%;margin-left:0}
+  #sidebarToggle{top:14px;left:calc(var(--accfin-sidebar-wide) - 17px)}
+  body.sidebar-compact #sidebarToggle{left:calc(var(--accfin-sidebar-narrow) - 17px)}
+  body.sidebar-hidden #sidebarToggle{left:10px}
+}
+
+
+
+/* =========================================================
+   ACCFIN AI — DRAGGABLE SIDEBAR RESIZER
+   Grab the round handle and drag horizontally to resize.
+========================================================= */
+:root{--accfin-sidebar-current:252px}
+#side{
+  width:var(--accfin-sidebar-current)!important;
+  min-width:var(--accfin-sidebar-current)!important;
+  flex:0 0 var(--accfin-sidebar-current)!important;
+  transition:width .08s linear,min-width .08s linear,flex-basis .08s linear,transform .2s ease!important;
+}
+#sidebarToggle{
+  left:calc(var(--accfin-sidebar-current) - 17px)!important;
+  cursor:ew-resize!important;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+#sidebarToggle::after{
+  content:"";
+  position:absolute;
+  width:4px;height:15px;
+  border-left:1.5px solid currentColor;
+  border-right:1.5px solid currentColor;
+  opacity:.9;
+  pointer-events:none;
+}
+#sidebarToggle svg{opacity:.45;width:12px;height:12px}
+body.sidebar-compact #side{
+  width:76px!important;min-width:76px!important;flex-basis:76px!important;
+}
+body.sidebar-compact #sidebarToggle{left:59px!important}
+body.sidebar-hidden #side{
+  width:0!important;min-width:0!important;flex-basis:0!important;
+  padding-left:0!important;padding-right:0!important;border:0!important;overflow:hidden!important;
+}
+body.sidebar-hidden #sidebarToggle{left:10px!important}
+body.sidebar-hidden>main{width:100%;flex:1 1 100%}
+body.sidebar-dragging,body.sidebar-dragging *{cursor:ew-resize!important;user-select:none!important;-webkit-user-select:none!important}
+body.sidebar-dragging #side{transition:none!important}
+body.sidebar-dragging #sidebarToggle{transition:none!important;transform:scale(1.08)}
+@media(max-width:760px){
+  #sidebarToggle{left:calc(var(--accfin-sidebar-current) - 17px)!important}
+  body.sidebar-hidden #sidebarToggle{left:10px!important}
+  body.sidebar-compact #sidebarToggle{left:59px!important}
+}
+
 </style>
 </head><body>
 <aside id="side"></aside>
+<button id="sidebarToggle" type="button" aria-label="Drag to resize sidebar" title="Drag left or right to resize sidebar" aria-expanded="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+</button>
 <main><div class="banner">Concept demo with a working in-browser accounting engine on fictional data. AI steps use simple rules, not a real model. Files are read inside your browser and are never uploaded (except bills you choose to send to your own n8n workflow). Tax rates are never assumed: you configure them and verify them against current official sources.</div><div id="top"></div><div id="view"></div><div id="foot"></div></main>
 <input type="file" id="fi" multiple hidden onchange="onFiles(this.files);this.value=''"><input type="file" id="fr" accept=".json" hidden onchange="restore(this.files)">
 <div id="toast" class="toast hide" role="status"></div>
@@ -473,10 +601,41 @@ function apprAll(){if(!ROLE()[3])return toast('Your role cannot approve entries.
 const LOGO=`<span style="display:flex;align-items:center;gap:9px"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#54e399"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M8 24 16 8l8 16M12 19h8" fill="none" stroke="#072323" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ACCFIN <span style="color:#54e399">AI</span></span></span>`;
 let ENTER=true;
 const NAV=()=>[['Start',[['home','Home'],['dash','Dashboard'],['work','AI Workspace'],['appr','Approvals'],['bk','AI Bookkeeper Agent']]],['Accounting modules',Object.keys(MODS).map(k=>[k,k+'. '+MODS[k].t])],['Knowledge base',[['roles','Role library'],['wf','Workflow library'],['reg','Agent registry'],['ctl','Controls center']]],['Product',[['road','Roadmap and MVP'],['dev','Developer handoff'],['price','Pricing and plans'],['faq','FAQ'],['about','About and founders']]],['System',[['agents','Live agent activity'],['sec','Security and audit trail'],['settings','Settings']]]];
-function sideH(){const p=pend(DB);let h=`<div class="brand">${LOGO}<small>Your accounting department in one place</small></div><div class="role">Viewing as<select aria-label="Role" onchange="V.role=+this.value;render()">${R.map((r,i)=>`<option value="${i}"${i===V.role?' selected':''}>${r[0]}</option>`).join('')}</select><div class="agent" style="color:#9fc2b6;margin-top:6px">${LV[ROLE()[0]]?'Can approve entries':'Cannot approve entries'}</div></div>`;
- NAV().forEach((g,i)=>{const open=(g[0] in V.ng)?V.ng[g[0]]:(i<2||g[1].some(x=>x[0]===V.m));
-  h+=`<details class="ng"${open?' open':''} ontoggle="V.ng['${g[0]}']=this.open"><summary>${g[0]}</summary>${g[1].map(x=>{const ok=!MODS[x[0]]||ROLE()[1].includes(x[0]),badge=x[0]==='appr'&&p?`<i>${p}</i>`:'';return `<button class="nav${V.m===x[0]?' on':''}${ok?'':' lock'}" onclick="go('${x[0]}')"><span>${x[1]}</span>${ok?badge:'<span>🔒</span>'}</button>`}).join('')}</details>`});
- return h}
+const NAV_ICON_PATHS={
+ home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ dash:'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/>',
+ work:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/>',
+ appr:'<path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/>',
+ bk:'<path d="M5 3h14v18H5z"/><path d="M8 7h8M8 11h8M8 15h5"/>',
+ roles:'<circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3.3 2.5-5 6-5s5.5 1.7 6 5"/><path d="M16 5a3 3 0 0 1 0 6M17 15c2.4.5 3.7 2.1 4 5"/>',
+ wf:'<rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="15" width="6" height="5" rx="1"/><path d="M9 6.5h4a3 3 0 0 1 3 3v5.5M13 12l3 3 3-3"/>',
+ reg:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ ctl:'<path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3"/><path d="M2 14h4m4-6h4m4 8h4"/>',
+ road:'<path d="M3 18 9 6l6 12 6-12"/><circle cx="3" cy="18" r="1"/><circle cx="9" cy="6" r="1"/><circle cx="15" cy="18" r="1"/><circle cx="21" cy="6" r="1"/>',
+ dev:'<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/>',
+ price:'<path d="M12 2v20m5-15c0-2-2-3-5-3s-5 1-5 3 2 3 5 4 5 2 5 4-2 3-5 3-5-1-5-3"/>',
+ faq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.2 2c-1.1.8-1.7 1.2-1.7 2.5M12 17h.01"/>',
+ about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+ agents:'<path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/>',
+ sec:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8z"/>',
+ default:'<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/>'
+};
+function navIcon(key){return `<svg viewBox="0 0 24 24" aria-hidden="true">${NAV_ICON_PATHS[key]||NAV_ICON_PATHS.default}</svg>`}
+function sideH(){
+ const p=pend(DB);
+ let h=`<div class="brand">${LOGO}<small>Your accounting department in one place</small></div>
+ <div class="role">Viewing as<select aria-label="Role" onchange="V.role=+this.value;render()">${R.map((r,i)=>`<option value="${i}"${i===V.role?' selected':''}>${r[0]}</option>`).join('')}</select><div class="agent" style="color:#9fc2b6;margin-top:6px">${LV[ROLE()[0]]?'Can approve entries':'Cannot approve entries'}</div></div>`;
+ NAV().forEach((g,i)=>{
+  const open=(g[0] in V.ng)?V.ng[g[0]]:(i<2||g[1].some(x=>x[0]===V.m));
+  h+=`<details class="ng"${open?' open':''} ontoggle="V.ng['${g[0]}']=this.open"><summary>${g[0]}</summary>${g[1].map(x=>{
+   const ok=!MODS[x[0]]||ROLE()[1].includes(x[0]);
+   const badge=x[0]==='appr'&&p?`<i>${p}</i>`:'';
+   return `<button class="nav${V.m===x[0]?' on':''}${ok?'':' lock'}" title="${esc(x[1])}" aria-label="${esc(x[1])}" onclick="go('${x[0]}')"><span class="nav-icon">${navIcon(x[0])}</span><span class="nav-label">${esc(x[1])}</span>${ok?badge:'<span class="nav-lock" aria-label="Restricted">🔒</span>'}</button>`;
+  }).join('')}</details>`;
+ });
+ return h;
+}
 const ROUTES2={home:()=>home(),dash:()=>dash(),work:()=>work(),appr:()=>appr(),review:()=>reviewPage(),bk:()=>bookkeeper(),roles:()=>rolesPage(),wf:()=>wfPage(),reg:()=>regPage(),ctl:()=>ctlPage(),road:()=>roadPage(),dev:()=>devPage(),price:()=>pricing(),faq:()=>faqPage(),about:()=>about(),agents:()=>agents(),sec:()=>sec(),settings:()=>settingsPage()};
 function go(m,s){V.m=m;V.s=s||null;ENTER=true;try{history.replaceState(null,'','#/'+m+(s?'/'+s:''))}catch(e){}render();$('view').parentNode.scrollTop=0}
 function fromHash(){const h=String(location.hash||'').replace(/^#\/?/,'').split('/');if(h[0]&&(ROUTES2[h[0]]||MODS[h[0]])){V.m=h[0];V.s=h[1]||null;return true}return false}
@@ -1343,6 +1502,104 @@ function home(){const nr=ROLE_LIB.length,nw=WF_ARCH.length+WF_OTHER.length;
 
 'use strict';
 // ===== start-up =====
+// ===== responsive draggable sidebar controller =====
+const SIDEBAR_STORAGE_KEY='accfin_sidebar_mode';
+const SIDEBAR_WIDTH_KEY='accfin_sidebar_width';
+const SIDEBAR_MIN=76;
+const SIDEBAR_MAX=420;
+const SIDEBAR_HIDE_AT=42;
+function getSavedSidebarMode(){
+ try{return localStorage.getItem(SIDEBAR_STORAGE_KEY)||'expanded'}catch(e){return 'expanded'}
+}
+function getSavedSidebarWidth(){
+ try{
+  const n=parseInt(localStorage.getItem(SIDEBAR_WIDTH_KEY),10);
+  return Number.isFinite(n)?Math.max(SIDEBAR_MIN,Math.min(SIDEBAR_MAX,n)):252;
+ }catch(e){return 252}
+}
+let SIDEBAR_MODE=getSavedSidebarMode();
+let SIDEBAR_WIDTH=getSavedSidebarWidth();
+function applySidebarMode(){
+ document.body.classList.remove('sidebar-compact','sidebar-hidden');
+ let shownWidth=SIDEBAR_WIDTH;
+ if(SIDEBAR_MODE==='compact'){
+  document.body.classList.add('sidebar-compact');
+  shownWidth=SIDEBAR_MIN;
+ }else if(SIDEBAR_MODE==='hidden'){
+  document.body.classList.add('sidebar-hidden');
+  shownWidth=0;
+ }
+ document.documentElement.style.setProperty('--accfin-sidebar-current',shownWidth+'px');
+ const b=document.getElementById('sidebarToggle');
+ if(b){
+  const hidden=SIDEBAR_MODE==='hidden';
+  b.setAttribute('aria-expanded',String(!hidden));
+  b.setAttribute('aria-label','Drag to resize sidebar; click to change sidebar mode');
+  b.title='Drag left or right to resize. Click to switch sidebar mode.';
+ }
+ try{
+  localStorage.setItem(SIDEBAR_STORAGE_KEY,SIDEBAR_MODE);
+  localStorage.setItem(SIDEBAR_WIDTH_KEY,String(SIDEBAR_WIDTH));
+ }catch(e){}
+}
+(function initDraggableSidebar(){
+ const handle=document.getElementById('sidebarToggle');
+ if(!handle)return;
+ let dragging=false, moved=false, startX=0, startWidth=252, pointerId=null;
+ const widthNow=()=>SIDEBAR_MODE==='hidden'?0:SIDEBAR_MODE==='compact'?SIDEBAR_MIN:SIDEBAR_WIDTH;
+ handle.addEventListener('pointerdown',e=>{
+  if(e.button!==undefined&&e.button!==0)return;
+  dragging=true;moved=false;pointerId=e.pointerId;
+  startX=e.clientX;startWidth=widthNow();
+  handle.setPointerCapture?.(pointerId);
+  document.body.classList.add('sidebar-dragging');
+  e.preventDefault();
+ });
+ handle.addEventListener('pointermove',e=>{
+  if(!dragging||e.pointerId!==pointerId)return;
+  const delta=e.clientX-startX;
+  if(Math.abs(delta)>3)moved=true;
+  if(!moved)return;
+  const next=startWidth+delta;
+  if(next<=SIDEBAR_HIDE_AT){
+   SIDEBAR_MODE='hidden';
+  }else if(next<SIDEBAR_MIN+18){
+   SIDEBAR_MODE='compact';
+  }else{
+   SIDEBAR_MODE='expanded';
+   SIDEBAR_WIDTH=Math.max(SIDEBAR_MIN,Math.min(SIDEBAR_MAX,next));
+  }
+  applySidebarMode();
+ });
+ function finishDrag(e){
+  if(!dragging)return;
+  if(e&&pointerId!==null&&e.pointerId!==undefined&&e.pointerId!==pointerId)return;
+  dragging=false;
+  document.body.classList.remove('sidebar-dragging');
+  if(moved){
+   // Keep the handle at the sidebar edge after resizing.
+   applySidebarMode();
+  }
+  pointerId=null;
+ }
+ handle.addEventListener('pointerup',finishDrag);
+ handle.addEventListener('pointercancel',finishDrag);
+ handle.addEventListener('lostpointercapture',()=>finishDrag());
+ // A simple click (without dragging) cycles the familiar three modes.
+ handle.addEventListener('click',e=>{
+  if(moved){moved=false;e.preventDefault();return;}
+  SIDEBAR_MODE=SIDEBAR_MODE==='expanded'?'compact':SIDEBAR_MODE==='compact'?'hidden':'expanded';
+  applySidebarMode();
+ });
+ // On small screens, start hidden only when no preference has been saved.
+ try{
+  if(!localStorage.getItem(SIDEBAR_STORAGE_KEY)&&window.matchMedia('(max-width:760px)').matches){
+   SIDEBAR_MODE='hidden';
+  }
+ }catch(e){}
+ applySidebarMode();
+})();
+
 DB=load();fromHash();render();
 
 </script>
