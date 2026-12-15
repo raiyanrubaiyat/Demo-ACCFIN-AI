@@ -441,6 +441,172 @@ body.sidebar-hidden > main {
     }
 }
 
+/* =================================
+   ACCFIN AI SIDEBAR VISUAL FIX
+================================= */
+
+/* Clean sidebar and main separation */
+
+#side {
+    width: 252px !important;
+    min-width: 252px !important;
+    flex: 0 0 252px !important;
+    display: flex !important;
+    flex-direction: column;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    border-right: 1px solid rgba(255,255,255,.08);
+    scrollbar-width: thin;
+    transition: width .3s ease,
+                min-width .3s ease,
+                flex-basis .3s ease;
+}
+
+/* Navigation alignment */
+
+#side .nav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    text-align: left !important;
+    width: 100% !important;
+    min-height: 36px;
+    padding: 8px 10px !important;
+    white-space: normal !important;
+    line-height: 1.35;
+}
+
+#side .nav-label {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#side .nav i {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+/* Group headings */
+
+#side .ng summary {
+    cursor: pointer;
+    padding: 10px 10px 5px;
+    font-size: 12px;
+    color: #83b5a6;
+}
+
+/* COMPACT MODE */
+
+body.sidebar-compact #side {
+    width: 76px !important;
+    min-width: 76px !important;
+    flex-basis: 76px !important;
+}
+
+body.sidebar-compact #side .brand small,
+body.sidebar-compact #side .role,
+body.sidebar-compact #side .ng summary,
+body.sidebar-compact #side .nav-label {
+    display: none !important;
+}
+
+body.sidebar-compact #side .brand {
+    padding: 2px 0 15px;
+    display: flex;
+    justify-content: center;
+}
+
+body.sidebar-compact #side .brand > span > span {
+    display: none !important;
+}
+
+body.sidebar-compact #side .nav {
+    justify-content: center !important;
+    padding: 8px 0 !important;
+}
+
+body.sidebar-compact #side .nav::before {
+    content: attr(data-short);
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: rgba(255,255,255,.09);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+body.sidebar-compact #side .nav.on::before {
+    background: #54e399;
+    color: #072323;
+}
+
+body.sidebar-compact #side .nav i,
+body.sidebar-compact #side .nav > span:not(.nav-label) {
+    display: none;
+}
+
+/* HIDDEN MODE */
+
+body.sidebar-hidden #side {
+    width: 0 !important;
+    min-width: 0 !important;
+    flex-basis: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+/* Main board */
+
+body > main {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: 0;
+    overflow-x: hidden;
+}
+
+/* Toggle alignment */
+
+#sidebarToggle {
+    left: 234px !important;
+}
+
+body.sidebar-compact #sidebarToggle {
+    left: 58px !important;
+}
+
+body.sidebar-hidden #sidebarToggle {
+    left: 10px !important;
+}
+
+/* Mobile */
+
+@media(max-width:760px) {
+    #side {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 400;
+        box-shadow: 5px 0 20px rgba(0,0,0,.2);
+    }
+
+    body.sidebar-hidden #side {
+        width: 252px !important;
+        min-width: 252px !important;
+        flex-basis: 252px !important;
+        transform: translateX(-100%);
+    }
+
+    body > main {
+        width: 100%;
+        flex: 1 1 100% !important;
+    }
+}
+
 </style>
 </head><body>
 <aside id="side"></aside>
@@ -646,29 +812,10 @@ const LOGO=`<span style="display:flex;align-items:center;gap:9px"><svg width="30
 let ENTER=true;
 const NAV=()=>[['Start',[['home','Home'],['dash','Dashboard'],['work','AI Workspace'],['appr','Approvals'],['bk','AI Bookkeeper Agent']]],['Accounting modules',Object.keys(MODS).map(k=>[k,k+'. '+MODS[k].t])],['Knowledge base',[['roles','Role library'],['wf','Workflow library'],['reg','Agent registry'],['ctl','Controls center']]],['Product',[['road','Roadmap and MVP'],['dev','Developer handoff'],['price','Pricing and plans'],['faq','FAQ'],['about','About and founders']]],['System',[['agents','Live agent activity'],['sec','Security and audit trail'],['settings','Settings']]]];
 
-const NAV_ICONS = {
-    home: '⌂',
-    dash: '▦',
-    work: '✦',
-    appr: '✓',
-    bk: '▤',
-    roles: '♙',
-    wf: '⇄',
-    reg: '◈',
-    ctl: '⚙',
-    road: '⌁',
-    dev: '⌘',
-    price: '$',
-    faq: '?',
-    about: 'ⓘ',
-    agents: '✧',
-    sec: '◇',
-    settings: '⚙'
-};
+
 
 function sideH() {
     const p = pend(DB);
-    const compact = document.body.classList.contains('sidebar-compact');
 
     let h = `
         <div class="brand">
@@ -684,7 +831,7 @@ function sideH() {
 
                 ${R.map((r,i) => `
                     <option value="${i}"
-                    ${i===V.role?'selected':''}>
+                        ${i===V.role?'selected':''}>
                         ${r[0]}
                     </option>
                 `).join('')}
@@ -693,14 +840,66 @@ function sideH() {
 
             <div class="agent"
                  style="color:#9fc2b6;margin-top:6px">
-
                 ${LV[ROLE()[0]]
                     ? 'Can approve entries'
                     : 'Cannot approve entries'}
-
             </div>
         </div>
     `;
+
+    NAV().forEach((g,i) => {
+
+        const open = (g[0] in V.ng)
+            ? V.ng[g[0]]
+            : (i < 2 || g[1].some(x => x[0] === V.m));
+
+        h += `
+            <details class="ng"
+                ${open ? 'open' : ''}
+                ontoggle="V.ng['${g[0]}']=this.open">
+
+                <summary>${g[0]}</summary>
+
+                ${g[1].map(x => {
+
+                    const ok = !MODS[x[0]] ||
+                        ROLE()[1].includes(x[0]);
+
+                    const badge =
+                        x[0] === 'appr' && p
+                        ? `<i>${p}</i>`
+                        : '';
+
+                    const short = x[1]
+                        .replace(/^[A-Z]\.\s*/, '')
+                        .trim()
+                        .charAt(0)
+                        .toUpperCase();
+
+                    return `
+                        <button
+                            class="nav ${V.m===x[0]?'on':''} ${ok?'':'lock'}"
+                            data-short="${esc(short)}"
+                            title="${esc(x[1])}"
+                            onclick="go('${x[0]}')">
+
+                            <span class="nav-label">
+                                ${x[1]}
+                            </span>
+
+                            ${ok ? badge : '<span>🔒</span>'}
+
+                        </button>
+                    `;
+
+                }).join('')}
+
+            </details>
+        `;
+    });
+
+    return h;
+}
 
     NAV().forEach((g,i) => {
 
