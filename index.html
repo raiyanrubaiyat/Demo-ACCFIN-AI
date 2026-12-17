@@ -1603,4 +1603,95 @@ function applySidebarMode(){
 DB=load();fromHash();render();
 
 </script>
+
+<style id="accfin-voice-demo-styles">
+/* ACCFIN AI - Voice Agent Demo */
+#accfinVoiceLauncher{position:fixed;right:24px;bottom:24px;z-index:1500;border:0;border-radius:999px;padding:13px 18px;background:#54e399;color:#082b24;font-weight:750;box-shadow:0 8px 28px #0003;cursor:pointer;display:flex;align-items:center;gap:10px;font:inherit}
+#accfinVoiceLauncher .voice-pulse{width:10px;height:10px;border-radius:50%;background:#087b52;box-shadow:0 0 0 5px #087b5222}
+#accfinVoicePanel{position:fixed;right:24px;bottom:86px;width:min(370px,calc(100vw - 28px));max-height:min(560px,calc(100vh - 115px));z-index:1501;background:#fff;color:#172b27;border:1px solid #dce9e3;border-radius:18px;box-shadow:0 18px 55px #001c1733;display:none;overflow:hidden;font-family:inherit}
+#accfinVoicePanel.open{display:flex;flex-direction:column}
+#accfinVoicePanel *{box-sizing:border-box}
+.av-head{background:#0b302a;color:#fff;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.av-title{font-weight:750;font-size:15px}.av-sub{font-size:11px;color:#b8d5ca;margin-top:4px}
+.av-close{border:0;background:#ffffff18;color:#fff;border-radius:8px;width:32px;height:32px;font-size:20px;cursor:pointer}
+.av-status{padding:10px 15px;background:#f0f7f3;color:#42645a;font-size:12px;border-bottom:1px solid #e5eee9}
+.av-messages{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px;min-height:170px}
+.av-msg{max-width:88%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.av-msg.agent{background:#edf5f0;align-self:flex-start}.av-msg.user{background:#d9f8e8;align-self:flex-end}
+.av-controls{padding:12px 14px;border-top:1px solid #e7eee9;display:flex;gap:8px;align-items:center}
+.av-mic{border:0;border-radius:12px;background:#0b302a;color:#fff;padding:11px 14px;cursor:pointer;font-weight:700;white-space:nowrap}
+.av-mic.listening{background:#b83232;animation:avpulse 1.2s infinite}
+.av-input{min-width:0;flex:1;border:1px solid #d5e2db;border-radius:10px;padding:11px;font:inherit;font-size:13px;color:#172b27}
+.av-send{border:0;border-radius:10px;background:#54e399;color:#082b24;padding:11px 13px;font-weight:750;cursor:pointer}
+.av-note{padding:0 14px 12px;color:#71847b;font-size:10px;line-height:1.45}
+@keyframes avpulse{50%{box-shadow:0 0 0 5px #b8323222}}
+@media(max-width:520px){#accfinVoiceLauncher{right:14px;bottom:14px}#accfinVoicePanel{right:14px;bottom:76px}}
+</style>
+
+<button id="accfinVoiceLauncher" type="button" aria-controls="accfinVoicePanel" aria-expanded="false">
+  <span class="voice-pulse"></span><span>Talk to ACCFIN</span>
+</button>
+<section id="accfinVoicePanel" aria-label="ACCFIN voice agent demo" aria-live="polite">
+  <header class="av-head">
+    <div><div class="av-title">ACCFIN Voice Agent <span style="font-size:10px;background:#54e399;color:#082b24;padding:3px 6px;border-radius:5px;margin-left:5px">DEMO</span></div><div class="av-sub">Your accounting workspace assistant</div></div>
+    <button class="av-close" id="accfinVoiceClose" type="button" aria-label="Close voice assistant">×</button>
+  </header>
+  <div class="av-status" id="accfinVoiceStatus">Demo assistant ready. Tap the microphone or type a message.</div>
+  <div class="av-messages" id="accfinVoiceMessages"><div class="av-msg agent">Hello! I’m the ACCFIN demo voice assistant. You can ask me what ACCFIN does, which modules are available, or how to use this demo.</div></div>
+  <form class="av-controls" id="accfinVoiceForm">
+    <button class="av-mic" id="accfinVoiceMic" type="button" title="Start voice input">🎙</button>
+    <input class="av-input" id="accfinVoiceInput" type="text" placeholder="Type a message…" autocomplete="off" aria-label="Message ACCFIN assistant">
+    <button class="av-send" type="submit">Send</button>
+  </form>
+  <div class="av-note">Prototype only. Voice recognition uses your browser's speech service when supported. Do not enter real client, financial, password or confidential information. This demo is not connected to your accounting data.</div>
+</section>
+
+<script id="accfin-voice-demo-script">
+(()=>{
+ const launcher=document.getElementById('accfinVoiceLauncher');
+ const panel=document.getElementById('accfinVoicePanel');
+ const close=document.getElementById('accfinVoiceClose');
+ const mic=document.getElementById('accfinVoiceMic');
+ const form=document.getElementById('accfinVoiceForm');
+ const input=document.getElementById('accfinVoiceInput');
+ const messages=document.getElementById('accfinVoiceMessages');
+ const status=document.getElementById('accfinVoiceStatus');
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let recognition=null, listening=false;
+ function openPanel(){panel.classList.add('open');launcher.setAttribute('aria-expanded','true');input.focus()}
+ function closePanel(){panel.classList.remove('open');launcher.setAttribute('aria-expanded','false');stopListening()}
+ launcher.addEventListener('click',()=>panel.classList.contains('open')?closePanel():openPanel());
+ close.addEventListener('click',closePanel);
+ function addMessage(text,who){const el=document.createElement('div');el.className='av-msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
+ function speak(text){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=1;window.speechSynthesis.speak(u)}
+ function answer(q){const t=q.toLowerCase();let a;
+  if(/hello|hi|hey/.test(t)) a='Hello! Welcome to ACCFIN AI. I’m the demo assistant. What would you like to explore?';
+  else if(/what is accfin|about accfin|accfin ai/.test(t)) a='ACCFIN AI is a concept for an accounting and finance-focused AI workspace. This demo showcases how an assistant could help users navigate accounting workflows.';
+  else if(/module|feature|what can you do|capabilit/.test(t)) a='The concept includes bookkeeping, invoices and vouchers, bank reconciliation, financial statements, tax and VAT, audit support, management accounting and AI-assisted workflows. Availability depends on the modules in this demo.';
+  else if(/bookkeep|journal|ledger/.test(t)) a='Bookkeeping and general accounting are intended to help organise transactions, journal entries and ledger information. This voice demo does not create or change accounting records.';
+  else if(/invoice|voucher|payable|receivable/.test(t)) a='The invoices and vouchers area is intended for tracking sales, purchases and supporting documents. This is an informational demo only.';
+  else if(/bank|reconcil/.test(t)) a='Bank reconciliation compares bank statement activity with accounting records to identify matches and differences. No bank data is connected to this demo.';
+  else if(/tax|vat/.test(t)) a='The tax and VAT concept is designed to support tax-related records and workflows. Always verify filings and tax decisions with a qualified professional.';
+  else if(/security|privacy|data/.test(t)) a='This prototype does not connect to your accounting database. Browser speech recognition may be processed by your browser provider, so please do not speak confidential or personal financial information.';
+  else if(/help|how.*use|what.*ask/.test(t)) a='Try asking: What is ACCFIN AI? Which modules are available? What is bank reconciliation? What does the tax and VAT module do?';
+  else a='I’m a limited demo assistant, so I may not know that yet. Try asking about ACCFIN AI, bookkeeping, invoices, bank reconciliation, tax and VAT, or available modules.';
+  addMessage(a,'agent');speak(a);
+ }
+ function send(text){const q=(text||'').trim();if(!q)return;addMessage(q,'user');input.value='';answer(q)}
+ form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
+ function stopListening(){if(recognition&&listening){try{recognition.stop()}catch(e){}}listening=false;mic.classList.remove('listening');mic.textContent='🎙'}
+ if(SpeechRecognition){
+  recognition=new SpeechRecognition();recognition.lang='en-US';recognition.interimResults=false;recognition.continuous=false;
+  recognition.onstart=()=>{listening=true;mic.classList.add('listening');mic.textContent='■';status.textContent='Listening… speak now.'};
+  recognition.onresult=e=>{const transcript=e.results[0][0].transcript;status.textContent='Heard: '+transcript;send(transcript)};
+  recognition.onerror=e=>{status.textContent=e.error==='not-allowed'?'Microphone permission was blocked. Allow microphone access in your browser settings.':'Voice input unavailable: '+e.error+'. You can type instead.';stopListening()};
+  recognition.onend=()=>{stopListening();if(status.textContent==='Listening… speak now.')status.textContent='Demo assistant ready.'};
+  mic.addEventListener('click',()=>{if(listening){stopListening();return}try{recognition.start()}catch(e){status.textContent='Could not start microphone. Please try again.'}});
+ }else{
+  mic.addEventListener('click',()=>{status.textContent='Speech recognition is not supported in this browser. Please type your message instead.'});
+  mic.title='Voice input is not supported in this browser';
+ }
+})();
+</script>
+
 </body></html>
