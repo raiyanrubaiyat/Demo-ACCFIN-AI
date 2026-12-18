@@ -788,6 +788,24 @@ body.workspace-open #ac-back-overview{display:block}
 @media(max-width:520px){#ac-flow-demo .fd-top{padding:0 10px;gap:7px}#ac-flow-demo .fd-tag{display:none}#ac-flow-demo .fd-btn{padding:7px 8px;font-size:10px}#ac-flow-demo .fd-node{min-width:82px;padding:7px 6px}#ac-flow-demo .fd-node b{font-size:8px}#ac-flow-demo .fd-node small{font-size:7px}#ac-flow-demo .fd-node.core{width:94px;height:94px;min-width:94px}#ac-flow-demo .fd-node.core b{font-size:10px}#ac-flow-demo .fd-graph{inset:78px -20px 76px}}
 </style>
 
+
+<style id="accfin-focus-music-style">
+#ac-music{position:fixed;right:24px;bottom:24px;z-index:99999;font-family:inherit;color:#f7f5ff}
+#ac-music *{box-sizing:border-box}
+#ac-music-toggle{width:54px;height:54px;border:1px solid rgba(190,160,255,.38);border-radius:50%;background:linear-gradient(145deg,#8b5cf6,#5b21b6);color:#fff;box-shadow:0 8px 32px rgba(124,58,237,.4);display:grid;place-items:center;cursor:pointer;position:relative}
+#ac-music-toggle svg{width:23px;height:23px}
+#ac-music-toggle:after{content:"";position:absolute;inset:-5px;border:1px solid rgba(167,139,250,.3);border-radius:50%;animation:acMusicPulse 2.4s infinite}
+@keyframes acMusicPulse{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+#ac-music-panel{position:absolute;right:0;bottom:68px;width:min(340px,calc(100vw - 32px));padding:18px;border:1px solid rgba(167,139,250,.22);border-radius:20px;background:rgba(15,12,27,.94);backdrop-filter:blur(22px);box-shadow:0 20px 70px rgba(0,0,0,.5);display:none}
+#ac-music.open #ac-music-panel{display:block;animation:acMusicIn .2s ease-out}
+@keyframes acMusicIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.acm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.acm-kicker{font-size:10px;letter-spacing:1.7px;color:#b9a4f5;font-weight:800}.acm-title{font-size:17px;font-weight:750;margin-top:4px}.acm-close{border:0;background:transparent;color:#a99dbf;font-size:22px;cursor:pointer}
+.acm-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}.acm-mode{border:1px solid rgba(190,170,230,.15);border-radius:12px;background:rgba(255,255,255,.045);color:#cfc7df;padding:11px 5px;cursor:pointer;font-size:11px;font-weight:700}.acm-mode span{display:block;font-size:18px;margin-bottom:5px}.acm-mode.active{background:rgba(139,92,246,.2);border-color:rgba(167,139,250,.65);color:#fff}.acm-now{display:flex;align-items:center;gap:11px;padding:12px;border-radius:14px;background:rgba(255,255,255,.055)}.acm-art{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#8b5cf6,#22d3ee);display:grid;place-items:center;font-size:20px}.acm-track{min-width:0;flex:1}.acm-track strong{font-size:12px;display:block}.acm-track small{font-size:10px;color:#a99dbf}.acm-eq{display:flex;gap:3px;align-items:center;height:24px}.acm-eq i{width:3px;border-radius:4px;background:#b69aff;height:7px}.acm-eq.playing i{animation:acEq .65s ease-in-out infinite alternate}.acm-eq i:nth-child(2){animation-delay:.16s}.acm-eq i:nth-child(3){animation-delay:.31s}.acm-eq i:nth-child(4){animation-delay:.08s}@keyframes acEq{to{height:21px}}
+.acm-controls{display:flex;align-items:center;gap:12px;margin-top:14px}.acm-play{width:42px;height:42px;border:0;border-radius:50%;background:#a78bfa;color:#1a102d;font-size:17px;cursor:pointer}.acm-vol{flex:1;accent-color:#a78bfa;min-width:0}.acm-vol-label{font-size:10px;color:#b8accb}.acm-note{font-size:10px;line-height:1.5;color:#8f849f;margin:12px 2px 0}
+@media(max-width:600px){#ac-music{right:14px;bottom:14px}#ac-music-toggle{width:50px;height:50px}#ac-music-panel{bottom:62px}}
+@media(prefers-reduced-motion:reduce){#ac-music-toggle:after,.acm-eq.playing i{animation:none}}
+</style>
+
 </head><body>
 
 <div id="ac-landing" aria-label="ACCFIN AI product introduction">
@@ -2478,6 +2496,50 @@ aside{box-shadow:12px 0 40px rgba(3,29,25,.12);border-right:1px solid rgba(255,2
    document.getElementById('fd-status').textContent='DEMO ANALYSIS COMPLETE · RULE-BASED SAMPLE RESPONSE';q.value='';
  });
  drawLines();
+})();
+</script>
+
+
+<div id="ac-music" aria-label="ACCFIN focus music player">
+  <section id="ac-music-panel" aria-label="Focus music controls">
+    <div class="acm-head"><div><div class="acm-kicker">ACCFIN SOUNDSPACE</div><div class="acm-title">Set your work rhythm</div></div><button class="acm-close" id="acm-close" aria-label="Close music panel">×</button></div>
+    <div class="acm-modes" role="group" aria-label="Choose music mood">
+      <button class="acm-mode" data-mood="motivation"><span>⚡</span>Motivation</button>
+      <button class="acm-mode active" data-mood="focus"><span>◉</span>Deep focus</button>
+      <button class="acm-mode" data-mood="relax"><span>☾</span>Relax</button>
+    </div>
+    <div class="acm-now"><div class="acm-art">♫</div><div class="acm-track"><strong id="acm-track-title">Deep Focus · Ambient Flow</strong><small id="acm-track-sub">Original generative instrumental</small></div><div class="acm-eq" id="acm-eq"><i></i><i></i><i></i><i></i></div></div>
+    <div class="acm-controls"><button class="acm-play" id="acm-play" aria-label="Play music">▶</button><span class="acm-vol-label">VOL</span><input class="acm-vol" id="acm-volume" type="range" min="0" max="100" value="35" aria-label="Music volume"></div>
+    <p class="acm-note">Original, procedurally generated instrumental sound. Choose a mood, press play, and keep working. Audio starts only when you press play.</p>
+  </section>
+  <button id="ac-music-toggle" aria-label="Open focus music player" title="Focus music">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  </button>
+</div>
+
+
+<script id="accfin-focus-music-script">
+(()=>{
+ const root=document.getElementById('ac-music'); if(!root||root.dataset.ready)return; root.dataset.ready='1';
+ const $=id=>document.getElementById(id);
+ const moods={
+  motivation:{title:'Motivation · Momentum',sub:'Bright uplifting synth rhythm',bpm:108,notes:[261.63,329.63,392,523.25,392,329.63,293.66,392],chords:[130.81,164.81,196],wave:'sawtooth',tone:0.13,beat:0.55},
+  focus:{title:'Deep Focus · Ambient Flow',sub:'Soft minimal concentration tones',bpm:72,notes:[261.63,0,329.63,0,392,0,329.63,0],chords:[130.81,164.81,196],wave:'sine',tone:0.075,beat:0.24},
+  relax:{title:'Relax · Quiet Horizon',sub:'Slow calming ambient soundscape',bpm:58,notes:[261.63,0,293.66,0,349.23,0,293.66,0],chords:[130.81,155.56,196],wave:'sine',tone:0.055,beat:0.18}
+ };
+ let ctx=null,master=null,timer=null,step=0,playing=false,mood='focus',voices=[];
+ function audio(){if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){alert('Your browser does not support Web Audio.');return false;}ctx=new AC();master=ctx.createGain();master.gain.value=Number($('acm-volume').value)/100*.22;master.connect(ctx.destination);}if(ctx.state==='suspended')ctx.resume();return true;}
+ function tone(freq,duration,volume,wave,when,filterFreq){if(!freq||!ctx)return;const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();osc.type=wave;osc.frequency.setValueAtTime(freq,when);filter.type='lowpass';filter.frequency.setValueAtTime(filterFreq||1800,when);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),when+.06);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.04);voices.push(osc);if(voices.length>60)voices=voices.slice(-30);}
+ function tick(){if(!playing||!ctx)return;const m=moods[mood],now=ctx.currentTime+.025,idx=step%m.notes.length;const beat=60/m.bpm;const f=m.notes[idx];if(f)tone(f,beat*(mood==='motivation'?.72:1.7),m.tone,m.wave,now,mood==='motivation'?2400:1100);if(step%4===0){m.chords.forEach((n,i)=>tone(n*(i===2?2:1),beat*3,mood==='relax'?.025:.018,'sine',now,650));}if(mood==='motivation'&&step%2===0)tone(m.chords[0]*2,beat*.22,.035,'triangle',now,2200);step++;}
+ function stop(){playing=false;if(timer){clearInterval(timer);timer=null;}if(ctx&&master)master.gain.setTargetAtTime(0,ctx.currentTime,.08);$('acm-play').textContent='▶';$('acm-play').setAttribute('aria-label','Play music');$('acm-eq').classList.remove('playing');}
+ function start(){if(!audio())return;playing=true;master.gain.setTargetAtTime(Number($('acm-volume').value)/100*.22,ctx.currentTime,.12);$('acm-play').textContent='Ⅱ';$('acm-play').setAttribute('aria-label','Pause music');$('acm-eq').classList.add('playing');step=0;tick();timer=setInterval(tick,60000/moods[mood].bpm/2);}
+ function choose(name){if(!moods[name])return;const wasPlaying=playing;if(wasPlaying)stop();mood=name;document.querySelectorAll('#ac-music .acm-mode').forEach(b=>b.classList.toggle('active',b.dataset.mood===name));$('acm-track-title').textContent=moods[name].title;$('acm-track-sub').textContent=moods[name].sub;if(wasPlaying)start();}
+ $('ac-music-toggle').addEventListener('click',()=>root.classList.toggle('open'));
+ $('acm-close').addEventListener('click',()=>root.classList.remove('open'));
+ $('acm-play').addEventListener('click',()=>playing?stop():start());
+ document.querySelectorAll('#ac-music .acm-mode').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.mood)));
+ $('acm-volume').addEventListener('input',e=>{if(master&&ctx)master.gain.setTargetAtTime(Number(e.target.value)/100*.22,ctx.currentTime,.04);});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop();});
 })();
 </script>
 
