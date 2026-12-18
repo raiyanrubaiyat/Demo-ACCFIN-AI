@@ -730,13 +730,71 @@ body.workspace-open .toast{background:#21152f!important;border:1px solid #62458a
 body.workspace-open #ac-back-overview{display:block}
 </style>
 
+
+<style id="ac-finance-flow-demo-style">
+#ac-flow-demo{position:fixed;inset:0;z-index:7000;display:none;background:#050b0d;color:#e8f5f3;font-family:Manrope,system-ui,sans-serif;overflow:hidden}
+#ac-flow-demo.active{display:flex;flex-direction:column}
+#ac-flow-demo *{box-sizing:border-box}
+#ac-flow-demo .fd-top{height:58px;flex:none;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid #183032;background:#071012}
+#ac-flow-demo .fd-brand{font-size:12px;font-weight:800;letter-spacing:.13em;color:#e9fffa}
+#ac-flow-demo .fd-brand span{color:#65e6d0}
+#ac-flow-demo .fd-tag{font:10px 'IBM Plex Mono',monospace;color:#7faaa5;border:1px solid #244344;border-radius:20px;padding:5px 9px}
+#ac-flow-demo .fd-spacer{flex:1}
+#ac-flow-demo button{cursor:pointer;color:inherit}
+#ac-flow-demo .fd-btn{border:1px solid #315052;background:#102124;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:700}
+#ac-flow-demo .fd-btn.primary{background:#7ce8d4;color:#06201d;border-color:#7ce8d4}
+#ac-flow-demo .fd-main{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 310px}
+#ac-flow-demo .fd-stage{position:relative;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#143033 0%,#091719 42%,#050b0d 78%)}
+#ac-flow-demo .fd-stage:before{content:"";position:absolute;inset:0;opacity:.17;background-image:linear-gradient(#294748 1px,transparent 1px),linear-gradient(90deg,#294748 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
+#ac-flow-demo .fd-heading{position:absolute;top:22px;left:25px;z-index:3}
+#ac-flow-demo .fd-heading small{font:10px 'IBM Plex Mono',monospace;color:#65c9b9;letter-spacing:.15em}
+#ac-flow-demo .fd-heading h2{font-size:clamp(19px,2vw,27px);margin:7px 0 4px;letter-spacing:-.04em}
+#ac-flow-demo .fd-heading p{font-size:11px;color:#8eaaa7}
+#ac-flow-demo .fd-graph{position:absolute;inset:90px 12px 90px;transform-origin:50% 50%;transition:transform .25s ease}
+#ac-flow-demo .fd-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#ac-flow-demo .fd-lines path{fill:none;stroke:#397a76;stroke-width:1.3;opacity:.58;filter:drop-shadow(0 0 3px #55d8c5)}
+#ac-flow-demo .fd-lines path.active{stroke:#9bf8e8;stroke-width:2.3;opacity:1}
+#ac-flow-demo .fd-node{position:absolute;transform:translate(-50%,-50%);border:1px solid #345b59;background:linear-gradient(145deg,#142b2d,#0a1719);color:#cfe5e1;border-radius:10px;padding:9px 11px;min-width:112px;text-align:left;box-shadow:0 8px 24px #0008;z-index:2;transition:.2s}
+#ac-flow-demo .fd-node:hover,#ac-flow-demo .fd-node.selected{border-color:#7ce8d4;box-shadow:0 0 0 1px #7ce8d433,0 0 25px #50cdb533;transform:translate(-50%,-50%) scale(1.045)}
+#ac-flow-demo .fd-node .fd-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#75dcca;margin-right:6px;box-shadow:0 0 9px #75dcca}
+#ac-flow-demo .fd-node b{display:block;font-size:10px;margin-top:4px}
+#ac-flow-demo .fd-node small{font:9px 'IBM Plex Mono',monospace;color:#7ea7a2}
+#ac-flow-demo .fd-node.core{min-width:130px;text-align:center;border-radius:50%;width:126px;height:126px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-color:#9bf8e8;background:radial-gradient(circle,#28605b,#0d2425 67%);box-shadow:0 0 0 9px #75dcca0b,0 0 40px #5de4d0aa}
+#ac-flow-demo .fd-node.core .fd-dot{width:13px;height:13px}
+#ac-flow-demo .fd-node.core b{font-size:13px}
+#ac-flow-demo .fd-tools{position:absolute;right:20px;top:20px;display:flex;gap:6px;z-index:3}
+#ac-flow-demo .fd-tools button{width:31px;height:31px;border:1px solid #2a4949;background:#0d1c1e;border-radius:8px;font-size:15px}
+#ac-flow-demo .fd-legend{position:absolute;left:24px;bottom:22px;color:#73928d;font:9px 'IBM Plex Mono',monospace}
+#ac-flow-demo .fd-panel{background:#091416;border-left:1px solid #1c3738;padding:20px;overflow:auto}
+#ac-flow-demo .fd-panel .fd-kicker{font:9px 'IBM Plex Mono',monospace;color:#69d9c7;letter-spacing:.15em}
+#ac-flow-demo .fd-panel h3{font-size:19px;margin:10px 0 8px;letter-spacing:-.03em}
+#ac-flow-demo .fd-panel p{font-size:11px;line-height:1.65;color:#9ab2ad}
+#ac-flow-demo .fd-metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:17px 0}
+#ac-flow-demo .fd-metric{border:1px solid #203b3b;background:#0d1d1f;border-radius:9px;padding:11px}
+#ac-flow-demo .fd-metric strong{display:block;font-size:17px;color:#d9fff7}
+#ac-flow-demo .fd-metric span{font:9px 'IBM Plex Mono',monospace;color:#73928d}
+#ac-flow-demo .fd-panel h4{font-size:10px;color:#cce8e2;margin:19px 0 9px}
+#ac-flow-demo .fd-list{display:grid;gap:8px}
+#ac-flow-demo .fd-list div{font-size:10px;color:#9ab2ad;padding-left:13px;position:relative;line-height:1.5}
+#ac-flow-demo .fd-list div:before{content:"";position:absolute;left:0;top:5px;width:5px;height:5px;border-radius:50%;background:#68d9c7}
+#ac-flow-demo .fd-ai{border:1px solid #244746;background:linear-gradient(135deg,#102626,#0b191b);border-radius:12px;padding:13px;margin-top:18px}
+#ac-flow-demo .fd-ai strong{font-size:10px;color:#9bf8e8}
+#ac-flow-demo .fd-ai p{margin-top:6px;font-size:10px}
+#ac-flow-demo .fd-prompt{position:absolute;z-index:4;left:50%;bottom:18px;transform:translateX(-50%);width:min(590px,calc(100% - 40px));display:flex;gap:8px;padding:8px;border:1px solid #39615d;border-radius:13px;background:#0b1a1c;box-shadow:0 12px 40px #0009}
+#ac-flow-demo .fd-prompt input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e8fffa;font-size:11px;padding:5px}
+#ac-flow-demo .fd-prompt button{border:0;border-radius:8px;background:#7ce8d4;color:#06201d;font-size:10px;font-weight:800;padding:0 13px}
+#ac-flow-demo .fd-status{font:9px 'IBM Plex Mono',monospace;color:#678c87;margin-top:12px}
+@media(max-width:850px){#ac-flow-demo .fd-main{grid-template-columns:1fr;grid-template-rows:minmax(380px,1fr) 220px}#ac-flow-demo .fd-panel{border-left:0;border-top:1px solid #1c3738;padding:14px 18px}#ac-flow-demo .fd-panel h3{font-size:16px;margin:5px 0}#ac-flow-demo .fd-panel .fd-metric-grid{display:none}#ac-flow-demo .fd-panel h4{margin:8px 0 5px}#ac-flow-demo .fd-ai{display:none}#ac-flow-demo .fd-heading{top:14px;left:16px}#ac-flow-demo .fd-graph{inset:72px 0 70px}}
+@media(max-width:520px){#ac-flow-demo .fd-top{padding:0 10px;gap:7px}#ac-flow-demo .fd-tag{display:none}#ac-flow-demo .fd-btn{padding:7px 8px;font-size:10px}#ac-flow-demo .fd-node{min-width:82px;padding:7px 6px}#ac-flow-demo .fd-node b{font-size:8px}#ac-flow-demo .fd-node small{font-size:7px}#ac-flow-demo .fd-node.core{width:94px;height:94px;min-width:94px}#ac-flow-demo .fd-node.core b{font-size:10px}#ac-flow-demo .fd-graph{inset:78px -20px 76px}}
+</style>
+
 </head><body>
 
 <div id="ac-landing" aria-label="ACCFIN AI product introduction">
  <div class="ac-bg-glow one"></div><div class="ac-bg-glow two"></div><div class="ac-cursor-glow" id="ac-cursor-glow"></div>
  <div class="ac-nav-wrap"><nav class="ac-nav" aria-label="Main navigation">
   <a class="ac-brand" href="#ac-top"><span class="ac-brand-mark">A</span><span>ACCFIN <span style="color:#b58aff">AI</span></span></a>
-  <a href="#ac-platform">Platform</a><a href="#ac-workflows">Workflows</a><a href="#ac-intelligence">Intelligence</a><a href="#ac-about">About</a>
+  <a href="#ac-platform">Platform</a><a href="#ac-workflows">Workflows</a><a href="#ac-intelligence">Intelligence</a><a href="#ac-about">About</a><button class="ac-nav-cta" data-open-flow style="background:rgba(124,232,212,.12);border:1px solid rgba(124,232,212,.35);color:#9bf8e8">Explore workflow ↗</button>
   <button class="ac-menu" id="ac-mobile-menu" aria-label="Open navigation">☰</button>
   <button class="ac-nav-cta" data-enter-workspace>Open workspace ↗</button>
  </nav></div>
@@ -791,10 +849,36 @@ body.workspace-open #ac-back-overview{display:block}
  <section class="ac-section" id="ac-intelligence"><div class="ac-wrap ac-reveal"><div class="ac-cta-panel"><div class="ac-section-kicker">Your finance workspace starts here</div><h2>Bring your financial work<br><em>into one intelligent space.</em></h2><p>Explore the ACCFIN AI prototype and discover its accounting modules, agent workflows, approvals and reporting tools.</p><div class="ac-actions" style="justify-content:center"><button class="ac-btn primary" data-enter-workspace>Enter ACCFIN AI <span class="arrow">↗</span></button></div></div></div></section>
  <footer class="ac-footer"><div class="ac-wrap"><div class="ac-footer-top"><div><div class="ac-footer-brand">ACCFIN <span style="color:#b58aff">AI</span></div><p>An accounting and finance-focused agentic workspace concept. Designed to connect financial workflows with intelligent assistance and human oversight.</p></div><div class="ac-footer-links"><a href="#ac-platform">Platform</a><a href="#ac-workflows">Workflows</a><a href="#ac-intelligence">Intelligence</a><a href="#ac-top">Back to top ↑</a></div></div><div class="ac-footer-bottom"><span>© 2026 ACCFIN AI · PROTOTYPE</span><span>DEMO DATA ONLY · NOT CONNECTED TO LIVE ACCOUNTS</span></div></div></footer>
 </div>
+
+<section id="ac-flow-demo" aria-label="ACCFIN finance workflow explorer">
+ <header class="fd-top"><div class="fd-brand">ACCFIN <span>AI</span></div><span class="fd-tag">INTERACTIVE DEMO · SAMPLE DATA</span><div class="fd-spacer"></div><button class="fd-btn" id="fd-reset">Reset map</button><button class="fd-btn primary" id="fd-close">← Back to site</button></header>
+ <div class="fd-main">
+  <div class="fd-stage">
+   <div class="fd-heading"><small>AGENTIC FINANCE SYSTEM</small><h2>Workflow intelligence map</h2><p>Explore how one transaction flows across finance operations.</p></div>
+   <div class="fd-tools"><button id="fd-zoom-out" aria-label="Zoom out">−</button><button id="fd-zoom-in" aria-label="Zoom in">+</button></div>
+   <div class="fd-graph" id="fd-graph">
+    <svg class="fd-lines" id="fd-lines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <button class="fd-node core selected" data-node="transaction" style="left:50%;top:50%"><span class="fd-dot"></span><b>Business transaction</b><small>CORE EVENT</small></button>
+    <button class="fd-node" data-node="capture" style="left:24%;top:20%"><span class="fd-dot"></span><b>Data capture</b><small>01 · INPUT</small></button>
+    <button class="fd-node" data-node="classify" style="left:50%;top:13%"><span class="fd-dot"></span><b>AI classification</b><small>02 · INTELLIGENCE</small></button>
+    <button class="fd-node" data-node="journal" style="left:77%;top:21%"><span class="fd-dot"></span><b>Journal entry</b><small>03 · POSTING</small></button>
+    <button class="fd-node" data-node="ledger" style="left:83%;top:50%"><span class="fd-dot"></span><b>General ledger</b><small>04 · RECORDS</small></button>
+    <button class="fd-node" data-node="reconcile" style="left:75%;top:79%"><span class="fd-dot"></span><b>Reconciliation</b><small>05 · CONTROL</small></button>
+    <button class="fd-node" data-node="report" style="left:50%;top:88%"><span class="fd-dot"></span><b>Financial reports</b><small>06 · OUTPUT</small></button>
+    <button class="fd-node" data-node="tax" style="left:22%;top:78%"><span class="fd-dot"></span><b>Tax & VAT</b><small>07 · COMPLIANCE</small></button>
+    <button class="fd-node" data-node="approval" style="left:17%;top:49%"><span class="fd-dot"></span><b>Review & approval</b><small>08 · GOVERNANCE</small></button>
+   </div>
+   <div class="fd-legend">● LIVE NODE PREVIEW &nbsp; / &nbsp; SELECT ANY NODE TO EXPLORE</div>
+   <form class="fd-prompt" id="fd-prompt"><input id="fd-question" placeholder="Ask ACCFIN AI about this workflow..." autocomplete="off"><button type="submit">Analyse ↗</button></form>
+  </div>
+  <aside class="fd-panel"><div class="fd-kicker" id="fd-kicker">SELECTED WORKFLOW NODE</div><h3 id="fd-title">Business transaction</h3><p id="fd-desc">A source event enters the finance system and becomes the starting point for a controlled, traceable accounting workflow.</p><div class="fd-metric-grid"><div class="fd-metric"><strong id="fd-metric1">09</strong><span id="fd-label1">CONNECTED NODES</span></div><div class="fd-metric"><strong id="fd-metric2">100%</strong><span id="fd-label2">TRACEABILITY</span></div></div><h4>WHAT HAPPENS HERE</h4><div class="fd-list" id="fd-list"><div>Capture source document and transaction metadata.</div><div>Validate key fields before processing.</div><div>Route the event to the relevant finance agents.</div></div><div class="fd-ai"><strong>✦ ACCFIN AI INSIGHT</strong><p id="fd-insight">One business event can trigger multiple coordinated agents while preserving a clear audit trail from source to report.</p></div><div class="fd-status" id="fd-status">DEMO MODE · NO LIVE ACCOUNTING DATA</div></aside>
+ </div>
+</section>
+
 <button id="ac-back-overview" type="button">← Back to ACCFIN overview</button>
 
 
-<aside id="side"></aside>
+<button id="fd-workspace-launch" class="fd-btn" data-open-flow style="position:fixed;z-index:4000;right:18px;top:18px;display:none">✦ Workflow explorer</button>\n<aside id="side"></aside>
 <button id="sidebarToggle" type="button" aria-label="Drag to resize sidebar" title="Drag left or right to resize sidebar" aria-expanded="true">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
 </button>
@@ -2343,7 +2427,57 @@ aside{box-shadow:12px 0 40px rgba(3,29,25,.12);border-right:1px solid rgba(255,2
    root.addEventListener('pointerleave',()=>{if(scene){scene.style.removeProperty('--mx');scene.style.removeProperty('--my');}});
  }
  // Keep the landing page keyboard friendly and let Escape return from the app.
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('workspace-open'))back();});
+
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const flow=document.getElementById('ac-flow-demo');if(flow?.classList.contains('active'))flow.classList.remove('active');else if(document.body.classList.contains('workspace-open'))back();}});
+ // Finance workflow explorer: interactive node graph and contextual AI demo.
+ const flow=document.getElementById('ac-flow-demo');
+ const graph=document.getElementById('fd-graph');
+ const details={
+ transaction:{title:'Business transaction',desc:'A source event enters the finance system and becomes the starting point for a controlled, traceable accounting workflow.',metric:'09',label:'CONNECTED NODES',metric2:'100%',label2:'TRACEABILITY',steps:['Capture source document and transaction metadata.','Validate key fields before processing.','Route the event to the relevant finance agents.'],insight:'One business event can trigger multiple coordinated agents while preserving a clear audit trail from source to report.'},
+ capture:{title:'Data capture',desc:'Invoices, receipts, bank statements and uploaded files are converted into structured transaction data.',metric:'04',label:'INPUT TYPES',metric2:'OCR',label2:'EXTRACTION',steps:['Upload invoice, receipt or statement.','Extract date, vendor, amount, tax and line items.','Flag missing or inconsistent fields for review.'],insight:'Structured capture reduces repetitive data entry and gives downstream agents a consistent source record.'},
+ classify:{title:'AI classification',desc:'The classification agent interprets transaction context and suggests accounts, categories, tax treatment and dimensions.',metric:'COA',label:'ACCOUNT MAPPING',metric2:'RULES',label2:'VALIDATION',steps:['Read vendor, description and transaction history.','Suggest chart-of-accounts mapping and tax code.','Show confidence and send uncertain cases for review.'],insight:'AI suggestions should remain explainable and reviewable; uncertain classifications are never silently treated as approved.'},
+ journal:{title:'Journal entry',desc:'Approved transaction data is transformed into balanced debit and credit lines with supporting references.',metric:'DR / CR',label:'DOUBLE ENTRY',metric2:'0.00',label2:'DEMO IMBALANCE',steps:['Generate debit and credit lines.','Check totals, dates and accounting period.','Attach source evidence and approval history.'],insight:'The journal agent prepares the entry, while validation checks enforce balanced posting before the ledger is updated.'},
+ ledger:{title:'General ledger',desc:'Posted entries update account balances and create a consistent record for reporting and controls.',metric:'GL',label:'ACCOUNT RECORD',metric2:'AUDIT',label2:'REFERENCE LINK',steps:['Post approved journal lines to mapped accounts.','Update account activity and running balances.','Preserve links to source documents and approvals.'],insight:'A traceable ledger connects each reported balance back to the originating transaction and supporting evidence.'},
+ reconcile:{title:'Reconciliation',desc:'Bank and control account activity is compared with the books to identify matches, timing differences and exceptions.',metric:'MATCH',label:'RECONCILIATION',metric2:'EXCEPTIONS',label2:'REVIEW QUEUE',steps:['Import bank statement lines.','Match amount, date, reference and counterparty.','Route unmatched or unusual items for investigation.'],insight:'Automation can accelerate matching, but exceptions need a human decision and a documented resolution.'},
+ report:{title:'Financial reports',desc:'Validated ledger data feeds management reports and financial statements with drill-down to source activity.',metric:'P&L',label:'PERFORMANCE',metric2:'BS',label:'POSITION',steps:['Aggregate balances by reporting period.','Prepare profit and loss and balance sheet views.','Drill down from report line to ledger and source.'],insight:'Reporting becomes more reliable when every number can be traced through the same controlled workflow.'},
+ tax:{title:'Tax & VAT',desc:'Tax and VAT agents organize relevant transaction data, apply configured rules and prepare reviewable compliance schedules.',metric:'VAT',label:'TAX CODE',metric2:'REVIEW',label:'COMPLIANCE CHECK',steps:['Identify taxable purchases, sales and adjustments.','Apply configured tax codes and calculations.','Prepare schedules and flag items needing professional review.'],insight:'Tax outputs depend on jurisdiction-specific rules and professional review; this prototype uses illustrative demo logic only.'},
+ approval:{title:'Review & approval',desc:'Exceptions and proposed postings are routed to the right reviewer with evidence, context and a clear decision trail.',metric:'ROLE',label:'BASED ACCESS',metric2:'LOG',label:'DECISION HISTORY',steps:['Assign reviewer based on role and threshold.','Present source, proposed treatment and exceptions.','Record approve, reject or request-changes decision.'],insight:'Human approval is a control point—not a formality—especially for unusual, high-value or low-confidence transactions.'}
+ };
+ const coords={transaction:[500,300],capture:[240,120],classify:[500,78],journal:[770,126],ledger:[830,300],reconcile:[750,474],report:[500,528],tax:[220,468],approval:[170,294]};
+ const connections=[['transaction','capture'],['transaction','classify'],['transaction','journal'],['transaction','ledger'],['transaction','reconcile'],['transaction','report'],['transaction','tax'],['transaction','approval'],['capture','classify'],['classify','journal'],['journal','ledger'],['ledger','reconcile'],['reconcile','report'],['tax','report'],['approval','journal']];
+ let zoom=1, selected='transaction';
+ const svg=document.getElementById('fd-lines');
+ function drawLines(){
+   if(!svg)return;svg.innerHTML='';
+   connections.forEach(([a,b])=>{const A=coords[a],B=coords[b],path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',`M ${A[0]} ${A[1]} Q ${(A[0]+B[0])/2} ${(A[1]+B[1])/2-12} ${B[0]} ${B[1]}`);if(a===selected||b===selected)path.classList.add('active');svg.appendChild(path);});
+ }
+ function chooseNode(key){
+   const d=details[key];if(!d)return;selected=key;
+   flow.querySelectorAll('.fd-node').forEach(n=>n.classList.toggle('selected',n.dataset.node===key));
+   document.getElementById('fd-kicker').textContent='WORKFLOW NODE / '+key.toUpperCase();
+   document.getElementById('fd-title').textContent=d.title;document.getElementById('fd-desc').textContent=d.desc;
+   document.getElementById('fd-metric1').textContent=d.metric;document.getElementById('fd-label1').textContent=d.label;
+   document.getElementById('fd-metric2').textContent=d.metric2;document.getElementById('fd-label2').textContent=d.label2;
+   document.getElementById('fd-list').innerHTML=d.steps.map(x=>'<div>'+x+'</div>').join('');
+   document.getElementById('fd-insight').textContent=d.insight;
+   document.getElementById('fd-status').textContent='NODE SELECTED · '+d.title.toUpperCase()+' · DEMO MODE';
+   drawLines();
+ }
+ flow?.querySelectorAll('.fd-node').forEach(n=>n.addEventListener('click',()=>chooseNode(n.dataset.node)));
+ function openFlow(){flow.classList.add('active');drawLines();chooseNode(selected);}
+ document.querySelectorAll('[data-open-flow]').forEach(b=>b.addEventListener('click',openFlow));
+ document.getElementById('fd-close')?.addEventListener('click',()=>flow.classList.remove('active'));
+ document.getElementById('fd-reset')?.addEventListener('click',()=>{zoom=1;graph.style.transform='scale(1)';chooseNode('transaction');});
+ document.getElementById('fd-zoom-in')?.addEventListener('click',()=>{zoom=Math.min(1.35,zoom+.1);graph.style.transform=`scale(${zoom})`;});
+ document.getElementById('fd-zoom-out')?.addEventListener('click',()=>{zoom=Math.max(.75,zoom-.1);graph.style.transform=`scale(${zoom})`;});
+ document.getElementById('fd-prompt')?.addEventListener('submit',e=>{
+   e.preventDefault();const q=document.getElementById('fd-question'),v=q.value.trim().toLowerCase();if(!v)return;
+   const map=[['invoice','capture'],['receipt','capture'],['classif','classify'],['account','classify'],['journal','journal'],['debit','journal'],['credit','journal'],['ledger','ledger'],['bank','reconcile'],['match','reconcile'],['reconcil','reconcile'],['report','report'],['profit','report'],['balance sheet','report'],['tax','tax'],['vat','tax'],['approve','approval'],['review','approval']];
+   const found=map.find(([word])=>v.includes(word));const key=found?found[1]:selected;chooseNode(key);
+   document.getElementById('fd-insight').textContent=found?`For your question, ACCFIN AI has focused the map on ${details[key].title}. ${details[key].insight}`:`This workflow begins with ${details[key].title}. Select another node or ask about invoices, journals, bank reconciliation, tax, approvals or reports.`;
+   document.getElementById('fd-status').textContent='DEMO ANALYSIS COMPLETE · RULE-BASED SAMPLE RESPONSE';q.value='';
+ });
+ drawLines();
 })();
 </script>
 
