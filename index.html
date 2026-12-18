@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="ACCFIN AI — a 3D finance intelligence workspace concept, combining accounting workflows and agentic AI.">
-<title>ACCFIN AI — Finance Intelligence Workspace</title>
+<title>ACCFIN AI — Finance, in Full Control</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2354e399'/%3E%3Cpath d='M8 24 16 8l8 16M12 19h8' fill='none' stroke='%23072323' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -582,7 +582,218 @@ html[data-theme=dark] .cb-q,html[data-theme=dark] .cb-in,html[data-theme=dark] .
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="accfin-reference-redesign">
+:root{--ac-bg:#07060d;--ac-panel:#100d1b;--ac-purple:#8d4dff;--ac-violet:#b18aff;--ac-lilac:#d8c4ff;--ac-muted:#a39ab6;--ac-white:#f7f3ff;--ac-line:rgba(211,190,255,.15);--ac-glow:rgba(132,65,255,.35)}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif}
+body:not(.workspace-open){display:block!important;background:var(--ac-bg)!important;overflow:hidden}
+body:not(.workspace-open)>aside,body:not(.workspace-open)>main,body:not(.workspace-open)>#sidebarToggle{visibility:hidden!important;pointer-events:none!important}
+#ac-landing{position:fixed;inset:0;z-index:5000;overflow-y:auto;overflow-x:hidden;background:#07060d;color:var(--ac-white);font-family:Manrope,system-ui,sans-serif;isolation:isolate}
+#ac-landing *{box-sizing:border-box}
+#ac-landing a{color:inherit;text-decoration:none}
+#ac-landing button{font:inherit}
+.ac-bg-glow{position:absolute;pointer-events:none;z-index:-1;filter:blur(1px)}
+.ac-bg-glow.one{width:760px;height:760px;left:50%;top:-450px;transform:translateX(-50%);background:radial-gradient(circle,rgba(113,39,255,.34),rgba(83,32,178,.12) 42%,transparent 70%)}
+.ac-bg-glow.two{width:650px;height:650px;right:-400px;top:850px;background:radial-gradient(circle,rgba(85,36,180,.25),transparent 68%)}
+.ac-wrap{width:min(1180px,calc(100% - 56px));margin:auto}
+.ac-nav-wrap{position:fixed;z-index:20;top:20px;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.ac-nav{pointer-events:auto;display:flex;align-items:center;gap:5px;padding:6px 8px 6px 15px;border:1px solid rgba(230,215,255,.18);border-radius:999px;background:rgba(18,14,29,.72);backdrop-filter:blur(22px);box-shadow:0 12px 48px rgba(0,0,0,.28)}
+.ac-brand{display:flex;align-items:center;gap:9px;margin-right:16px;font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em}
+.ac-brand-mark{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:linear-gradient(145deg,#d5baff,#7433e8);box-shadow:0 0 24px rgba(151,91,255,.55);color:#130b20;font-size:15px;font-weight:800}
+.ac-nav a{padding:9px 12px;color:#bdb3cf;font-size:11px;white-space:nowrap;transition:.25s}
+.ac-nav a:hover{color:#fff}
+.ac-nav .ac-nav-cta{margin-left:6px;padding:10px 16px;border-radius:999px;background:#f5efff;color:#1a1028;font-weight:800}
+.ac-menu{display:none;background:none;border:0;color:#fff;font-size:20px;padding:7px}
+.ac-hero{position:relative;min-height:850px;padding:170px 0 92px;display:flex;align-items:center}
+.ac-hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center}
+.ac-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid rgba(196,161,255,.25);border-radius:99px;background:rgba(111,56,202,.1);color:#d8c4ff;font:10px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.ac-live-dot{width:6px;height:6px;border-radius:50%;background:#b58aff;box-shadow:0 0 12px #a56aff}
+.ac-hero h1{margin:25px 0 22px;max-width:650px;font:500 clamp(54px,7.5vw,102px)/.99 "Space Grotesk",sans-serif;letter-spacing:-.075em;color:#f9f5ff}
+.ac-hero h1 .gradient{background:linear-gradient(105deg,#fff 8%,#d9c3ff 46%,#9860ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ac-hero-copy{max-width:490px;color:#aaa1b9;font-size:15px;line-height:1.85}
+.ac-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:30px}
+.ac-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:14px 20px;border:1px solid transparent;font-size:12px;font-weight:800;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.ac-btn:hover{transform:translateY(-3px)}
+.ac-btn.primary{background:#f6f0ff;color:#160e22;box-shadow:0 8px 35px rgba(170,125,255,.23)}
+.ac-btn.primary:hover{box-shadow:0 10px 44px rgba(170,125,255,.42)}
+.ac-btn.ghost{border-color:rgba(222,207,255,.24);background:rgba(255,255,255,.035);color:#e9e1f7}
+.ac-btn .arrow{font-size:16px}
+.ac-proof{display:flex;align-items:center;gap:14px;margin-top:35px;color:#80768f;font:10px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.ac-proof-line{height:1px;width:42px;background:#55446d}
+.ac-visual{position:relative;min-height:535px;display:grid;place-items:center;perspective:1100px}
+.ac-visual-halo{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(105,45,207,.33),rgba(75,35,145,.14) 40%,transparent 69%);filter:blur(10px)}
+.ac-orb-scene{position:relative;width:min(500px,100%);aspect-ratio:1;transform-style:preserve-3d;animation:ac-float 8s ease-in-out infinite}
+.ac-orb-core{position:absolute;left:50%;top:50%;width:190px;height:190px;transform:translate(-50%,-50%) translateZ(45px);border-radius:50%;background:radial-gradient(circle at 31% 25%,#e5d4ff 0,#a777ff 12%,#7436d6 38%,#25103f 68%,#0b0712 100%);box-shadow:inset -22px -25px 42px rgba(0,0,0,.6),inset 10px 8px 24px rgba(255,255,255,.38),0 0 50px rgba(147,85,255,.65),0 0 130px rgba(107,48,225,.35)}
+.ac-orb-core:before,.ac-orb-core:after{content:"";position:absolute;inset:15px;border-radius:50%;border:1px solid rgba(237,223,255,.32);transform:rotateX(70deg) rotateY(18deg) scale(1.24)}
+.ac-orb-core:after{inset:31px;transform:rotateY(72deg) rotateX(18deg) scale(1.45);border-color:rgba(218,188,255,.2)}
+.ac-orbit{position:absolute;left:50%;top:50%;width:390px;height:150px;border:1px solid rgba(191,151,255,.6);border-radius:50%;transform:translate(-50%,-50%) rotate(-28deg) rotateX(62deg);box-shadow:0 0 20px rgba(138,77,255,.12);animation:ac-orbit 17s linear infinite}
+.ac-orbit.o2{width:420px;height:215px;transform:translate(-50%,-50%) rotate(57deg) rotateX(67deg);border-color:rgba(162,117,238,.37);animation-duration:22s;animation-direction:reverse}
+.ac-orbit.o3{width:300px;height:390px;transform:translate(-50%,-50%) rotate(65deg) rotateY(67deg);border-color:rgba(206,183,255,.24);animation-duration:28s}
+.ac-orbit-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#e3d2ff;box-shadow:0 0 20px 5px #9c65ff}
+.ac-orbit-dot.d1{top:18%;left:18%}.ac-orbit-dot.d2{right:14%;bottom:20%;width:8px;height:8px;background:#a77aff}
+.ac-float-card{position:absolute;z-index:3;padding:13px 15px;border:1px solid rgba(223,206,255,.18);border-radius:14px;background:linear-gradient(145deg,rgba(42,31,61,.88),rgba(16,12,26,.82));backdrop-filter:blur(16px);box-shadow:0 18px 55px rgba(0,0,0,.4);color:#eee6fb;animation:ac-card-float 6s ease-in-out infinite}
+.ac-float-card small{display:block;color:#a69ab9;font:9px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.ac-float-card strong{display:block;margin-top:5px;font:600 19px "Space Grotesk",sans-serif}
+.ac-float-card span{display:block;margin-top:3px;color:#bca9df;font-size:9px}
+.ac-float-card.c1{left:-2%;top:19%;animation-delay:-1.2s}.ac-float-card.c2{right:-2%;top:29%;animation-delay:-3.2s}.ac-float-card.c3{left:8%;bottom:13%;animation-delay:-2.1s}
+.ac-mini-bars{display:flex;align-items:end;gap:4px;height:25px;margin-top:8px}.ac-mini-bars i{display:block;width:5px;border-radius:4px 4px 1px 1px;background:linear-gradient(#d6baff,#8748ef)}
+.ac-scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:#796f89;font:9px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+.ac-scroll-hint:after{content:"";height:32px;width:1px;background:linear-gradient(#a980ed,transparent);position:absolute;left:50%;top:23px}
+.ac-section{position:relative;padding:125px 0}
+.ac-section-kicker{color:#ad87ee;font:10px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
+.ac-section h2{max-width:760px;margin:18px 0 18px;font:500 clamp(38px,5.4vw,68px)/1.06 "Space Grotesk",sans-serif;letter-spacing:-.065em}
+.ac-section h2 em{font-style:normal;color:#9b71e9}
+.ac-section-lead{max-width:560px;color:#a79db7;font-size:14px;line-height:1.85}
+.ac-manifesto{border-top:1px solid var(--ac-line);border-bottom:1px solid var(--ac-line);text-align:center}
+.ac-manifesto h2{margin:20px auto;max-width:900px}
+.ac-manifesto p{max-width:650px;margin:0 auto;color:#958ba6;font-size:14px;line-height:1.9}
+.ac-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:54px}
+.ac-feature{position:relative;min-height:250px;padding:25px;border:1px solid rgba(216,197,255,.14);border-radius:20px;background:linear-gradient(145deg,rgba(32,24,47,.8),rgba(13,10,20,.94));overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.ac-feature:hover{transform:translateY(-7px);border-color:rgba(177,137,255,.5);box-shadow:0 20px 70px rgba(71,34,128,.2)}
+.ac-feature:after{content:"";position:absolute;width:190px;height:190px;right:-95px;top:-100px;border-radius:50%;background:radial-gradient(circle,rgba(139,80,255,.25),transparent 70%)}
+.ac-feature-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;border:1px solid rgba(201,174,255,.25);background:rgba(134,78,218,.13);color:#d8c4ff;font-size:18px}
+.ac-feature h3{margin:35px 0 10px;font:600 19px "Space Grotesk",sans-serif}
+.ac-feature p{max-width:300px;color:#9c92aa;font-size:12px;line-height:1.8}
+.ac-feature .ac-index{position:absolute;right:23px;bottom:22px;color:#645673;font:10px "DM Mono",monospace}
+.ac-workflow{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:center;margin-top:50px}
+.ac-flow-list{display:grid;gap:10px;margin-top:30px}
+.ac-flow-step{display:flex;gap:15px;align-items:flex-start;padding:16px;border:1px solid rgba(214,195,255,.12);border-radius:15px;background:rgba(255,255,255,.025)}
+.ac-flow-step b{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:9px;background:rgba(147,91,238,.2);color:#d6c1ff;font:11px "DM Mono",monospace}
+.ac-flow-step strong{display:block;font:600 13px "Space Grotesk",sans-serif}
+.ac-flow-step span{display:block;margin-top:5px;color:#91869f;font-size:11px;line-height:1.6}
+.ac-workspace-mock{position:relative;padding:13px;border:1px solid rgba(201,176,255,.24);border-radius:22px;background:linear-gradient(145deg,#211832,#0b0912);box-shadow:0 30px 90px rgba(0,0,0,.45),0 0 70px rgba(112,57,194,.12);transform:rotateY(-8deg) rotateX(3deg);transition:transform .5s}
+.ac-workspace-mock:hover{transform:rotateY(0) rotateX(0) translateY(-5px)}
+.ac-mock-top{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 14px;color:#a89bbd;font:9px "DM Mono",monospace}
+.ac-mock-dots{display:flex;gap:4px}.ac-mock-dots i{width:6px;height:6px;border-radius:50%;background:#9b6ee7}
+.ac-mock-screen{display:grid;grid-template-columns:90px 1fr;min-height:300px;border:1px solid rgba(205,184,255,.1);border-radius:13px;overflow:hidden;background:#0b0911}
+.ac-mock-side{padding:14px 9px;border-right:1px solid rgba(205,184,255,.1);background:#100d18}
+.ac-mock-side b{display:block;margin-bottom:18px;color:#eee6fb;font-size:9px}.ac-mock-side i{display:block;height:5px;margin:12px 0;border-radius:8px;background:#332743}
+.ac-mock-main{padding:17px}
+.ac-mock-title{font:600 17px "Space Grotesk",sans-serif}
+.ac-mock-sub{margin-top:5px;color:#8f849d;font-size:9px}
+.ac-mock-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.ac-mock-kpi{padding:11px;border:1px solid rgba(214,194,255,.12);border-radius:9px;background:#15101f}
+.ac-mock-kpi small{color:#9488a4;font-size:8px}.ac-mock-kpi strong{display:block;margin-top:6px;font:600 15px "Space Grotesk",sans-serif}
+.ac-mock-chart{height:115px;margin-top:12px;padding:10px;border:1px solid rgba(214,194,255,.1);border-radius:10px;background:linear-gradient(180deg,rgba(130,79,216,.1),transparent)}
+.ac-mock-chart svg{width:100%;height:100%}
+.ac-mock-row{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid rgba(214,194,255,.09);color:#bcb1ca;font-size:8px}
+.ac-cta-panel{position:relative;overflow:hidden;padding:75px 40px;border:1px solid rgba(206,181,255,.24);border-radius:28px;background:radial-gradient(ellipse at 85% 20%,rgba(134,70,255,.4),transparent 42%),linear-gradient(120deg,#21133c,#0c0914 68%);text-align:center}
+.ac-cta-panel:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 50% 120%,transparent 0 16px,rgba(185,143,255,.06) 17px 18px);mask-image:linear-gradient(transparent,#000)}
+.ac-cta-panel>*{position:relative}
+.ac-cta-panel h2{max-width:760px;margin:0 auto 18px}
+.ac-cta-panel p{max-width:550px;margin:0 auto;color:#a89db8;font-size:13px;line-height:1.8}
+.ac-footer{padding:60px 0 30px;border-top:1px solid var(--ac-line);color:#8e849c}
+.ac-footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:45px}
+.ac-footer-brand{color:#f7f3ff;font:700 16px "Space Grotesk",sans-serif;letter-spacing:.08em}
+.ac-footer p{max-width:340px;margin-top:12px;font-size:11px;line-height:1.8}
+.ac-footer-links{display:flex;gap:30px;flex-wrap:wrap}
+.ac-footer-links a{font-size:11px;color:#a69bb4}.ac-footer-links a:hover{color:#fff}
+.ac-footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--ac-line);font:9px "DM Mono",monospace;letter-spacing:.08em}
+.ac-reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.ac-reveal.visible{opacity:1;transform:none}
+.ac-cursor-glow{position:fixed;z-index:0;width:320px;height:320px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(132,75,255,.09),transparent 68%);transform:translate(-50%,-50%);mix-blend-mode:screen}
+@keyframes ac-float{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-13px) rotateX(2deg)}}
+@keyframes ac-orbit{to{rotate:360deg}}
+@keyframes ac-card-float{0%,100%{translate:0 0}50%{translate:0 -11px}}
+@media(max-width:900px){.ac-hero{min-height:auto;padding:150px 0 90px}.ac-hero-grid{grid-template-columns:1fr;text-align:center}.ac-hero-copy{margin:auto}.ac-actions,.ac-proof{justify-content:center}.ac-visual{min-height:480px}.ac-feature-grid{grid-template-columns:repeat(2,1fr)}.ac-workflow{grid-template-columns:1fr;gap:35px}.ac-workspace-mock{transform:none}}
+@media(max-width:640px){.ac-nav .ac-brand{display:flex!important}.ac-wrap{width:min(100% - 34px,540px)}.ac-nav-wrap{top:12px}.ac-nav{width:calc(100% - 24px);justify-content:space-between;padding:6px 7px 6px 11px}.ac-brand{margin-right:0;font-size:11px}.ac-nav a:not(.ac-nav-cta){display:none}.ac-menu{display:block}.ac-nav .ac-nav-cta{font-size:10px;padding:9px 12px}.ac-hero{padding:130px 0 70px}.ac-hero h1{font-size:clamp(49px,15vw,76px)}.ac-hero-copy{font-size:13px}.ac-visual{min-height:370px;margin-top:10px}.ac-orb-scene{width:350px;max-width:100%}.ac-orb-core{width:135px;height:135px}.ac-orbit{width:290px;height:112px}.ac-orbit.o2{width:300px;height:155px}.ac-orbit.o3{width:225px;height:290px}.ac-float-card{padding:9px 11px}.ac-float-card strong{font-size:15px}.ac-float-card.c1{left:-1%;top:13%}.ac-float-card.c2{right:-1%;top:25%}.ac-float-card.c3{left:1%;bottom:9%}.ac-section{padding:82px 0}.ac-feature-grid{grid-template-columns:1fr}.ac-feature{min-height:205px}.ac-mock-screen{grid-template-columns:65px 1fr;min-height:260px}.ac-mock-side{padding:10px 6px}.ac-mock-main{padding:11px}.ac-mock-kpis{gap:5px}.ac-mock-kpi{padding:7px}.ac-mock-kpi strong{font-size:12px}.ac-cta-panel{padding:55px 20px}.ac-footer-links{gap:16px}.ac-scroll-hint{display:none}}
+@media(prefers-reduced-motion:reduce){#ac-landing *,#ac-landing *:before,#ac-landing *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ac-reveal{opacity:1;transform:none}}
+/* Existing ACCFIN workspace: a complete dark violet visual skin, preserving its original screens and actions. */
+body.workspace-open #ac-landing{display:none!important}
+body.workspace-open{background:#08070e!important;color:#eee8f8!important;font-family:Manrope,system-ui,sans-serif!important}
+body.workspace-open aside{background:#100c1a!important;color:#bdb0d1!important;border-right:1px solid rgba(205,183,255,.12)!important}
+body.workspace-open .brand{color:#fff!important;font-family:"Space Grotesk",sans-serif}
+body.workspace-open .nav{color:#bcb1ca!important;border-radius:9px!important}
+body.workspace-open .nav:hover{background:#21172f!important}
+body.workspace-open .nav.on{background:linear-gradient(100deg,#8d4dff,#6331bb)!important;color:white!important;box-shadow:0 5px 22px rgba(123,65,215,.22)}
+body.workspace-open main{background:#09070f!important;color:#eee8f8!important}
+body.workspace-open .banner{background:#21172d!important;color:#d6c3f2!important;border-color:#4b3564!important}
+body.workspace-open header{background:transparent!important}
+body.workspace-open h1,body.workspace-open h2,body.workspace-open h3{color:#f5efff}
+body.workspace-open .sub,body.workspace-open .agent,body.workspace-open .grp{color:#a79bb8!important}
+body.workspace-open .card,body.workspace-open .role{background:linear-gradient(145deg,#171121,#100d18)!important;border:1px solid rgba(210,190,255,.13)!important;color:#eee8f8!important;border-radius:15px!important;box-shadow:0 10px 32px rgba(0,0,0,.18)}
+body.workspace-open .role select,body.workspace-open input,body.workspace-open select,body.workspace-open textarea{background:#100d18!important;color:#f1eaff!important;border-color:#47365c!important}
+body.workspace-open th{color:#b3a5c6!important;border-color:#3a2d49!important}
+body.workspace-open td{color:#e5dcef!important;border-color:#2b2237!important}
+body.workspace-open .btn{background:linear-gradient(110deg,#9258f4,#6737c3)!important;color:#fff!important;border-radius:9px!important}
+body.workspace-open .btn.l,body.workspace-open .chip{background:#1a1424!important;color:#e9dfff!important;border-color:#49385d!important}
+body.workspace-open .chip.on{background:#8447e8!important;color:#fff!important}
+body.workspace-open .note{background:#21172e!important;color:#e4d7f6!important;border-color:#49375f!important}
+body.workspace-open .bar{background:#30243d!important}body.workspace-open .bar i{background:linear-gradient(90deg,#a77bff,#6f3bd0)!important}
+body.workspace-open .tag{border-radius:99px!important}
+body.workspace-open .toast{background:#21152f!important;border:1px solid #62458a!important}
+#ac-back-overview{display:none;position:fixed;z-index:4500;right:18px;bottom:18px;padding:11px 15px;border:1px solid rgba(211,190,255,.3);border-radius:99px;background:#21152f;color:#f3eaff;font:700 11px Manrope,sans-serif;box-shadow:0 8px 30px #0008;cursor:pointer}
+body.workspace-open #ac-back-overview{display:block}
+</style>
+
 </head><body>
+
+<div id="ac-landing" aria-label="ACCFIN AI product introduction">
+ <div class="ac-bg-glow one"></div><div class="ac-bg-glow two"></div><div class="ac-cursor-glow" id="ac-cursor-glow"></div>
+ <div class="ac-nav-wrap"><nav class="ac-nav" aria-label="Main navigation">
+  <a class="ac-brand" href="#ac-top"><span class="ac-brand-mark">A</span><span>ACCFIN <span style="color:#b58aff">AI</span></span></a>
+  <a href="#ac-platform">Platform</a><a href="#ac-workflows">Workflows</a><a href="#ac-intelligence">Intelligence</a><a href="#ac-about">About</a>
+  <button class="ac-menu" id="ac-mobile-menu" aria-label="Open navigation">☰</button>
+  <button class="ac-nav-cta" data-enter-workspace>Open workspace ↗</button>
+ </nav></div>
+ <section class="ac-hero" id="ac-top"><div class="ac-wrap ac-hero-grid">
+  <div class="ac-hero-copy-block">
+   <div class="ac-eyebrow"><span class="ac-live-dot"></span> THE FINANCE INTELLIGENCE SYSTEM</div>
+   <h1>Make finance<br><span class="gradient">move smarter.</span></h1>
+   <p class="ac-hero-copy">One intelligent workspace for accounting, financial operations and decision-making. ACCFIN AI brings your workflows together—so your team can move from raw data to financial clarity.</p>
+   <div class="ac-actions"><button class="ac-btn primary" data-enter-workspace>Explore the workspace <span class="arrow">↗</span></button><a class="ac-btn ghost" href="#ac-platform">Discover the platform <span class="arrow">↓</span></a></div>
+   <div class="ac-proof"><span>ACCOUNTING × AI</span><span class="ac-proof-line"></span><span>BUILT FOR FINANCE TEAMS</span></div>
+  </div>
+  <div class="ac-visual" aria-label="Animated 3D finance intelligence sphere">
+   <div class="ac-visual-halo"></div><div class="ac-orb-scene" id="ac-orb-scene">
+    <div class="ac-orbit"><i class="ac-orbit-dot d1"></i></div><div class="ac-orbit o2"><i class="ac-orbit-dot d2"></i></div><div class="ac-orbit o3"></div><div class="ac-orb-core"></div>
+    <div class="ac-float-card c1"><small>Live ledger</small><strong>Balanced</strong><span>Debits = Credits</span><div class="ac-mini-bars"><i style="height:45%"></i><i style="height:72%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:68%"></i></div></div>
+    <div class="ac-float-card c2"><small>Financial insight</small><strong>+18.6%</strong><span>Revenue movement</span></div>
+    <div class="ac-float-card c3"><small>Agent workflow</small><strong>4 agents active</strong><span>Review · Match · Report</span></div>
+   </div>
+  </div>
+ </div><div class="ac-scroll-hint">SCROLL TO EXPLORE</div></section>
+ <section class="ac-section ac-manifesto" id="ac-about"><div class="ac-wrap ac-reveal"><div class="ac-section-kicker">A clearer way to work</div><h2>Accounting is the foundation.<br><em>Intelligence is the advantage.</em></h2><p>Finance teams deserve more than disconnected tools and repetitive processes. ACCFIN AI is designed around the way accounting actually works—structured, controlled, explainable and connected.</p></div></section>
+ <section class="ac-section" id="ac-platform"><div class="ac-wrap">
+  <div class="ac-reveal"><div class="ac-section-kicker">One connected platform</div><h2>Every financial workflow.<br><em>One intelligent flow.</em></h2><p class="ac-section-lead">Move through your finance operations with a unified system built to support the full accounting lifecycle—from transaction capture to reporting and review.</p></div>
+  <div class="ac-feature-grid">
+   <article class="ac-feature ac-reveal"><div class="ac-feature-icon">◈</div><h3>AI Bookkeeping</h3><p>Organise source documents, structure transactions and prepare journal entries with reviewable, traceable steps.</p><span class="ac-index">01 / LEDGER</span></article>
+   <article class="ac-feature ac-reveal"><div class="ac-feature-icon">⌁</div><h3>Financial operations</h3><p>Bring invoices, payables, receivables and reconciliations into a consistent operating workflow.</p><span class="ac-index">02 / OPERATIONS</span></article>
+   <article class="ac-feature ac-reveal"><div class="ac-feature-icon">⌘</div><h3>Agentic workflows</h3><p>Coordinate specialised agents for repeatable finance tasks, with human review at important decision points.</p><span class="ac-index">03 / AGENTS</span></article>
+   <article class="ac-feature ac-reveal"><div class="ac-feature-icon">⌗</div><h3>Tax & compliance</h3><p>Organise tax and VAT workflows, supporting schedules and documentation for professional review.</p><span class="ac-index">04 / COMPLIANCE</span></article>
+   <article class="ac-feature ac-reveal"><div class="ac-feature-icon">◉</div><h3>Financial intelligence</h3><p>Turn structured accounting data into management reports, performance analysis and useful signals.</p><span class="ac-index">05 / INSIGHTS</span></article>
+   <article class="ac-feature ac-reveal"><div class="ac-feature-icon">⟡</div><h3>Controls & audit trail</h3><p>Keep approvals, roles, validation and activity history visible across the finance process.</p><span class="ac-index">06 / GOVERNANCE</span></article>
+  </div>
+ </div></section>
+ <section class="ac-section" id="ac-workflows"><div class="ac-wrap ac-workflow">
+  <div class="ac-reveal"><div class="ac-section-kicker">From source to statement</div><h2>Less busywork.<br><em>More financial clarity.</em></h2><p class="ac-section-lead">A connected process helps your team see what happened, what needs attention and what is ready for approval.</p>
+   <div class="ac-flow-list">
+    <div class="ac-flow-step"><b>01</b><div><strong>Capture & organise</strong><span>Bring invoices, receipts, statements and supporting records into one workflow.</span></div></div>
+    <div class="ac-flow-step"><b>02</b><div><strong>Structure & validate</strong><span>Prepare accounting data, check balances and surface exceptions for review.</span></div></div>
+    <div class="ac-flow-step"><b>03</b><div><strong>Review & approve</strong><span>Keep people in control with clear approval stages and traceable decisions.</span></div></div>
+    <div class="ac-flow-step"><b>04</b><div><strong>Understand & act</strong><span>Use organised financial information to support reports and better decisions.</span></div></div>
+   </div>
+  </div>
+  <div class="ac-workspace-mock ac-reveal"><div class="ac-mock-top"><span class="ac-mock-dots"><i></i><i></i><i></i></span><span>ACCFIN AI / FINANCE WORKSPACE</span><span>● LIVE DEMO</span></div>
+   <div class="ac-mock-screen"><div class="ac-mock-side"><b>ACCFIN AI</b><i style="width:80%"></i><i style="width:60%"></i><i style="width:74%"></i><i style="width:54%"></i><i style="width:68%"></i></div>
+    <div class="ac-mock-main"><div class="ac-mock-title">Financial overview</div><div class="ac-mock-sub">Your finance operations, at a glance</div>
+     <div class="ac-mock-kpis"><div class="ac-mock-kpi"><small>REVENUE</small><strong>$248.6k</strong></div><div class="ac-mock-kpi"><small>EXPENSES</small><strong>$96.2k</strong></div><div class="ac-mock-kpi"><small>NET RESULT</small><strong style="color:#c5a5ff">$152.4k</strong></div></div>
+     <div class="ac-mock-chart"><svg viewBox="0 0 500 110" preserveAspectRatio="none"><defs><linearGradient id="ac-chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a878ff" stop-opacity=".35"/><stop offset="1" stop-color="#a878ff" stop-opacity="0"/></linearGradient></defs><path d="M0 85 C35 78 50 65 80 71 S125 47 160 59 S210 25 250 45 S310 50 340 28 S400 40 430 16 S470 30 500 7 V110 H0Z" fill="url(#ac-chart-fill)"/><path d="M0 85 C35 78 50 65 80 71 S125 47 160 59 S210 25 250 45 S310 50 340 28 S400 40 430 16 S470 30 500 7" fill="none" stroke="#b58aff" stroke-width="2.5"/></svg></div>
+     <div class="ac-mock-row"><span>Journal entries ready for review</span><b>08</b></div><div class="ac-mock-row"><span>Bank transactions matched</span><b>94.2%</b></div><div class="ac-mock-row"><span>Agent workflows completed</span><b>12</b></div>
+    </div>
+   </div>
+  </div>
+ </div></section>
+ <section class="ac-section" id="ac-intelligence"><div class="ac-wrap ac-reveal"><div class="ac-cta-panel"><div class="ac-section-kicker">Your finance workspace starts here</div><h2>Bring your financial work<br><em>into one intelligent space.</em></h2><p>Explore the ACCFIN AI prototype and discover its accounting modules, agent workflows, approvals and reporting tools.</p><div class="ac-actions" style="justify-content:center"><button class="ac-btn primary" data-enter-workspace>Enter ACCFIN AI <span class="arrow">↗</span></button></div></div></div></section>
+ <footer class="ac-footer"><div class="ac-wrap"><div class="ac-footer-top"><div><div class="ac-footer-brand">ACCFIN <span style="color:#b58aff">AI</span></div><p>An accounting and finance-focused agentic workspace concept. Designed to connect financial workflows with intelligent assistance and human oversight.</p></div><div class="ac-footer-links"><a href="#ac-platform">Platform</a><a href="#ac-workflows">Workflows</a><a href="#ac-intelligence">Intelligence</a><a href="#ac-top">Back to top ↑</a></div></div><div class="ac-footer-bottom"><span>© 2026 ACCFIN AI · PROTOTYPE</span><span>DEMO DATA ONLY · NOT CONNECTED TO LIVE ACCOUNTS</span></div></div></footer>
+</div>
+<button id="ac-back-overview" type="button">← Back to ACCFIN overview</button>
+
+
 <aside id="side"></aside>
 <button id="sidebarToggle" type="button" aria-label="Drag to resize sidebar" title="Drag left or right to resize sidebar" aria-expanded="true">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
@@ -2095,6 +2306,44 @@ aside{box-shadow:12px 0 40px rgba(3,29,25,.12);border-right:1px solid rgba(255,2
   });
  }
  bind();new MutationObserver(()=>bind()).observe(document.getElementById('view'),{childList:true,subtree:true});
+})();
+</script>
+
+
+<script id="accfin-reference-redesign-script">
+(()=> {
+ const root=document.getElementById('ac-landing');
+ if(!root)return;
+ const enter=()=>{document.body.classList.add('workspace-open');window.scrollTo({top:0,behavior:'instant'});};
+ const back=()=>{document.body.classList.remove('workspace-open');root.scrollTop=0;};
+ root.querySelectorAll('[data-enter-workspace]').forEach(b=>b.addEventListener('click',enter));
+ document.getElementById('ac-back-overview')?.addEventListener('click',back);
+ const menu=document.getElementById('ac-mobile-menu');
+ menu?.addEventListener('click',()=>{
+   const nav=root.querySelector('.ac-nav');
+   const open=nav.classList.toggle('menu-open');
+   nav.querySelectorAll('a[href^="#"]').forEach(a=>{if(a.classList.contains('ac-brand'))return;a.style.display=open?'block':'';});
+ });
+ const reveal=root.querySelectorAll('.ac-reveal');
+ if('IntersectionObserver'in window){
+   const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.13});
+   reveal.forEach(el=>io.observe(el));
+ }else reveal.forEach(el=>el.classList.add('visible'));
+ const glow=document.getElementById('ac-cursor-glow');
+ const scene=document.getElementById('ac-orb-scene');
+ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(fine){
+   root.addEventListener('pointermove',e=>{
+     if(glow){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';}
+     if(scene){
+       const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+       scene.style.setProperty('--mx',(x*7).toFixed(2)+'deg');scene.style.setProperty('--my',(-y*7).toFixed(2)+'deg');
+     }
+   });
+   root.addEventListener('pointerleave',()=>{if(scene){scene.style.removeProperty('--mx');scene.style.removeProperty('--my');}});
+ }
+ // Keep the landing page keyboard friendly and let Escape return from the app.
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('workspace-open'))back();});
 })();
 </script>
 
