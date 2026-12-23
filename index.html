@@ -618,6 +618,37 @@ html[data-theme=dark] .cb-q,html[data-theme=dark] .cb-in,html[data-theme=dark] .
 @media(max-width:900px){.vx-links{gap:14px}.vx-links a{font-size:10px}.vx-tool-grid{grid-template-columns:repeat(2,1fr)}.vx-agent-layout{gap:30px}.vx-workspace-grid{grid-template-columns:1fr}.vx-workspace-features{display:grid;grid-template-columns:1fr 1fr;column-gap:25px}.vx-workspace-features>.vx-primary{align-self:center}.vx-trust-inner{gap:30px}.vx-faq-layout{gap:35px}}
 @media(max-width:650px){.vx-links.vx-mobile-open{display:flex;position:absolute;top:58px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:0;padding:10px 16px;background:#171725;border:1px solid #ffffff20;border-radius:12px;box-shadow:0 18px 45px #000b}.vx-links.vx-mobile-open a{padding:12px 4px;border-bottom:1px solid #ffffff10;font-size:12px}.vx-container,.vx-hero-inner{width:calc(100% - 30px)}.vx-header{padding:10px 14px}.vx-links,.vx-nav-actions{display:none}.vx-mobile{display:block}.vx-hero{padding-top:65px}.vx-hero h1{font-size:49px;letter-spacing:-3px}.vx-lead{font-size:13px}.vx-hero-actions{flex-direction:column}.vx-hero-actions button{width:100%;max-width:300px}.vx-hero-visual{height:300px}.vx-orbit-one{width:340px;height:150px}.vx-orbit-two{width:390px;height:190px}.vx-core{width:135px;height:135px}.vx-core-mark{font-size:38px}.vx-float{padding:9px;gap:6px}.vx-float-left{left:0;top:17%}.vx-float-right{right:0;top:33%}.vx-float-bottom{left:15%;bottom:5%}.vx-float b{font-size:8px}.vx-float small{font-size:7px}.vx-platform-strip{flex-wrap:wrap;justify-content:center}.vx-platform-strip>span{width:100%;text-align:center}.vx-platform-strip b{font-size:7px}.vx-section,.vx-agent-section,.vx-ecosystem-section,.vx-trust-section,.vx-faq-section{padding:65px 0}.vx-section-head{display:block}.vx-section-head>p{margin-top:15px}.vx-section-head h2,.vx-agent-copy h2,.vx-trust-inner h2,.vx-faq-layout h2{font-size:36px}.vx-tool-grid,.vx-eco-grid{grid-template-columns:1fr}.vx-tool-card{min-height:340px}.vx-agent-layout,.vx-showcase-inner,.vx-trust-inner,.vx-faq-layout{grid-template-columns:1fr;gap:35px}.vx-agent-canvas{padding:14px}.vx-canvas-node{width:160px}.vx-canvas-branches .vx-canvas-node b{font-size:9px}.vx-workspace-preview{min-height:310px}.vx-preview-sidebar{width:88px;padding:15px 8px;font-size:8px}.vx-preview-main{margin-left:88px;padding:15px 10px}.vx-preview-stats{gap:5px}.vx-preview-stats div{padding:8px}.vx-preview-stats b{font-size:17px}.vx-preview-board{grid-template-columns:1fr}.vx-preview-team{display:none}.vx-workspace-features{display:block}.vx-showcase-orbit{transform:scale(.85);margin:-20px 0}.vx-trust-grid{gap:8px}.vx-trust-grid article{padding:15px}.vx-footer-top{grid-template-columns:1fr 1fr}.vx-footer-top>div:first-child{grid-column:1/-1}.vx-footer-bottom{display:block;line-height:2.2}.vx-footer-bottom span{display:block}}
 @media(prefers-reduced-motion:reduce){#ac-landing.vx-site *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ACCFIN AI editorial mega-footer — inspired by the reference layout */
+.vx-footer-dark{position:relative;isolation:isolate;overflow:hidden;background:#08090d!important;color:#f5f5f7!important;padding:82px 0 24px!important;border-top:1px solid rgba(255,255,255,.08)}
+.vx-footer-dark:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 78% 5%,rgba(93,55,205,.13),transparent 42%),linear-gradient(180deg,#0a0b10 0%,#08090d 70%)}
+.vx-footer-inner{width:min(1240px,calc(100% - 64px));margin:0 auto;position:relative}
+.vx-footer-directory{display:grid;grid-template-columns:minmax(240px,.9fr) 2fr;gap:9%;position:relative;z-index:2;padding-bottom:76px}
+.vx-footer-brand{display:inline-flex;align-items:center;gap:13px;color:#fff!important;text-decoration:none;font-size:22px;font-weight:800;letter-spacing:.09em}
+.vx-footer-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#7251ed,#3d28a8);font-size:22px;color:#fff;box-shadow:0 8px 28px rgba(99,70,220,.25)}
+.vx-footer-ai{color:#a995ff}
+.vx-footer-tagline{font-size:19px;line-height:1.45;font-weight:650;color:#fff;margin:28px 0 12px}
+.vx-footer-note{max-width:300px;color:#8f909b;font-size:13px;line-height:1.8;margin:0 0 26px}
+.vx-footer-contact{display:inline-flex;gap:18px;align-items:center;color:#c2b5ff!important;text-decoration:none;font-size:13px;font-weight:650;border-bottom:1px solid rgba(174,153,255,.4);padding-bottom:9px}
+.vx-footer-contact span,.vx-footer-group button span{font-size:17px}
+.vx-footer-links{display:grid;grid-template-columns:repeat(3,minmax(130px,1fr));gap:34px;padding-top:5px}
+.vx-footer-group{display:flex;flex-direction:column;align-items:flex-start;gap:15px}
+.vx-footer-group h4{font-size:11px;letter-spacing:.16em;color:#777987;margin:0 0 9px;font-weight:750}
+.vx-footer-group a,.vx-footer-group button{font:inherit;font-size:13px;line-height:1.5;color:#c3c4cc!important;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;text-align:left;transition:color .2s,transform .2s}
+.vx-footer-group a:hover,.vx-footer-group button:hover{color:#fff!important;transform:translateX(3px)}
+.vx-footer-wordmark{position:relative;z-index:1;white-space:nowrap;font-size:clamp(72px,15.1vw,198px);line-height:.82;font-weight:850;letter-spacing:-.085em;color:rgba(116,107,155,.17);padding:3px 0 25px;user-select:none}
+.vx-footer-orbit{height:90px;position:absolute;z-index:0;left:-8%;right:-8%;top:57%;border-top:1px solid rgba(169,154,232,.28);border-radius:50% 50% 0 0/100% 100% 0 0;transform:rotate(-2.7deg);pointer-events:none}
+.vx-footer-legal{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.13);padding:23px 0 15px;display:flex;align-items:center;justify-content:space-between;gap:22px;color:#777985;font-size:12px}
+.vx-footer-legal-links{display:flex;gap:22px}
+.vx-footer-legal a{color:#9698a3!important;text-decoration:none}
+.vx-footer-legal a:hover{color:#fff!important}
+.vx-footer-socials{display:flex;gap:9px}
+.vx-footer-socials a{width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.17);border-radius:50%;font-size:12px;font-weight:750;color:#c9c6d8!important}
+.vx-footer-socials a:hover{background:#6243d5;border-color:#6243d5}
+.vx-footer-disclaimer{font-size:10px;line-height:1.5;color:#555762}
+@media(max-width:760px){.vx-footer-dark{padding:55px 0 20px!important}.vx-footer-inner{width:calc(100% - 36px)}.vx-footer-directory{grid-template-columns:1fr;gap:42px;padding-bottom:54px}.vx-footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 22px}.vx-footer-wordmark{font-size:18vw;padding-bottom:18px}.vx-footer-orbit{top:66%;height:55px}.vx-footer-legal{align-items:flex-start;flex-direction:column;gap:16px}.vx-footer-legal-links{flex-wrap:wrap;gap:16px}.vx-footer-socials{position:absolute;right:0;bottom:17px}}
+@media(max-width:420px){.vx-footer-links{grid-template-columns:1fr 1fr}.vx-footer-group a,.vx-footer-group button{font-size:12px}.vx-footer-wordmark{font-size:17vw}}
+
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -837,22 +868,70 @@ body.workspace-open #ac-back-overview{display:block}
 @media(max-width:700px){.of-top{padding:0 11px;height:56px}.of-live{display:none}.of-layout{grid-template-columns:58px minmax(0,1fr)}.of-side{padding:12px 5px}.of-side h4,.of-nav .of-nav-text,.of-side-card{display:none}.of-nav{justify-content:center;padding:12px 4px;font-size:16px}.of-main{padding:13px 10px}.of-office-map{min-height:560px}.of-reception{left:3%;top:9%;width:42%;height:23%}.of-meeting{right:3%;top:9%;width:48%;height:29%}.of-workarea{left:3%;top:36%;width:94%;height:31%}.of-break{left:3%;bottom:5%;width:42%;height:24%}.of-records{right:3%;bottom:5%;width:48%;height:24%}.of-corridor{display:none}.of-head{flex-direction:column}.of-calendar{grid-template-columns:1fr 1fr}.of-dept-grid{grid-template-columns:1fr}}
 body.of-open{overflow:hidden!important}
 </style>
+
+<style id="accfin-master-brief-overrides">
+.vx-section[id],#vx-about{scroll-margin-top:90px}.vx-eyebrow{display:inline-block;color:#a995f7;font-size:10px;letter-spacing:.16em;font-weight:800;margin-bottom:14px}.vx-eco-grid article,.vx-tool-grid article{border:1px solid #ffffff18;background:linear-gradient(145deg,#171725,#10111b);border-radius:15px;padding:23px;min-height:170px}.vx-eco-grid article span,.vx-tool-grid article>span{font-size:9px;letter-spacing:.14em;color:#a995f7}.vx-eco-grid article h3,.vx-tool-grid article h3{font-size:18px;margin:14px 0 8px}.vx-eco-grid article p,.vx-tool-grid article p{font-size:12px;color:#a7a9b9;line-height:1.7}.vx-section-head h2 span{color:#b8a2ff}.vx-footer-social{display:flex;gap:9px;margin-top:12px}.vx-footer-social a{width:31px;height:31px;border:1px solid #ffffff24;border-radius:50%;display:grid;place-items:center;color:#d8d4e8;font-size:11px;font-weight:800}.of-side{scrollbar-width:thin}.of-side h4:not(:first-child){margin-top:22px}.of-layout{grid-template-columns:220px minmax(0,1fr) 275px}.of-main{scrollbar-width:thin}.of-screen .of-kpis{max-width:720px}.of-task-form select{color:#fff;background:#0b0911;border:1px solid #423451;border-radius:8px;padding:8px;font-size:10px;min-width:150px}@media(max-width:1050px){.of-layout{grid-template-columns:190px minmax(0,1fr)}.of-right{display:none}}@media(max-width:650px){.of-layout{grid-template-columns:1fr}.of-side{display:flex;gap:4px;overflow:auto;border-right:0;border-bottom:1px solid var(--of-line);padding:7px}.of-side h4,.of-side-card{display:none}.of-nav{white-space:nowrap;width:auto;flex:none;padding:9px}.of-nav-text{font-size:10px}.of-main{padding:14px}.of-calendar{grid-template-columns:repeat(2,1fr)}.of-dept-grid{grid-template-columns:1fr}.of-top{padding:0 10px}.of-live{display:none}}
+</style>
+
+<style id="accfin-3d-company-css">
+.ac3d-shell{margin:18px 0 24px;border:1px solid rgba(150,166,205,.2);border-radius:18px;overflow:hidden;background:#101725;box-shadow:0 22px 70px rgba(0,0,0,.22)}
+.ac3d-toolbar{height:auto;min-height:54px;padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#121c2d;color:#e9f1ff;font-size:11px;letter-spacing:.07em}.ac3d-toolbar small{color:#8495ae}.ac3d-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#47e1ad;box-shadow:0 0 12px #47e1ad;margin-right:7px}.ac3d-tools{display:flex;gap:7px;flex-wrap:wrap}.ac3d-tools button,.ac3d-interact button,.ac3d-nearby button{border:1px solid #40516b;background:#1b2a40;color:#eaf2ff;border-radius:8px;padding:8px 11px;font-size:10px;cursor:pointer}.ac3d-tools button:hover,.ac3d-interact button:hover,.ac3d-nearby button:hover{background:#284466}
+.ac3d-stage{height:510px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#40536a,#151e2e 70%);isolation:isolate}.ac3d-stage canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}.ac3d-hud{position:absolute;z-index:2;pointer-events:none;color:#e9f2ff;font-size:10px}.ac3d-hud-top{top:13px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px}.ac3d-hud-top span,.ac3d-room-tag,.ac3d-alert,.ac3d-nearby,.ac3d-interact{background:rgba(12,21,35,.83);border:1px solid rgba(180,205,235,.18);backdrop-filter:blur(12px);border-radius:10px;padding:9px 12px}.ac3d-room-tag{position:absolute;left:14px;bottom:15px;color:#b8d4ff;font-size:9px;letter-spacing:.12em}.ac3d-alert{position:absolute;right:14px;top:52px;width:min(260px,44%);color:#f4f7ff;display:grid;gap:5px;font-size:10px}.ac3d-alert span{color:#7ee6c1;font-size:8px;letter-spacing:.14em}.ac3d-alert small{color:#a7b5c9}.ac3d-nearby{position:absolute;right:14px;bottom:15px;width:220px;color:#eef5ff;display:grid;gap:5px;font-size:10px}.ac3d-nearby span{color:#aab9cd}.ac3d-nearby button{justify-self:start;margin-top:3px}.ac3d-controls{position:absolute;left:14px;top:55px;display:grid;gap:5px;color:#dce8fa;font-size:9px;pointer-events:none}.ac3d-controls div{display:flex;align-items:center;gap:4px}.ac3d-controls kbd{border:1px solid #7d8ca1;background:#17263a;border-radius:4px;padding:3px 5px;font:9px monospace}.ac3d-controls small{color:#a5b4c8;margin-left:4px}.ac3d-interact{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,85%);color:#eef5ff;text-align:center;z-index:4}.ac3d-interact.show{display:block}.ac3d-interact p{color:#b6c4d7;line-height:1.6;font-size:11px}.ac3d-mobile-pad{display:none;position:absolute;left:14px;bottom:62px;z-index:3;gap:5px}.ac3d-mobile-pad div{display:flex;gap:5px}.ac3d-mobile-pad button{width:36px;height:36px;border:1px solid #71839d;background:rgba(15,28,45,.8);color:white;border-radius:9px;font-size:16px;touch-action:none}.ac3d-foot{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;color:#899bb3;background:#121c2d;font-size:9px}.ac3d-stage.night{background:#0b1220}.of-office-map{margin-top:14px}.ac3d-fallback{padding:18px;color:#eaf2ff}
+@media(max-width:700px){.ac3d-stage{height:460px}.ac3d-toolbar{align-items:flex-start;flex-direction:column}.ac3d-hud-top{font-size:8px}.ac3d-alert{width:185px;top:72px;right:9px;padding:7px;font-size:9px}.ac3d-controls{top:72px;left:9px}.ac3d-nearby{right:9px;bottom:10px;width:165px;padding:7px}.ac3d-room-tag{left:9px;bottom:12px;font-size:8px}.ac3d-mobile-pad{display:grid}.ac3d-foot{font-size:8px;flex-direction:column}.ac3d-tools button{padding:7px 9px}}
+</style>
+
+<style id="accfin-final-footer-team-overrides">
+
+/* Final overrides: ensure the redesigned footer is visibly applied */
+#vx-footer.vx-footer-dark{display:block!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#08090d!important;color:#f5f5f7!important;padding:82px 0 24px!important;border-top:1px solid rgba(255,255,255,.12)!important;margin-top:0!important}
+#vx-footer .vx-footer-inner{width:min(1240px,calc(100% - 64px))!important;margin:0 auto!important;position:relative!important}
+#vx-footer .vx-footer-directory{display:grid!important;grid-template-columns:minmax(240px,.9fr) 2fr!important;gap:9%!important;padding-bottom:76px!important;position:relative!important;z-index:2!important}
+#vx-footer .vx-footer-links{display:grid!important;grid-template-columns:repeat(3,minmax(130px,1fr))!important;gap:34px!important}
+#vx-footer .vx-footer-group{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:15px!important}
+#vx-footer .vx-footer-group h4{font-size:11px!important;letter-spacing:.16em!important;color:#777987!important;margin:0 0 9px!important}
+#vx-footer .vx-footer-group a,#vx-footer .vx-footer-group button{font-size:13px!important;line-height:1.5!important;color:#c3c4cc!important;text-decoration:none!important;background:none!important;border:0!important;padding:0!important}
+#vx-footer .vx-footer-wordmark{display:block!important;white-space:nowrap!important;font-size:clamp(72px,15.1vw,198px)!important;line-height:.82!important;font-weight:850!important;letter-spacing:-.085em!important;color:rgba(116,107,155,.23)!important;padding:3px 0 25px!important}
+#vx-footer .vx-footer-legal{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:22px!important;border-top:1px solid rgba(255,255,255,.15)!important;padding:23px 0 15px!important;color:#888995!important;font-size:12px!important}
+#vx-footer .vx-footer-socials{display:flex!important;gap:9px!important}
+#vx-footer .vx-footer-socials a{width:29px!important;height:29px!important;display:grid!important;place-items:center!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:50%!important;color:#d4d0e2!important}
+.vx-team-section{padding-top:92px!important;padding-bottom:96px!important;background:linear-gradient(180deg,rgba(91,66,174,.045),transparent 75%)}
+.vx-team-leadership{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
+.vx-team-person{position:relative;padding:27px;border:1px solid var(--vx-line,rgba(120,120,140,.22));border-radius:18px;background:var(--vx-card,rgba(255,255,255,.035));min-height:230px}
+.vx-team-avatar{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#6549d5,#28204c);color:#fff;font-size:14px;font-weight:800;letter-spacing:.08em;margin-bottom:23px;box-shadow:0 10px 30px rgba(75,52,170,.22)}
+.vx-team-label{font-size:10px;letter-spacing:.15em;font-weight:800;color:#8d79df}
+.vx-team-person h3{font-size:19px;margin:8px 0}
+.vx-team-person p{font-size:13px;line-height:1.7;color:var(--vx-muted,#999);margin:0 0 18px}
+.vx-team-status{font-size:11px;color:#a99ae9;border:1px solid rgba(137,112,220,.35);padding:5px 10px;border-radius:20px}
+.vx-team-departments-head{margin:62px 0 22px}
+.vx-team-departments-head h3{font-size:25px;margin:9px 0 0}
+.vx-team-departments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vx-team-departments article{display:flex;gap:15px;align-items:flex-start;padding:21px;border:1px solid var(--vx-line,rgba(120,120,140,.2));border-radius:14px;background:var(--vx-card,rgba(255,255,255,.025))}
+.vx-team-dept-icon{flex:0 0 36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(102,77,204,.13);color:#9b88ef;font-size:11px;font-weight:800}
+.vx-team-departments h4{margin:1px 0 6px;font-size:14px}
+.vx-team-departments p{margin:0;color:var(--vx-muted,#999);font-size:12px;line-height:1.6}
+.vx-team-cta{margin-top:24px;padding:22px 25px;border-radius:16px;background:linear-gradient(100deg,rgba(90,64,190,.17),rgba(6,182,212,.07));border:1px solid rgba(123,100,210,.24);display:flex;justify-content:space-between;align-items:center;gap:18px}
+.vx-team-cta div{display:flex;flex-direction:column;gap:5px}.vx-team-cta strong{font-size:15px}.vx-team-cta span{font-size:12px;color:var(--vx-muted,#999)}
+.vx-team-cta>a{color:#b6a7ff!important;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+@media(max-width:760px){#vx-footer .vx-footer-inner{width:calc(100% - 36px)!important}#vx-footer .vx-footer-directory{grid-template-columns:1fr!important;gap:40px!important;padding-bottom:48px!important}#vx-footer .vx-footer-links{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 18px!important}#vx-footer .vx-footer-wordmark{font-size:17vw!important}#vx-footer .vx-footer-legal{align-items:flex-start!important;flex-direction:column!important;gap:14px!important}.vx-team-leadership{grid-template-columns:1fr}.vx-team-departments{grid-template-columns:1fr 1fr}.vx-team-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.vx-team-departments{grid-template-columns:1fr}}
+
+</style>
 </head><body>
 
 <div id="ac-landing" class="vx-site" aria-label="ACCFIN AI finance platform">
  <div class="vx-ambient vx-a1"></div><div class="vx-ambient vx-a2"></div>
  <header class="vx-header"><nav class="vx-nav">
   <a class="vx-logo" href="#ac-top"><span class="vx-logo-icon">A</span><span>ACCFIN<span class="vx-accent">.AI</span></span></a>
-  <div class="vx-links"><a href="#vx-tools">Platform</a><a href="#vx-agents">AI Agents</a><a href="#vx-workspace">Workspace</a><a href="#vx-ecosystem">Ecosystem</a><a href="#vx-trust">Security</a></div>
+  <div class="vx-links"><a href="#vx-tools">Platform</a><a href="#vx-agents">AI Workforce</a><a href="#vx-workspace">Virtual Office</a><a href="#vx-solutions">Solutions</a><a href="#vx-innovation">Innovation</a><a href="#vx-trust">Trust</a><a href="#vx-pricing">Pricing</a></div>
   <div class="vx-nav-actions"><button class="vx-login" data-enter-workspace>Log in</button><button class="vx-nav-cta" data-enter-workspace>Open workspace <span>↗</span></button></div>
   <button class="vx-mobile" id="ac-mobile-menu" aria-label="Open navigation">☰</button>
  </nav></header>
  <main>
   <section class="vx-hero" id="ac-top"><div class="vx-hero-inner">
    <div class="vx-kicker"><i></i> THE AGENTIC FINANCE OPERATING SYSTEM</div>
-   <h1>One workspace.<br><span>Every financial workflow.</span></h1>
-   <p class="vx-lead">Meet the intelligent operating layer for accounting and finance. Bring your people, processes, financial data and AI agents together — from daily bookkeeping to strategic decisions.</p>
-   <div class="vx-hero-actions"><button class="vx-primary" data-enter-workspace>Explore ACCFIN AI <b>↗</b></button><button class="vx-secondary" data-open-flow><span class="vx-play">▶</span> See how workflows connect</button></div>
+   <h1>Your entire finance company.<br><span>One intelligent platform.</span></h1>
+   <p class="vx-lead">Create your virtual finance office, organize departments, coordinate human professionals and specialized AI employees, serve clients, and operate your accounting business in one connected environment.</p>
+   <div class="vx-hero-actions"><button class="vx-primary" data-enter-workspace>Explore the Virtual Office <b>↗</b></button><button class="vx-secondary" data-open-flow><span class="vx-play">▶</span> Experience ACCFIN AI</button></div>
    <div class="vx-social-proof"><div class="vx-avatar-stack"><span>F</span><span>A</span><span>⌁</span><span>+</span></div><div><b>Built for modern finance teams</b><small>One connected environment for people and intelligent agents</small></div></div>
    <div class="vx-hero-visual">
     <div class="vx-orbit vx-orbit-one"></div><div class="vx-orbit vx-orbit-two"></div>
@@ -903,7 +982,70 @@ body.of-open{overflow:hidden!important}
    <details><summary>Can AI agents complete financial work without review?<span>＋</span></summary><p>The product direction emphasizes human oversight, review and approval for important financial actions. The current demo does not execute live financial transactions.</p></details>
   </div></div></section>
  </main>
- <footer class="vx-footer"><div class="vx-container"><div class="vx-footer-top"><div><a class="vx-logo" href="#ac-top"><span class="vx-logo-icon">A</span><span>ACCFIN<span class="vx-accent">.AI</span></span></a><p>The Agentic Finance OS concept.<br>One connected workspace for accounting and finance.</p></div><div><b>Platform</b><a href="#vx-tools">Capabilities</a><a href="#vx-agents">AI Agents</a><a href="#vx-workspace">Workspace</a></div><div><b>Explore</b><a href="#vx-ecosystem">Ecosystem</a><a href="#vx-trust">Trust & control</a><button data-open-flow>Workflow demo</button></div><div><b>Get started</b><button data-enter-workspace>Open workspace ↗</button><a href="#ac-top">Back to top ↑</a></div></div><div class="vx-footer-bottom"><span>© 2026 ACCFIN AI · PRODUCT PROTOTYPE</span><span>SAMPLE DATA · NOT CONNECTED TO LIVE FINANCIAL ACCOUNTS</span></div></div></footer>
+ <section class="vx-section" id="vx-solutions"><div class="vx-container"><div class="vx-section-head"><div><span class="vx-eyebrow">BUILT AROUND YOUR BUSINESS</span><h2>One operating system.<br><span>Different ways to work.</span></h2></div><p>Start with the structure you need today. Expand your virtual finance company as your clients, team and operations grow.</p></div><div class="vx-eco-grid"><article><span>01 / PRACTICES</span><h3>Accounting & bookkeeping firms</h3><p>Organize clients, engagements, departments, delivery workflows, reviews and AI-assisted work in one practice environment.</p></article><article><span>02 / BUSINESS</span><h3>SMEs & startups</h3><p>Build a virtual finance department with document control, task ownership, reporting and approval routines.</p></article><article><span>03 / CORPORATE</span><h3>Corporate finance teams</h3><p>Coordinate finance operations, management reporting, close activities, budgets and internal controls.</p></article><article><span>04 / PROFESSIONALS</span><h3>Independent professionals</h3><p>Run a lean digital practice, manage client work and bring specialist AI assistance into repeatable processes.</p></article></div></div></section>
+ <section class="vx-section" id="vx-innovation"><div class="vx-container"><div class="vx-section-head"><div><span class="vx-eyebrow">THE ROAD AHEAD</span><h2>Designed for today.<br><span>Built to evolve.</span></h2></div><p>These are future product directions, not features represented as currently live.</p></div><div class="vx-tool-grid"><article class="vx-tool-card"><span>FUTURE CONCEPT 01</span><h3>Digital Finance Firm Twin</h3><p>Model workload, capacity, service delivery and operating costs across a digital representation of the firm.</p></article><article class="vx-tool-card"><span>FUTURE CONCEPT 02</span><h3>Continuous Finance Operations</h3><p>Monitor authorized finance data for exceptions and route findings for professional review.</p></article><article class="vx-tool-card"><span>FUTURE CONCEPT 03</span><h3>Agent-to-Agent Network</h3><p>Enable permissioned handoffs between specialist agents with traceable actions and human oversight.</p></article><article class="vx-tool-card"><span>FUTURE CONCEPT 04</span><h3>Business Simulation Room</h3><p>Explore staffing, workload and cost scenarios before changing real operations.</p></article></div></div></section>
+ <section class="vx-section" id="vx-pricing"><div class="vx-container"><div class="vx-section-head"><div><span class="vx-eyebrow">FLEXIBLE BY DESIGN</span><h2>A workspace that can<br><span>grow with your operation.</span></h2></div><p>Pricing will be introduced after validating infrastructure costs, AI usage, onboarding needs and customer economics. No unverified prices or savings claims.</p></div><div class="vx-eco-grid"><article><h3>Solo</h3><p>For independent accountants and bookkeepers.</p></article><article><h3>Professional</h3><p>For growing practices and specialist teams.</p></article><article><h3>Accounting Practice</h3><p>For firms managing multiple clients and departments.</p></article><article><h3>Business Finance</h3><p>For SMEs and internal finance teams.</p></article></div></div></section>
+ <section class="vx-section" id="vx-about"><div class="vx-container"><div class="vx-section-head"><div><span class="vx-eyebrow">OUR MISSION</span><h2>Accounting is the foundation.<br><span>Operating intelligence is the future.</span></h2></div><p>ACCFIN AI is a finance-first virtual company operating system concept. We aim to make it simpler to create, manage and scale accounting and finance operations—while keeping professionals accountable and in control.</p></div></div></section>
+
+
+ <section class="vx-section vx-team-section" id="vx-team">
+  <div class="vx-container">
+   <div class="vx-section-head">
+    <div><span class="vx-eyebrow">THE PEOPLE & TEAMS</span><h2>Great finance work<br><span>is built by great teams.</span></h2></div>
+    <p>ACCFIN AI brings people, specialist departments and AI colleagues into one coordinated virtual company. Every team has clear ownership, shared workflows and human oversight.</p>
+   </div>
+   <div class="vx-team-leadership">
+    <article class="vx-team-person"><div class="vx-team-avatar">CEO</div><span class="vx-team-label">FOUNDING TEAM</span><h3>Founder & CEO</h3><p>Vision, strategy, customer discovery and the direction of the ACCFIN AI virtual company.</p><span class="vx-team-status">Leadership</span></article>
+    <article class="vx-team-person"><div class="vx-team-avatar">CTO</div><span class="vx-team-label">FOUNDING TEAM</span><h3>Technology & Product</h3><p>Platform architecture, engineering, AI systems, integrations and product experience.</p><span class="vx-team-status">Technology</span></article>
+    <article class="vx-team-person"><div class="vx-team-avatar">COO</div><span class="vx-team-label">FOUNDING TEAM</span><h3>Operations & Growth</h3><p>Operating processes, team coordination, partnerships and delivery excellence.</p><span class="vx-team-status">Operations</span></article>
+   </div>
+   <div class="vx-team-departments-head"><span class="vx-eyebrow">INSIDE THE VIRTUAL COMPANY</span><h3>One company. Specialist teams.</h3></div>
+   <div class="vx-team-departments">
+    <article><span class="vx-team-dept-icon">01</span><div><h4>Accounting & Bookkeeping</h4><p>Journals, ledgers, reconciliations and month-end close.</p></div></article>
+    <article><span class="vx-team-dept-icon">02</span><div><h4>Tax & Compliance</h4><p>Tax preparation, VAT workflows, deadlines and review.</p></div></article>
+    <article><span class="vx-team-dept-icon">03</span><div><h4>Client Services</h4><p>Onboarding, document requests, communication and delivery.</p></div></article>
+    <article><span class="vx-team-dept-icon">04</span><div><h4>Finance & Analysis</h4><p>Reporting, budgets, forecasting and decision support.</p></div></article>
+    <article><span class="vx-team-dept-icon">05</span><div><h4>People & Operations</h4><p>Roles, responsibilities, schedules and team performance.</p></div></article>
+    <article><span class="vx-team-dept-icon">06</span><div><h4>AI Workforce</h4><p>Specialist agents supporting approved tasks with human review.</p></div></article>
+   </div>
+   <div class="vx-team-cta"><div><strong>Your team, one shared workspace.</strong><span>Bring your people, clients and AI colleagues together.</span></div><a href="#vx-workspace">Explore the virtual company <span>↗</span></a></div>
+  </div>
+ </section>
+ <footer class="vx-footer vx-footer-dark" id="vx-footer">
+  <div class="vx-footer-inner">
+   <div class="vx-footer-directory">
+    <div class="vx-footer-brandcol">
+     <a class="vx-footer-brand" href="#ac-top" aria-label="ACCFIN AI home">
+      <span class="vx-footer-mark">A</span><span>ACCFIN<span class="vx-footer-ai">.AI</span></span>
+     </a>
+     <p class="vx-footer-tagline">Your entire finance company.<br>One intelligent platform.</p>
+     <p class="vx-footer-note">A connected digital workplace for accounting and finance teams, clients and AI specialists.</p>
+     <a class="vx-footer-contact" href="mailto:hello@accfinai.com">Let's build the future of finance <span>↗</span></a>
+    </div>
+    <div class="vx-footer-links">
+     <div class="vx-footer-group"><h4>PLATFORM</h4>
+      <a href="#vx-tools">Platform overview</a><a href="#vx-workspace">Virtual company</a><a href="#vx-agents">AI workforce</a><a href="#vx-workspace">Client workspace</a><a href="#vx-innovation">Company brain</a>
+     </div>
+     <div class="vx-footer-group"><h4>EXPLORE</h4>
+      <a href="#vx-solutions">Solutions</a><a href="#vx-team">Our teams</a><a href="#vx-innovation">Innovation lab</a><a href="#vx-pricing">Pricing approach</a><a href="#vx-trust">Security & governance</a><a href="#vx-team">Teams</a><a href="#vx-about">About ACCFIN AI</a>
+     </div>
+     <div class="vx-footer-group"><h4>WORK WITH US</h4>
+      <a href="#ac-top">Contact</a><a href="#ac-top">Partnerships</a><a href="#ac-top">Careers</a><button type="button" data-open-flow>Explore the demo <span>↗</span></button><button type="button" data-enter-workspace>Open workspace <span>↗</span></button>
+     </div>
+    </div>
+   </div>
+   <div class="vx-footer-wordmark" aria-hidden="true">ACCFIN AI</div>
+   <div class="vx-footer-orbit" aria-hidden="true"></div>
+   <div class="vx-footer-legal">
+    <span>© 2026 ACCFIN AI. All rights reserved.</span>
+    <span class="vx-footer-legal-links"><a href="#vx-trust">Privacy</a><a href="#vx-trust">Terms</a><a href="#vx-trust">Security</a><a href="#ac-top">Accessibility</a></span>
+    <span class="vx-footer-socials" aria-label="Social links not configured">
+     <a href="#ac-top" aria-label="LinkedIn">in</a><a href="#ac-top" aria-label="Facebook">f</a><a href="#ac-top" aria-label="Instagram">◎</a><a href="#ac-top" aria-label="YouTube">▶</a>
+    </span>
+   </div>
+   <div class="vx-footer-disclaimer">Product concept and interactive demonstration. Features shown with sample data may require backend services and integrations.</div>
+  </div>
+ </footer>
 </div>
 
 <section id="ac-flow-demo" aria-label="ACCFIN finance workflow explorer">
@@ -947,10 +1089,34 @@ body.of-open{overflow:hidden!important}
    <button class="of-nav" data-of-screen="calendar"><span>▦</span><span class="of-nav-text">Schedule</span></button>
    <button class="of-nav" data-of-screen="departments"><span>◈</span><span class="of-nav-text">Departments</span></button>
    <button class="of-nav" data-of-screen="directory"><span>♙</span><span class="of-nav-text">People directory</span></button>
+   <h4>COMPANY OPERATIONS</h4>
+   <button class="of-nav" data-of-screen="genesis"><span>⌂</span><span class="of-nav-text">Company Genesis</span></button>
+   <button class="of-nav" data-of-screen="clients"><span>▤</span><span class="of-nav-text">Clients & CRM</span></button>
+   <button class="of-nav" data-of-screen="documents"><span>▧</span><span class="of-nav-text">Documents</span></button>
+   <button class="of-nav" data-of-screen="agents"><span>✦</span><span class="of-nav-text">AI Workforce</span></button>
+   <button class="of-nav" data-of-screen="brain"><span>◉</span><span class="of-nav-text">Company Brain</span></button>
+   <button class="of-nav" data-of-screen="finance"><span>▥</span><span class="of-nav-text">Accounting Centre</span></button>
+   <button class="of-nav" data-of-screen="approvals"><span>✓</span><span class="of-nav-text">Approvals & Reviews</span></button>
+   <button class="of-nav" data-of-screen="control"><span>⌘</span><span class="of-nav-text">Finance Control Centre</span></button>
+   <button class="of-nav" data-of-screen="factory"><span>⚙</span><span class="of-nav-text">Agent Factory</span></button>
+   <button class="of-nav" data-of-screen="settings"><span>⚙</span><span class="of-nav-text">Company Settings</span></button>
    <div class="of-side-card"><small>OFFICE STATUS</small><strong>Open · 09:00–18:00</strong><small>Dhaka time · Sample office clock</small></div>
   </aside>
   <main class="of-main">
-   <section class="of-screen active" id="of-screen-floor"><div class="of-head"><div><h1>Office floor</h1><p>Explore the ACCFIN AI accounting office. Select a colleague or room to interact.</p></div><div class="of-people"><i></i> 6 online · 2 away</div></div>
+   <section class="of-screen active" id="of-screen-floor"><div class="of-head"><div><h1>Office floor</h1><p>Walk through your ACCFIN AI virtual company, visit departments and approach colleagues or AI specialists.</p></div><div class="of-people"><i></i> 6 online · 2 away</div></div>
+    <div class="ac3d-shell" id="ac3d-shell">
+     <div class="ac3d-toolbar"><div><span class="ac3d-live-dot"></span><b>ACCFIN VIRTUAL COMPANY</b><small> · INTERACTIVE 3D OFFICE</small></div><div class="ac3d-tools"><button id="ac3d-view">Third person</button><button id="ac3d-time">☾ Night mode</button><button id="ac3d-floor">Go upstairs ↑</button></div></div>
+     <div class="ac3d-stage" id="ac3d-stage"><canvas id="ac3d-canvas" aria-label="Interactive 3D ACCFIN AI virtual office"></canvas>
+      <div class="ac3d-hud ac3d-hud-top"><span>● <b>8</b> colleagues online</span><span>2 floors · 8 rooms · AI workforce</span></div>
+      <div class="ac3d-room-tag" id="ac3d-room-tag">RECEPTION · GROUND FLOOR</div>
+      <div class="ac3d-alert" id="ac3d-alert"><span>✦ BUSINESS ALERT</span><b>New client document received</b><small>Assigned to Accounts & Bookkeeping · just now</small></div>
+      <div class="ac3d-nearby" id="ac3d-nearby"><b>Nearby colleague</b><span id="ac3d-nearby-name">Walk closer to someone to interact</span><button id="ac3d-talk">Talk · E</button></div>
+      <div class="ac3d-controls"><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <small>Move</small></div><div><kbd>Q</kbd><kbd>E</kbd> <small>Interact</small></div><div><kbd>Mouse</kbd> <small>Look around</small></div></div>
+      <div class="ac3d-mobile-pad"><button data-move="forward">↑</button><div><button data-move="left">←</button><button data-move="back">↓</button><button data-move="right">→</button></div></div>
+      <div class="ac3d-interact" id="ac3d-interact"><b id="ac3d-interact-title">Welcome to ACCFIN AI</b><p id="ac3d-interact-copy">Walk around the office. Visit a department, approach a colleague or meet an AI specialist.</p><button id="ac3d-interact-close">Got it</button></div>
+     </div>
+     <div class="ac3d-foot"><span>Demo environment · sample people and business events</span><span>Click the scene, then use WASD or the on-screen controls</span></div>
+    </div>
     <div class="of-office-map" id="of-map"><div class="of-map-label">FLOOR 04 · FINANCE & ACCOUNTING OPERATIONS</div>
      <div class="of-room of-reception selected" data-room="Reception"><b>01 · Reception</b><small>Front desk & visitor check-in</small><div class="furniture"><span class="of-furn">DESK</span><span class="of-furn">CHAIR</span></div></div>
      <div class="of-room of-workarea" data-room="Accounts floor"><b>02 · Accounts & Finance Floor</b><small>Bookkeeping · AP/AR · Reporting</small><div class="furniture"><span class="of-desk"></span><span class="of-desk"></span><span class="of-desk"></span></div></div>
@@ -967,6 +1133,16 @@ body.of-open{overflow:hidden!important}
    <section class="of-screen" id="of-screen-calendar"><div class="of-head"><div><h1>Office schedule</h1><p>A sample daily schedule for a finance and accounting firm.</p></div></div><div class="of-panel"><h3>Today's schedule · Dhaka</h3><div class="of-calendar"><div class="of-event"><small>09:00</small><b>Office opens</b><small>Check inbox & priorities</small></div><div class="of-event"><small>10:00</small><b>Client work</b><small>Bookkeeping & reconciliations</small></div><div class="of-event"><small>12:30</small><b>Lunch break</b><small>Team break</small></div><div class="of-event"><small>14:00</small><b>Compliance work</b><small>Tax & VAT review</small></div><div class="of-event"><small>17:30</small><b>Daily wrap-up</b><small>Handover & timesheets</small></div></div></div></section>
    <section class="of-screen" id="of-screen-departments"><div class="of-head"><div><h1>Departments</h1><p>Explore how a real accounting and finance firm can organise its teams.</p></div></div><div class="of-dept-grid"><article class="of-dept"><small>DEPT 01</small><b>Accounts & Bookkeeping</b><p>Transaction entry, journals, general ledger, month-end close and financial statements.</p></article><article class="of-dept"><small>DEPT 02</small><b>Accounts Payable</b><p>Supplier onboarding, invoice checks, payment runs and vendor reconciliations.</p></article><article class="of-dept"><small>DEPT 03</small><b>Accounts Receivable</b><p>Customer billing, collections, receipts allocation and ageing reports.</p></article><article class="of-dept"><small>DEPT 04</small><b>Tax & VAT Compliance</b><p>Tax records, VAT schedules, return preparation, evidence and filing review.</p></article><article class="of-dept"><small>DEPT 05</small><b>Audit & Internal Controls</b><p>Audit evidence, control testing, risk registers, approvals and audit trails.</p></article><article class="of-dept"><small>DEPT 06</small><b>Finance & FP&A</b><p>Budgeting, forecasting, cash flow, variance analysis and management reporting.</p></article><article class="of-dept"><small>DEPT 07</small><b>HR & Administration</b><p>People operations, leave, onboarding, attendance, office assets and procurement.</p></article><article class="of-dept"><small>DEPT 08</small><b>Management & Client Service</b><p>Client communication, work allocation, review, quality assurance and firm strategy.</p></article></div></section>
    <section class="of-screen" id="of-screen-directory"><div class="of-head"><div><h1>People directory</h1><p>Meet the sample ACCFIN AI office team.</p></div></div><div class="of-dept-grid" id="of-directory"></div></section>
+   <section class="of-screen" id="of-screen-genesis"><div class="of-head"><div><h1>Company Genesis</h1><p>Set up the digital structure of your finance company. This does not legally incorporate a business.</p></div></div><div class="of-panel"><h3>Virtual company profile</h3><form id="of-genesis-form" class="of-task-form"><input id="of-company-name" placeholder="Company name" value="ACCFIN Demo Practice"><select id="of-company-type" class="of-btn"><option>Accounting practice</option><option>SME finance department</option><option>Independent professional</option><option>Corporate finance team</option></select><button class="of-btn primary">Save profile</button></form><p id="of-genesis-status">Demo profile · Configure departments, services and team roles.</p></div><div class="of-dept-grid"><article class="of-dept"><b>Departments</b><p>Accounts, tax, finance, client service, audit and administration.</p></article><article class="of-dept"><b>Governance</b><p>Define role ownership, approval limits and agent permissions.</p></article></div></section>
+   <section class="of-screen" id="of-screen-clients"><div class="of-head"><div><h1>Clients & CRM</h1><p>Track relationships, engagements, requests and service delivery.</p></div></div><div class="of-panel"><h3>Sample client portfolio</h3><div class="of-task-list"><div class="of-task"><span><b>Northstar Traders</b> · Monthly bookkeeping · Documents pending</span></div><div class="of-task"><span><b>Meridian Foods</b> · VAT preparation · In review</span></div><div class="of-task"><span><b>Vertex Studio</b> · Financial reporting · On track</span></div></div><form id="of-client-form" class="of-task-form"><input id="of-client-name" placeholder="New client name"><button class="of-btn primary">＋ Add client</button></form><div id="of-client-list"></div></div></section>
+   <section class="of-screen" id="of-screen-documents"><div class="of-head"><div><h1>Document centre</h1><p>Organize source documents, evidence and client deliverables.</p></div></div><div class="of-panel"><h3>Demo document register</h3><div class="of-task-list"><div class="of-task">▧ Supplier invoice batch · Accounts Payable · Needs review</div><div class="of-task">▧ Bank statement · April · Imported sample</div><div class="of-task">▧ VAT supporting schedule · Compliance · Draft</div></div><label class="of-btn" style="display:inline-block;margin-top:12px">Choose demo file <input id="of-demo-upload" type="file" style="display:none"></label><p id="of-upload-status">Files are selected locally for this prototype; no secure cloud storage is connected.</p></div></section>
+   <section class="of-screen" id="of-screen-agents"><div class="of-head"><div><h1>AI Workforce</h1><p>Specialist digital employees prepare work for professional review.</p></div></div><div class="of-dept-grid"><article class="of-dept"><small>READY · DEMO</small><b>Document Intelligence Agent</b><p>Extracts key fields and flags missing evidence.</p></article><article class="of-dept"><small>READY · DEMO</small><b>AI Bookkeeper</b><p>Suggests categories and prepares draft journal entries.</p></article><article class="of-dept"><small>SUPERVISED</small><b>Reconciliation Specialist</b><p>Matches statement lines and routes exceptions.</p></article><article class="of-dept"><small>SUPERVISED</small><b>Financial Analyst</b><p>Prepares variance commentary and reporting drafts.</p></article></div></section>
+   <section class="of-screen" id="of-screen-brain"><div class="of-head"><div><h1>Company Brain</h1><p>Keep approved policies, procedures and client instructions organized.</p></div></div><div class="of-panel"><h3>Knowledge library</h3><textarea id="of-brain-note" rows="5" style="width:100%;background:#0b0911;color:white;border:1px solid #423451;border-radius:8px;padding:12px" placeholder="Add a company procedure or accounting policy for this local demo..."></textarea><button class="of-btn primary" id="of-brain-save" style="margin-top:9px">Save local note</button><p id="of-brain-status">Notes remain in this browser session; production access controls and storage are not connected.</p></div></section>
+   <section class="of-screen" id="of-screen-finance"><div class="of-head"><div><h1>Accounting Centre</h1><p>Finance operations grouped by the work accountants perform.</p></div></div><div class="of-dept-grid"><article class="of-dept"><b>Journal entries & general ledger</b><p>Draft journals, posting checks, account balances and period close.</p></article><article class="of-dept"><b>Accounts payable & receivable</b><p>Supplier invoices, customer billing, ageing and payment preparation.</p></article><article class="of-dept"><b>Bank reconciliation</b><p>Statement matching, unmatched items and reconciliation review.</p></article><article class="of-dept"><b>Tax, VAT & payroll</b><p>Schedules, supporting records and preparation for authorized review.</p></article><article class="of-dept"><b>Financial analysis</b><p>Budgets, cash flow, variance analysis and forecasts.</p></article><article class="of-dept"><b>Financial reporting</b><p>Management reports, financial statements and review packs.</p></article></div></section>
+   <section class="of-screen" id="of-screen-approvals"><div class="of-head"><div><h1>Approvals & Reviews</h1><p>Keep consequential decisions under authorized human control.</p></div></div><div class="of-panel"><h3>Review queue</h3><div class="of-task-list"><label class="of-task"><input type="checkbox"><span>Journal batch JE-024 · Prepared by AI Bookkeeper · Awaiting accountant review</span></label><label class="of-task"><input type="checkbox"><span>VAT schedule · Prepared by Tax Agent · Awaiting manager review</span></label><label class="of-task"><input type="checkbox"><span>Bank reconciliation · 3 unmatched items · Needs investigation</span></label></div><p>Checking a box in this demo only changes the local sample checklist. It does not post or submit financial data.</p></div></section>
+   <section class="of-screen" id="of-screen-control"><div class="of-head"><div><h1>Finance Control Centre</h1><p>Monitor operational health, workloads, exceptions and approval queues.</p></div></div><div class="of-kpis"><div class="of-kpi"><small>ACTIVE CLIENTS</small><strong>24</strong></div><div class="of-kpi"><small>OPEN ENGAGEMENTS</small><strong>18</strong></div><div class="of-kpi"><small>REVIEW QUEUE</small><strong>07</strong></div><div class="of-kpi"><small>WORKFLOWS ON TRACK</small><strong>92%</strong></div></div><div class="of-panel" style="margin-top:12px"><h3>Operational focus</h3><p>Prioritize overdue client documents, unmatched transactions and work awaiting human approval.</p></div></section>
+   <section class="of-screen" id="of-screen-factory"><div class="of-head"><div><h1>Agent Factory</h1><p>Design custom finance agents in a controlled, permission-aware environment.</p></div></div><div class="of-panel"><h3>Propose a specialist agent</h3><form id="of-agent-form" class="of-task-form"><input id="of-agent-name" placeholder="Agent name or responsibility"><button class="of-btn primary">＋ Add to proposal</button></form><div id="of-agent-list" class="of-task-list"></div><p>Agent creation and deployment are not connected in this prototype. New proposals are local demo entries only.</p></div></section>
+   <section class="of-screen" id="of-screen-settings"><div class="of-head"><div><h1>Company Settings</h1><p>Manage the workspace structure, preferences and governance model.</p></div></div><div class="of-dept-grid"><article class="of-dept"><b>Company profile</b><p>Identity, business type, services and regional preferences.</p></article><article class="of-dept"><b>People & roles</b><p>Invitations, department membership and role-based access.</p></article><article class="of-dept"><b>AI permissions</b><p>Define what agents can observe, recommend, prepare or execute with approval.</p></article><article class="of-dept"><b>Security & audit</b><p>Access logs, retention, backups and incident response policies.</p></article><article class="of-dept"><b>Integrations</b><p>Accounting systems, banking, email and document storage connectors.</p></article><article class="of-dept"><b>Notifications</b><p>Task alerts, client updates, review reminders and meeting notifications.</p></article></div></section>
   </main>
   <aside class="of-right"><div class="of-panel"><h3>Office snapshot</h3><div class="of-kpis"><div class="of-kpi"><small>TEAM ONLINE</small><strong>06</strong></div><div class="of-kpi"><small>OPEN TASKS</small><strong id="of-open-count">05</strong></div><div class="of-kpi"><small>MEETINGS TODAY</small><strong>05</strong></div><div class="of-kpi"><small>DEPARTMENTS</small><strong>08</strong></div></div></div><div class="of-panel"><h3>Office activity</h3><div class="of-activity"><i></i><span>Arif updated bank reconciliation.</span></div><div class="of-activity"><i></i><span>Sarah assigned a review task.</span></div><div class="of-activity"><i></i><span>Nadia uploaded VAT schedules.</span></div><div class="of-activity"><i></i><span>Daniel approved a journal batch.</span></div></div><div class="of-panel"><h3>Quick team chat</h3><div class="of-chat-log" id="of-quick-log"><div class="of-msg"><small>Sarah</small>Can someone review the unmatched items?</div></div><form class="of-chat-form" id="of-quick-form"><input id="of-quick-input" placeholder="Quick message…"><button>↗</button></form></div><div class="of-panel"><h3>Office notice</h3><p>Keep client documents confidential. Use approval workflows for journals, payments and compliance submissions.</p></div></aside>
  </div>
@@ -2623,8 +2799,86 @@ aside{box-shadow:12px 0 40px rgba(3,29,25,.12);border-right:1px solid rgba(255,2
  document.getElementById('of-modal-cancel').addEventListener('click',()=>document.getElementById('of-modal-wrap').classList.remove('show'));
  document.getElementById('of-modal-wrap').addEventListener('click',e=>{if(e.target.id==='of-modal-wrap')e.currentTarget.classList.remove('show');});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&office.classList.contains('open'))close();});
+
+ // Additional master-brief demo modules: local-only interactions, never live finance execution.
+ const genesis=document.getElementById('of-genesis-form'); if(genesis)genesis.addEventListener('submit',e=>{e.preventDefault();document.getElementById('of-genesis-status').textContent='Saved locally: '+document.getElementById('of-company-name').value+' · '+document.getElementById('of-company-type').value;});
+ const clientForm=document.getElementById('of-client-form'); if(clientForm)clientForm.addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('of-client-name'),v=i.value.trim();if(!v)return;const d=document.createElement('div');d.className='of-task';d.textContent=v+' · New demo client';document.getElementById('of-client-list').appendChild(d);i.value='';});
+ const upload=document.getElementById('of-demo-upload'); if(upload)upload.addEventListener('change',()=>{document.getElementById('of-upload-status').textContent=upload.files.length?'Selected locally: '+upload.files[0].name+' · Not uploaded to a server.':'No file selected.';});
+ const brainSave=document.getElementById('of-brain-save'); if(brainSave)brainSave.addEventListener('click',()=>{document.getElementById('of-brain-status').textContent=document.getElementById('of-brain-note').value.trim()?'Local demo note saved for this session.':'Enter a note first.';});
+ const agentForm=document.getElementById('of-agent-form'); if(agentForm)agentForm.addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('of-agent-name'),v=i.value.trim();if(!v)return;const d=document.createElement('div');d.className='of-task';d.textContent=v+' · Proposal only';document.getElementById('of-agent-list').appendChild(d);i.value='';});
+
  // When workspace is opened later through the original navigation, expose the office launcher.
  const observer=new MutationObserver(()=>{if(document.body.classList.contains('workspace-open')&&!office.classList.contains('open'))launcher.style.display='block';});observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+
+<script type="module" id="accfin-3d-company-script">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(()=>{
+ const canvas=document.getElementById('ac3d-canvas');if(!canvas)return;
+ const stage=document.getElementById('ac3d-stage');
+ let renderer,scene,camera,player,avatar,night=false,third=true,upper=false,locked=false,raf=0;
+ try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){canvas.insertAdjacentHTML('afterend','<div class="ac3d-fallback">3D graphics are unavailable in this browser. Use the interactive floor plan below instead.</div>');return;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x9eb7c9);scene.fog=new THREE.Fog(0x9eb7c9,25,62);
+ camera=new THREE.PerspectiveCamera(58,stage.clientWidth/stage.clientHeight,.1,120);
+ const hemi=new THREE.HemisphereLight(0xdcecff,0x596273,2.0);scene.add(hemi);
+ const sun=new THREE.DirectionalLight(0xffe5bf,3.1);sun.position.set(-9,18,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+ const floorMat=mat(0x9aa5ae),wallMat=mat(0xe6e8e8),glassMat=new THREE.MeshStandardMaterial({color:0x75b9cb,transparent:true,opacity:.24,roughness:.2}),navy=mat(0x172b46),blue=mat(0x2767a7),wood=mat(0x9a704c),green=mat(0x3c8069),dark=mat(0x263343),white=mat(0xf1f3f3),gold=mat(0xc99b58);
+ function box(w,h,d,m,x,y,z,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;scene.add(o);return o;}
+ function label(txt,x,y,z,color='#eaf4ff'){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle='rgba(12,25,43,.82)';g.roundRect(5,5,502,118,18);g.fill();g.font='bold 42px Arial';g.fillStyle=color;g.textAlign='center';g.fillText(txt,256,80);const t=new THREE.CanvasTexture(c);const m=new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide});const o=new THREE.Mesh(new THREE.PlaneGeometry(4.2,1.05),m);o.position.set(x,y,z);scene.add(o);return o;}
+ // Ground floor and second-floor gallery.
+ box(26,.5,22,floorMat,0,-.3,0);box(26,.35,22,mat(0x7b8996),0,5.5,0);
+ // perimeter walls, with open front for walk-in access
+ box(26,5,.35,wallMat,0,2.2,-11);box(.35,5,22,wallMat,-13,2.2,0);box(.35,5,22,wallMat,13,2.2,0);box(8,5,.35,wallMat,-9,2.2,11);box(8,5,.35,wallMat,9,2.2,11);
+ // internal dividers create recognizable departments while leaving walkways
+ box(.22,3.1,8,wallMat,-4,1.55,-6);box(.22,3.1,7,wallMat,4,1.55,-6);box(8,3.1,.22,wallMat,0,1.55,-2.5);box(7,3.1,.22,wallMat,-8,1.55,3.7);box(7,3.1,.22,wallMat,8,1.55,3.7);
+ // glazed meeting room and reception
+ box(7,2.7,.12,glassMat,0,1.35,-2.5,false);box(.12,2.7,5,glassMat,-3.5,1.35,-5,false);box(.12,2.7,5,glassMat,3.5,1.35,-5,false);
+ box(4,.55,1.5,wood,-8,.35,8);box(1.1,.9,.8,navy,-8,1.05,8);box(1,.1,1,white,-8,.67,8,false);
+ // Work desks and monitors
+ for(const [x,z] of [[-8,-6],[-7,-4],[-1,-7],[1,-7],[7,-6],[8,-4],[-8,6],[7,6]]){box(2,.18,1,wood,x,.85,z);box(.08,.8,.08,dark,x-.7,.4,z-.35);box(.08,.8,.08,dark,x+.7,.4,z-.35);box(.9,.65,.08,navy,x,.5,z-.35);box(.8,.48,.04,blue,x,.53,z-.29,false);}
+ // meeting table, server shelves, lounge, plants
+ box(4,.2,2,wood,0,.85,-7);for(let i=0;i<6;i++){const a=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.65,12),blue);a.position.set(-2.1+(i%3)*2.1,.35,-8.5+Math.floor(i/3)*2.8);scene.add(a);}
+ for(let i=0;i<4;i++)box(.5,2,.45,navy,10,1.1,-8+i*1.3);
+ for(const [x,z] of [[-11,8],[11,8],[-11,-9],[11,-9]]){const pot=new THREE.Mesh(new THREE.CylinderGeometry(.35,.25,.5,12),wood);pot.position.set(x,.25,z);scene.add(pot);const leaf=new THREE.Mesh(new THREE.SphereGeometry(.65,12,10),green);leaf.position.set(x,.95,z);leaf.scale.y=1.25;scene.add(leaf);}
+ // staircase on right side
+ for(let i=0;i<10;i++)box(2,.22,.75,wood,10.5,.2+i*.28,5.7-i*.75);
+ // second-floor rooms and office desks
+ box(12,.18,7,floorMat,0,5.55,-6.5);box(12,.18,7,floorMat,0,5.55,6.5);
+ box(.18,2.8,7,wallMat,-6,6.9,-6.5);box(.18,2.8,7,wallMat,6,6.9,-6.5);box(12,2.8,.18,wallMat,0,6.9,-10);
+ for(const [x,z] of [[-3,-7],[1,-7],[4,-7],[-3,6],[1,6],[4,6]]){box(1.8,.15,.8,wood,x,6.35,z);box(.65,.5,.07,navy,x,6.65,z-.25);}
+ label('RECEPTION',-8,3,9.6);label('ACCOUNTS & BOOKKEEPING',-8,3,-9);label('AI WORKFORCE CENTRE',8,3,-9);label('MEETING ROOM',0,3,-4.2);label('CLIENT SERVICES',-9,3,5);label('FINANCE & FP&A',8,3,5);label('MANAGEMENT FLOOR',0,8,-9.5);label('TAX & COMPLIANCE',0,8,8.5);
+ // Outdoor arrival path and green space
+ box(26,.2,7,mat(0x788e9b),0,-.5,14,false);box(30,.15,12,green,0,-.65,24,false);for(let i=0;i<7;i++){const tr=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,2.8,8),wood);tr.position.set(-13+i*4,-.0,22+(i%2)*3);scene.add(tr);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.3,12,10),green);crown.position.set(-13+i*4,1.8,22+(i%2)*3);scene.add(crown);}
+ // Character builders
+ function makePerson(color,scale=1){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.62,4,8),mat(color));body.position.y=.78;body.castShadow=true;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.23,16,12),mat(0xd9ad8b));head.position.y=1.35;g.add(head);const hair=new THREE.Mesh(new THREE.SphereGeometry(.235,12,8),mat(0x293342));hair.scale.set(1,.5,1);hair.position.y=1.49;g.add(hair);const badge=new THREE.Mesh(new THREE.BoxGeometry(.28,.14,.04),mat(0xe9f2ff));badge.position.set(0,.95,.27);g.add(badge);g.scale.setScalar(scale);scene.add(g);return g;}
+ player=makePerson(0x7561d7,1);player.position.set(0,0,13);
+ const coworkers=[{name:'Sarah · Accounts Manager',x:-8,z:-5,c:0x3d9b89,job:'Reviewing month-end close and team approvals.'},{name:'Arif · Senior Accountant',x:-2,z:-7,c:0x4287bd,job:'Working on bank reconciliation exceptions.'},{name:'Nadia · Tax Specialist',x:8,z:-6,c:0xb17ac8,job:'Preparing tax and VAT schedules.'},{name:'Daniel · Finance Analyst',x:8,z:6,c:0xc18a4b,job:'Building a cash-flow forecast.'},{name:'AI Bookkeeper',x:-7,z:6,c:0x38b9ad,job:'Drafting entries from approved source documents. Human review required.'},{name:'AI Tax Agent',x:2,z:7,c:0x49a2cf,job:'Checking a sample VAT schedule. No filing authority.'}].map(d=>({...d,obj:makePerson(d.c,.9)}));coworkers.forEach(d=>d.obj.position.set(d.x,upper?5.7:0,d.z));
+ const keys={};window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='e')interact();if(e.key.toLowerCase()==='q')interact();});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+ let yaw=Math.PI,pitch=-.18,drag=false,lastX=0,lastY=0;canvas.addEventListener('click',()=>{canvas.focus();});canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-lastX)*.004;pitch=Math.max(-.7,Math.min(.45,pitch-(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY;});
+ let near=null;function interact(){if(near){document.getElementById('ac3d-interact-title').textContent=near.name;document.getElementById('ac3d-interact-copy').textContent=near.job+' This is a local demo interaction; live messaging and agent data are not connected.';}else{document.getElementById('ac3d-interact-title').textContent='ACCFIN AI Virtual Company';document.getElementById('ac3d-interact-copy').textContent='Choose a department, approach a colleague or visit the AI Workforce Centre. The company floor is a demo environment with sample data.';}document.getElementById('ac3d-interact').classList.add('show');}
+ document.getElementById('ac3d-talk').addEventListener('click',interact);document.getElementById('ac3d-interact-close').addEventListener('click',()=>document.getElementById('ac3d-interact').classList.remove('show'));
+ document.getElementById('ac3d-view').addEventListener('click',e=>{third=!third;e.currentTarget.textContent=third?'Third person':'First person';});
+ document.getElementById('ac3d-time').addEventListener('click',e=>{night=!night;scene.background=new THREE.Color(night?0x101a30:0x9eb7c9);scene.fog.color.copy(scene.background);hemi.intensity=night?.42:2;sun.intensity=night?.35:3.1;sun.color.set(night?0x8ba9ff:0xffe5bf);e.currentTarget.textContent=night?'☀ Day mode':'☾ Night mode';stage.classList.toggle('night',night);});
+ document.getElementById('ac3d-floor').addEventListener('click',e=>{upper=!upper;player.position.y=upper?5.7:0;player.position.x=upper?0:-10;player.position.z=upper?6:13;e.currentTarget.textContent=upper?'Go downstairs ↓':'Go upstairs ↑';document.getElementById('ac3d-room-tag').textContent=upper?'MANAGEMENT & TAX FLOOR · LEVEL 02':'RECEPTION · GROUND FLOOR';});
+ document.querySelectorAll('[data-move]').forEach(b=>{const k={forward:'w',back:'s',left:'a',right:'d'}[b.dataset.move];b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});
+ // Room navigation and proximity presence.
+ const rooms=[{n:'Reception',x:-8,z:8,y:0},{n:'Accounts & Bookkeeping',x:-8,z:-6,y:0},{n:'AI Workforce Centre',x:8,z:-6,y:0},{n:'Meeting Room',x:0,z:-7,y:0},{n:'Client Services',x:-9,z:5,y:0},{n:'Finance & FP&A',x:8,z:5,y:0},{n:'Management Floor',x:0,z:-7,y:5.7},{n:'Tax & Compliance',x:2,z:7,y:5.7}];
+ function tick(){raf=requestAnimationFrame(tick);const speed=.13*(upper?1.2:1);const forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),side=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);const dx=(Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed,dz=(Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed;if(forward||side){player.position.x+=dx;player.position.z+=dz;player.rotation.y=yaw;}player.position.x=THREE.MathUtils.clamp(player.position.x,-11.5,11.5);player.position.z=THREE.MathUtils.clamp(player.position.z,-10,25);
+  const targetY=upper?5.7:0;player.position.y=targetY;
+  coworkers.forEach((d,i)=>{d.obj.position.y=targetY;d.obj.position.x=d.x+Math.sin(performance.now()*.00045+i)*.22;d.obj.position.z=d.z+Math.cos(performance.now()*.0004+i)*.18;d.obj.rotation.y=Math.sin(performance.now()*.0003+i)*.3;});
+  let nearest=null,dist=99;coworkers.forEach(d=>{const dd=Math.hypot(player.position.x-d.obj.position.x,player.position.z-d.obj.position.z);if(dd<dist){dist=dd;nearest=d;}});near=dist<3.4?nearest:null;document.getElementById('ac3d-nearby-name').textContent=near?near.name+' · '+dist.toFixed(1)+'m away':'Walk closer to someone to interact';document.getElementById('ac3d-talk').style.opacity=near?'1':'.45';
+  const room=rooms.reduce((a,b)=>Math.hypot(player.position.x-a.x,player.position.z-a.z)<Math.hypot(player.position.x-b.x,player.position.z-b.z)?a:b);document.getElementById('ac3d-room-tag').textContent=room.n.toUpperCase()+' · '+(upper?'LEVEL 02':'GROUND FLOOR');
+  const look=new THREE.Vector3(player.position.x,player.position.y+1.2,player.position.z);if(third){const offset=new THREE.Vector3(-Math.sin(yaw)*6,3.1+pitch*2,-Math.cos(yaw)*6);camera.position.copy(look).add(offset);camera.lookAt(look.x,look.y+.25,look.z);}else{camera.position.set(look.x,look.y+.35,look.z);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);}
+  renderer.render(scene,camera);
+ }
+ const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};new ResizeObserver(resize).observe(stage);tick();
+ // Sample alert rotation, clearly labelled as demo events.
+ const alerts=[['New client document received','Assigned to Accounts & Bookkeeping'],['Bank reconciliation exception flagged','Assigned to Finance Operations'],['Client follow-up due today','Assigned to Client Services'],['VAT schedule ready for review','Assigned to Tax & Compliance']];let ai=0;setInterval(()=>{ai=(ai+1)%alerts.length;const a=alerts[ai];document.querySelector('#ac3d-alert b').textContent=a[0];document.querySelector('#ac3d-alert small').textContent=a[1]+' · demo alert';},9000);
+ window.addEventListener('beforeunload',()=>cancelAnimationFrame(raf));
 })();
 </script>
 
